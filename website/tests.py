@@ -1,7 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 from django.contrib.auth import get_user_model
-from .models import Inquiry, DeveloperApplication
+from .models import Inquiry
+from core.models import DeveloperApplication
 
 class PublicPageTests(TestCase):
     def test_homepage_renders_brand_and_service_universe(self):
