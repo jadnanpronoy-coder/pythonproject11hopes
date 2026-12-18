@@ -16,11 +16,11 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="global-header" id="top"><div class="header-inner"><a class="brand" href="/" aria-label="11HOPES home"><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES"></a><button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span><span class="sr-only">Open menu</span></button><nav id="primary-navigation" class="global-nav" aria-label="Primary navigation">
 <a href="/" class="{% if request.path == '/' %}is-active{% endif %}">{% if site_lang == 'bn' %}হোম{% else %}Home{% endif %}</a>
-<div class="nav-dropdown-wrap nav-mega-wrap"><a href="/about" class="nav-dropdown-trigger {% if slug == 'about' or slug == 'leadership' or slug == 'brand' %}is-active{% endif %}" aria-haspopup="true" aria-expanded="false">{% if site_lang == 'bn' %}আমাদের সম্পর্কে{% else %}About Us{% endif %}<span class="nav-chevron" aria-hidden="true">⌄</span></a>
+<div class="nav-pill-group"><div class="nav-dropdown-wrap nav-mega-wrap"><a href="/about" class="nav-dropdown-trigger {% if slug == 'about' or slug == 'leadership' or slug == 'brand' %}is-active{% endif %}" aria-haspopup="true" aria-expanded="false">{% if site_lang == 'bn' %}আমাদের সম্পর্কে{% else %}About Us{% endif %}<span class="nav-chevron" aria-hidden="true">⌄</span></a>
 <div class="nav-dropdown nav-mega nav-mega--about"><div class="mega-heading"><span class="mega-eyebrow">GET TO KNOW US</span><strong>People, purpose &amp; company</strong><p>Discover the story and people behind 11HOPES.</p><a class="mega-all-link" href="/about">Explore 11HOPES <span aria-hidden="true">↗</span></a></div><div class="mega-links">
 <a href="/about"><span class="mega-link-index">01</span><span><strong>About the Company</strong><small>Our story, mission and values</small></span><span class="mega-arrow">↗</span></a>
 <a href="/leadership"><span class="mega-link-index">02</span><span><strong>Founder &amp; Leadership</strong><small>The vision behind 11HOPES</small></span><span class="mega-arrow">↗</span></a>
-<a href="/leadership"><span class="mega-link-index">03</span><span><strong>People &amp; Leadership</strong><small>Our leadership and direction</small></span><span class="mega-arrow">↗</span></a>
+<a href="/mission-vision"><span class="mega-link-index">03</span><span><strong>Mission &amp; Vision</strong><small>Our purpose and long-term direction</small></span><span class="mega-arrow">↗</span></a>
 <a href="/brand"><span class="mega-link-index">04</span><span><strong>Brand &amp; Identity</strong><small>What makes us 11HOPES</small></span><span class="mega-arrow">↗</span></a>
 <a href="/ventures"><span class="mega-link-index">05</span><span><strong>Our Ventures</strong><small>Ideas growing into products</small></span><span class="mega-arrow">↗</span></a>
 <a href="/products"><span class="mega-link-index">06</span><span><strong>Products</strong><small>What we are building</small></span><span class="mega-arrow">↗</span></a>
@@ -38,16 +38,34 @@
 <a href="/solutions/creative-media-production"><span class="mega-link-index">09</span><span><strong>Creative &amp; Media Production</strong><small>Content, campaigns and storytelling</small></span><span class="mega-arrow">↗</span></a>
 <a href="/solutions/ai-data-business-intelligence"><span class="mega-link-index">10</span><span><strong>AI, Data &amp; Business Intelligence</strong><small>Insights for better decisions</small></span><span class="mega-arrow">↗</span></a>
 <a href="/solutions/it-consulting-digital-transformation"><span class="mega-link-index">11</span><span><strong>IT Consulting &amp; Digital Transformation</strong><small>Technology strategy and change</small></span><span class="mega-arrow">↗</span></a>
-</div></div></div>
+</div></div></div></div>
 </nav>
-<div class="header-actions"><div class="language-switch" aria-label="Language"><a href="?lang=en" lang="en" class="{% if site_lang != 'bn' %}active{% endif %}">EN</a><a href="?lang=bn" lang="bn" class="{% if site_lang == 'bn' %}active{% endif %}">বাং</a></div><a class="header-cta" href="/consultation">Start a conversation <span>↗</span></a></div></div></header>
+<div class="header-actions"><a class="header-cta" href="/consultation">Start a conversation <span>↗</span></a></div></div></header>
 {% if slug == 'home' %}<div class="cinematic-intro" id="cinematic-intro" aria-label="11HOPES introduction"><div class="intro-grid"></div><div class="intro-orbit"></div><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES" class="intro-logo"><p>BIG IDEAS DESERVE BETTER SYSTEMS.</p><button type="button" id="skip-intro">Skip introduction <span>↗</span></button></div>{% endif %}
 <main id="main-content" class="page-shell">
 {% if service_slug %}<div class="service-topline"><a href="/solutions">← All solutions</a><span>11HOPES · {{ service_number|stringformat:'02d' }} / 11</span></div>{% endif %}
 {% block content %}{% endblock %}
 {% if slug == 'home' %}<section class="closing-cta"><p class="eyebrow">A BETTER SYSTEM STARTS WITH A BETTER QUESTION</p><h2>What would you like to make possible?</h2><p>Start with one business challenge. We’ll help shape a sensible next step.</p><a class="button button-primary" href="/consultation">Start a conversation ↗</a></section>{% endif %}
 </main>
-<footer class="global-footer"><div class="footer-top"><div class="footer-brand"><a href="/"><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES"></a><p>{{ site_settings.tagline }}</p><p class="footer-location">{{ site_settings.office_location }}</p></div><div class="footer-links"><div><h3>Explore</h3><a href="/about">About 11HOPES</a><a href="/leadership">Founder &amp; Leadership</a><a href="/solutions">All solutions</a><a href="/products">Products</a><a href="/ventures">Ventures</a></div><div><h3>Connect</h3><a href="/contact">Contact</a><a href="/consultation">Consultation</a><a href="/login">Account access</a><a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a><a href="tel:+8801935932755">{{ site_settings.phone }}</a><a href="https://www.facebook.com/11hopes.bd" target="_blank" rel="noopener">Facebook ↗</a></div><div><h3>Information</h3><a href="/brand">Brand information</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div></div></div><div class="footer-bottom"><span>© {% now 'Y' %} 11HOPES. All rights reserved.</span><span>Business · Technology · Growth</span><a href="#top">Back to top ↑</a></div></footer>
+<footer class="global-footer">
+<div class="footer-top">
+  <div class="footer-brand">
+    <a href="/" aria-label="11HOPES home"><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES"></a>
+    <p>{{ site_settings.tagline }}</p>
+    <p class="footer-location"><span>Based in</span><br>{{ site_settings.office_location }}</p>
+    <div class="footer-contact-lines"><a href="mailto:{{ site_settings.contact_email }}">✉ {{ site_settings.contact_email }}</a><a href="tel:+8801935932755">☎ {{ site_settings.phone }}</a><a href="https://wa.me/8801935932755" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+    <a class="footer-social-link" href="https://www.facebook.com/11hopes.bd" target="_blank" rel="noopener">Facebook · 11HOPES ↗</a>
+  </div>
+  <div class="footer-links">
+    <div><h3>Company</h3><a href="/about">About the Company ↗</a><a href="/leadership">Founder &amp; Leadership ↗</a><a href="/mission-vision">Mission &amp; Vision ↗</a><a href="/brand">Brand &amp; Identity ↗</a><a href="/ventures">Our Ventures ↗</a><a href="/products">Products ↗</a></div>
+    <div><h3>Solutions · 01–06</h3><a href="/solutions/business-management-erp">Business Management &amp; ERP ↗</a><a href="/solutions/customer-experience-crm">Customer Experience &amp; CRM ↗</a><a href="/solutions/ecommerce-logistics">E-commerce &amp; Logistics ↗</a><a href="/solutions/fintech-payment-solutions">Fintech &amp; Payments ↗</a><a href="/solutions/web-app-development">Web &amp; App Development ↗</a><a href="/solutions/software-product-development">Software &amp; Product Development ↗</a></div>
+    <div><h3>Solutions · 07–11</h3><a href="/solutions/digital-marketing-growth">Digital Marketing &amp; Growth ↗</a><a href="/solutions/marketing-automation-communication">Marketing Automation ↗</a><a href="/solutions/creative-media-production">Creative &amp; Media Production ↗</a><a href="/solutions/ai-data-business-intelligence">AI, Data &amp; Business Intelligence ↗</a><a href="/solutions/it-consulting-digital-transformation">IT Consulting &amp; Transformation ↗</a><a href="/solutions">Explore all solutions ↗</a></div>
+    <div><h3>Get in touch</h3><a href="/consultation">Start a Conversation ↗</a><a href="/contact">Contact 11HOPES ↗</a><a href="mailto:{{ site_settings.contact_email }}">Email our team ↗</a><a href="https://wa.me/8801935932755" target="_blank" rel="noopener">WhatsApp enquiry ↗</a><a href="/privacy">Privacy Policy ↗</a><a href="/terms">Terms &amp; Conditions ↗</a><a href="/login">Account Access ↗</a></div>
+  </div>
+</div>
+<div class="footer-mid"><span>BUSINESS</span><i></i><span>TECHNOLOGY</span><i></i><span>GROWTH</span><span class="footer-mid-note">One connected vision. Eleven solution areas.</span></div>
+<div class="footer-bottom"><span>© {% now 'Y' %} 11HOPES. All rights reserved.</span><span>Dhaka, Bangladesh · Serving ambitious businesses</span><a href="#top">Back to top ↑</a></div>
+</footer>
 {# Preserve the original REV4 interaction stack: navigation, shared platform behaviors, motion and home experience. #}
 <script src="{% static 'js/navigation.js' %}" defer></script>
 <script src="{% static 'js/interactions.js' %}" defer></script>
