@@ -1,37 +1,8 @@
 
-<section aria-labelledby="hero-title" class="hero-v4">
-<div aria-label="Interactive moon backdrop" class="moon-scene" id="moon-scene"><div class="moon-aura"></div><div class="moon-disc" id="moon-disc"><i class="moon-crater crater-one"></i><i class="moon-crater crater-two"></i><i class="moon-crater crater-three"></i><i class="moon-crater crater-four"></i></div><div class="moon-controls"><span>MOON ZOOM</span><button aria-label="Zoom moon out" id="moon-zoom-out" type="button">−</button><input aria-label="Moon zoom level" id="moon-zoom" max="160" min="70" type="range" value="100"/><button aria-label="Zoom moon in" id="moon-zoom-in" type="button">＋</button><button aria-label="Reset moon zoom" id="moon-reset" type="button">↺</button></div></div>
-<div aria-hidden="true" class="hero-grid"></div><div aria-hidden="true" class="hero-orb hero-orb--a"></div><div aria-hidden="true" class="hero-orb hero-orb--b"></div>
-<div class="hero-intro">
-<p class="eyebrow"><span class="live-dot"></span> BUSINESS · TECHNOLOGY · GROWTH</p>
-<h1 id="hero-title">{% if site_settings.home_headline == 'Ideas into impact.' %}<span class="hero-typewriter" data-typewriter>IDEAS INTO IMPACT</span><span class="sr-only">Ideas into impact. Ideas into reality. Want to grow your business? Join us now.</span>{% else %}{{ site_settings.home_headline }}{% endif %}</h1>
-<p class="hero-lead" >One connected vision for the systems, experiences and technology that move your business forward.</p>
-<div class="hero-actions"><a class="btn-primary" href="#eleven-solutions">Explore 11 solutions <span>↓</span></a><a class="btn-quiet" href="/consultation/">Let’s talk <span>↗</span></a></div>
-</div>
-<div class="universe" id="service-universe">
-<div aria-label="11HOPES brand mark" class="logo-stage" id="logo-stage">
-<div class="logo-stage__halo"></div>
-<img alt="11HOPES three-dimensional chrome logo" class="hero-logo-3d" draggable="false" src="/static/assets/images/brand/11hopes-logo-chrome-transparent.webp"/>
-<span class="logo-stage__caption">11HOPES · IDEAS INTO IMPACT</span>
-
-</div>
-<div class="orbit-heading"><span>THE 11-SERVICE UNIVERSE</span><span>Hover · Focus · Tap to explore</span></div>
-<div class="orbit-map orbit-map--six-five" aria-label="11HOPES eleven services, six on the first row and five on the second">
-<a class="orbit-node" data-service="business-management-erp" href="/solutions/business-management-erp" aria-label="Explore Business Management & ERP"><span class="orbit-node__num">01</span><span class="orbit-node__icon" aria-hidden="true">◫</span><span class="orbit-node__name">Business Management &amp; ERP</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="customer-experience-crm" href="/solutions/customer-experience-crm" aria-label="Explore Customer Experience & CRM"><span class="orbit-node__num">02</span><span class="orbit-node__icon" aria-hidden="true">◎</span><span class="orbit-node__name">Customer Experience &amp; CRM</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="ecommerce-logistics" href="/solutions/ecommerce-logistics" aria-label="Explore E-commerce & Logistics"><span class="orbit-node__num">03</span><span class="orbit-node__icon" aria-hidden="true">⬡</span><span class="orbit-node__name">E-commerce &amp; Logistics</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="fintech-payment-solutions" href="/solutions/fintech-payment-solutions" aria-label="Explore Fintech & Payment Solutions"><span class="orbit-node__num">04</span><span class="orbit-node__icon" aria-hidden="true">◈</span><span class="orbit-node__name">Fintech &amp; Payment Solutions</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="web-app-development" href="/solutions/web-app-development" aria-label="Explore Web & App Development"><span class="orbit-node__num">05</span><span class="orbit-node__icon" aria-hidden="true">▣</span><span class="orbit-node__name">Web &amp; App Development</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="software-product-development" href="/solutions/software-product-development" aria-label="Explore Software & Product Development"><span class="orbit-node__num">06</span><span class="orbit-node__icon" aria-hidden="true">⌘</span><span class="orbit-node__name">Software &amp; Product Development</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="digital-marketing-growth" href="/solutions/digital-marketing-growth" aria-label="Explore Digital Marketing & Growth"><span class="orbit-node__num">07</span><span class="orbit-node__icon" aria-hidden="true">↗</span><span class="orbit-node__name">Digital Marketing &amp; Growth</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="marketing-automation-communication" href="/solutions/marketing-automation-communication" aria-label="Explore Marketing Automation"><span class="orbit-node__num">08</span><span class="orbit-node__icon" aria-hidden="true">⌁</span><span class="orbit-node__name">Marketing Automation</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="creative-media-production" href="/solutions/creative-media-production" aria-label="Explore Creative & Media Production"><span class="orbit-node__num">09</span><span class="orbit-node__icon" aria-hidden="true">◉</span><span class="orbit-node__name">Creative &amp; Media Production</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="ai-data-business-intelligence" href="/solutions/ai-data-business-intelligence" aria-label="Explore AI, Data & Business Intelligence"><span class="orbit-node__num">10</span><span class="orbit-node__icon" aria-hidden="true">✳</span><span class="orbit-node__name">AI, Data &amp; Business Intelligence</span><span class="orbit-node__hint">Explore ↗</span></a>
-<a class="orbit-node" data-service="it-consulting-digital-transformation" href="/solutions/it-consulting-digital-transformation" aria-label="Explore IT Consulting & Digital Transformation"><span class="orbit-node__num">11</span><span class="orbit-node__icon" aria-hidden="true">⌬</span><span class="orbit-node__name">IT Consulting &amp; Digital Transformation</span><span class="orbit-node__hint">Explore ↗</span></a>
-</div>
-<p class="orbit-footnote">11 connected capabilities · Select any circle to open its dedicated service page.</p>
-<div class="hero-bottomline"><span>SCROLL TO DISCOVER</span><span class="scroll-cue"><i></i></span><span>DHaka · BANGLADESH</span></div>
-</section>
+<section class="lusion-home-hero" id="home-hero" aria-labelledby="hero-title">
+<div class="lusion-hero-grid" aria-hidden="true"></div><div class="lusion-hero-scene" id="horizon-scene"><canvas id="horizon-canvas"></canvas><div class="lusion-scene-mark" aria-hidden="true">11<span>HOPES</span></div><small class="lusion-scene-label">11 CONNECTED CAPABILITIES · DHAKA</small></div>
+<div class="lusion-hero-content"><p class="lusion-eyebrow"><i></i> BUSINESS · TECHNOLOGY · GROWTH</p><h1 id="hero-title">{% if site_settings.home_headline == 'Ideas into impact.' %}<span class="hero-typewriter" data-typewriter>IDEAS INTO IMPACT</span><span class="sr-only">Ideas into impact. Ideas into reality. Want to grow your business? Join us now.</span>{% else %}{{ site_settings.home_headline }}{% endif %}</h1><p class="lusion-hero-lead">One connected vision for the systems, experiences and technology that move your business forward.</p><div class="lusion-hero-actions"><a class="lusion-button lusion-button--light" href="#eleven-solutions">Explore what we do <span>↘</span></a><a class="lusion-button lusion-button--quiet" href="/consultation/">Start a conversation <span>↗</span></a></div></div>
+<div class="lusion-hero-bottom"><span>11 CONNECTED CAPABILITIES</span><span class="lusion-scroll-cue"></span><span>SCROLL TO EXPLORE</span></div></section>
 <section class="manifesto section-pad" id="vision">
 <div class="section-kicker reveal"><span>01 / THE BIG PICTURE</span><span>CONNECTED BY DESIGN</span></div>
 <div class="manifesto-grid">
