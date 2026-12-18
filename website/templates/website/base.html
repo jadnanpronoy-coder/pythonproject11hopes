@@ -16,8 +16,23 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="global-header" id="top"><div class="header-inner"><a class="brand" href="/" aria-label="11HOPES home"><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES"></a><button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span><span class="sr-only">Open menu</span></button><nav id="primary-navigation" class="global-nav" aria-label="Primary navigation">
 <a href="/" class="{% if request.path == '/' %}is-active{% endif %}">{% if site_lang == 'bn' %}হোম{% else %}Home{% endif %}</a>
-<div class="nav-dropdown-wrap"><a href="/about" class="{% if slug == 'about' or slug == 'leadership' or slug == 'brand' %}is-active{% endif %}">{% if site_lang == 'bn' %}পরিচিতি{% else %}About{% endif %}</a><div class="nav-dropdown"><a href="/leadership">Founder &amp; Leadership</a><a href="/brand">Brand information</a></div></div>
-<a href="/solutions" class="{% if slug == 'solutions' or service_slug %}is-active{% endif %}">{% if site_lang == 'bn' %}সেবাসমূহ{% else %}Solutions{% endif %}</a><a href="/products">Products</a><a href="/ventures">Ventures</a><a href="/contact">Contact</a></nav>
+<div class="nav-dropdown-wrap"><a href="/about" class="nav-dropdown-trigger {% if slug == 'about' or slug == 'leadership' or slug == 'brand' %}is-active{% endif %}" aria-haspopup="true">{% if site_lang == 'bn' %}পরিচিতি{% else %}About{% endif %} <span aria-hidden="true">⌄</span></a><div class="nav-dropdown" aria-label="About 11HOPES pages">
+<a href="/about">About 11HOPES</a><a href="/leadership">Founder &amp; Leadership</a><a href="/brand">Brand information</a><a href="/products">Products</a><a href="/ventures">Ventures</a><a href="/contact">Contact</a>
+</div></div>
+<div class="nav-dropdown-wrap"><a href="/solutions" class="nav-dropdown-trigger {% if slug == 'solutions' or service_slug %}is-active{% endif %}" aria-haspopup="true">{% if site_lang == 'bn' %}সেবাসমূহ{% else %}Solutions{% endif %} <span aria-hidden="true">⌄</span></a><div class="nav-dropdown nav-dropdown--solutions" aria-label="All eleven solutions">
+<a href="/solutions/business-management-erp">01 · Business Management &amp; ERP</a>
+<a href="/solutions/customer-experience-crm">02 · Customer Experience &amp; CRM</a>
+<a href="/solutions/ecommerce-logistics">03 · E-commerce &amp; Logistics</a>
+<a href="/solutions/fintech-payment-solutions">04 · Fintech &amp; Payment Solutions</a>
+<a href="/solutions/web-app-development">05 · Web &amp; App Development</a>
+<a href="/solutions/software-product-development">06 · Software Product Development</a>
+<a href="/solutions/digital-marketing-growth">07 · Digital Marketing &amp; Growth</a>
+<a href="/solutions/marketing-automation-communication">08 · Marketing Automation &amp; Communication</a>
+<a href="/solutions/creative-media-production">09 · Creative &amp; Media Production</a>
+<a href="/solutions/ai-data-business-intelligence">10 · AI, Data &amp; Business Intelligence</a>
+<a href="/solutions/it-consulting-digital-transformation">11 · IT Consulting &amp; Digital Transformation</a>
+</div></div>
+<a href="/products" class="{% if slug == 'products' %}is-active{% endif %}">Products</a><a href="/ventures" class="{% if slug == 'ventures' %}is-active{% endif %}">Ventures</a><a href="/contact" class="{% if slug == 'contact' %}is-active{% endif %}">Contact</a></nav>
 <div class="header-actions"><div class="language-switch" aria-label="Language"><a href="?lang=en" lang="en" class="{% if site_lang != 'bn' %}active{% endif %}">EN</a><a href="?lang=bn" lang="bn" class="{% if site_lang == 'bn' %}active{% endif %}">বাং</a></div><a class="header-cta" href="/consultation">Start a conversation <span>↗</span></a></div></div></header>
 {% if slug == 'home' %}<div class="cinematic-intro" id="cinematic-intro" aria-label="11HOPES introduction"><div class="intro-grid"></div><div class="intro-orbit"></div><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES" class="intro-logo"><p>BIG IDEAS DESERVE BETTER SYSTEMS.</p><button type="button" id="skip-intro">Skip introduction <span>↗</span></button></div>{% endif %}
 <main id="main-content" class="page-shell">
@@ -30,7 +45,7 @@
 <script src="{% static 'js/navigation.js' %}" defer></script>
 <script src="{% static 'js/interactions.js' %}" defer></script>
 <script src="{% static 'js/v3-interactions.js' %}" defer></script>
-<script src="{% static 'js/11hops-platform.js' %}" defer></script>
+<script type="module" src="{% static 'js/11hops-platform.js' %}"></script>
 <script src="{% static 'js/11hopes-custom.js' %}" defer></script>
 <script src="{% static 'js/forms.js' %}" defer></script>
 <script src="{% static 'js/i18n.js' %}" defer></script>
