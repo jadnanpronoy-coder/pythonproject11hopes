@@ -67,6 +67,7 @@ class PublicPageTests(TestCase):
         self.assertContains(response,'name="message"')
         self.assertContains(response,'data-form-progress')
         self.assertContains(response,'data-service-guidance')
+        self.assertContains(response,'data-service-guidance-url="/static/js/v4-services.json"')
     def test_contact_query_prefills_selected_service(self):
         response=self.client.get('/contact?service=web-app-development')
         self.assertEqual(response.status_code,200)
