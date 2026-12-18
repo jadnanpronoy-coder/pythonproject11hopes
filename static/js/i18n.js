@@ -6,6 +6,15 @@
   const normalize = value => String(value || '').replace(/\\s+/g, ' ').trim();
   const excluded = 'script,style,noscript,svg,code,pre,textarea,input,select,option,.brand,.footer-brand img,.intro-logo';
   const translate = (root, dictionary) => {
+    const blockSelector = 'h1,h2,h3,h4,p,li,summary,label';
+    const blocks = [];
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches(blockSelector)) blocks.push(root);
+    if (root.querySelectorAll) blocks.push(...root.querySelectorAll(blockSelector));
+    blocks.forEach(el => {
+      if (el.closest(excluded) || el.querySelector('img,svg,input,textarea,select,a,button')) return;
+      const translated = dictionary[normalize(el.textContent)];
+      if (translated) el.textContent = translated;
+    });
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -38,6 +47,7 @@
     .then(response => { if (!response.ok) throw new Error('Bengali dictionary unavailable'); return response.json(); })
     .then(dictionary => {
       translate(document.body, dictionary);
+      if (dictionary[normalize(document.title)]) document.title = dictionary[normalize(document.title)];
       const observer = new MutationObserver(records => records.forEach(record => {
         record.addedNodes.forEach(node => {
           if (node.nodeType === Node.TEXT_NODE) {
