@@ -503,3 +503,103 @@ html[lang^="bn"] .mega-showcase>strong{font-family:'Hind Siliguri','Noto Sans Be
  .hero-typewriter,.orbit-map--six-five:after,.orbit-map--six-five .orbit-node,.orbit-map--six-five .orbit-node:before,.orbit-detail-card.is-entering{animation:none!important}
  .orbit-detail-card__cta,.orbit-detail-nav__item{transition:none!important}
 }
+
+
+/* V13 — orbital service spheres, real pointer/touch rotation and bilingual rhythm. */
+.orbit-map--3d{
+  display:block!important;position:relative!important;isolation:isolate;
+  width:min(1120px,100%);height:clamp(430px,49vw,590px);
+  margin:clamp(18px,2vw,28px) auto 0!important;padding:0!important;
+  perspective:1450px;transform-style:preserve-3d;
+  transform:perspective(1450px) rotateX(var(--orbit-pitch,-7deg)) scale(var(--orbit-zoom,1));
+  cursor:grab;user-select:none;-webkit-user-select:none;
+  touch-action:pan-y;will-change:transform;
+}
+.orbit-map--3d.is-dragging{cursor:grabbing}
+.orbit-map--3d:before,.orbit-map--3d:after{
+  content:"";position:absolute;left:50%;top:50%;width:min(86%,920px);height:72%;
+  border:1px solid rgba(84,210,255,.22);border-radius:50%;
+  transform:translate(-50%,-50%) rotateX(70deg) rotateZ(-8deg);
+  box-shadow:0 0 45px rgba(0,188,255,.12),inset 0 0 35px rgba(0,188,255,.06);
+  pointer-events:none;z-index:0;
+}
+.orbit-map--3d:after{width:min(72%,760px);height:60%;border-color:rgba(148,151,255,.18);transform:translate(-50%,-50%) rotateY(58deg) rotateX(12deg)}
+.orbit-map--3d .orbit-node{
+  position:absolute!important;left:50%;top:50%;display:flex!important;
+  width:clamp(138px,15.4vw,184px)!important;min-height:clamp(138px,15.4vw,184px)!important;
+  aspect-ratio:1/1!important;box-sizing:border-box;
+  flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:15px!important;border-radius:50%!important;
+  border:1px solid rgba(112,220,255,.38)!important;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,255,255,.2),transparent 27%),
+    radial-gradient(circle at 50% 0,rgba(0,207,255,.22),transparent 58%),
+    linear-gradient(145deg,rgba(24,62,103,.98),rgba(5,19,39,.98))!important;
+  box-shadow:inset 0 2px 8px rgba(255,255,255,.13),inset 0 -18px 32px rgba(0,0,0,.26),0 18px 38px rgba(0,0,0,.36),0 0 22px rgba(0,171,255,.12);
+  transform-style:preserve-3d;backface-visibility:hidden;
+  animation:orbit-sphere-breathe 4.6s ease-in-out infinite;
+  animation-delay:calc(var(--node-index,0)*-.31s);
+  transition:border-color .22s,box-shadow .25s,filter .25s;
+  text-align:center;overflow:visible;will-change:transform;
+}
+.orbit-map--3d .orbit-node:after{
+  content:"";position:absolute;inset:5px;border:1px solid rgba(139,228,255,.2);
+  border-radius:50%;transform:translateZ(16px);pointer-events:none;
+  box-shadow:inset 0 0 18px rgba(0,207,255,.1),0 0 15px rgba(0,207,255,.08);
+}
+.orbit-map--3d .orbit-node:before{
+  content:"";position:absolute;inset:-9px;border:1px solid rgba(72,204,255,.24);
+  border-radius:50%;transform:rotateX(72deg) translateZ(-12px);
+  box-shadow:0 0 18px rgba(0,184,255,.14);pointer-events:none;
+}
+.orbit-map--3d .orbit-node__num{position:absolute;top:17px;left:50%;transform:translateX(-50%) translateZ(22px);font:800 9px/1 'DM Sans',sans-serif;letter-spacing:.16em;color:#80eaff}
+.orbit-map--3d .orbit-node__icon{display:grid;place-items:center;width:42px;height:42px;margin-top:9px;border:1px solid rgba(113,222,255,.26);border-radius:14px;background:rgba(0,207,255,.1);color:#9ceeff;font-size:24px;text-shadow:0 0 18px rgba(87,220,255,.7);transform:translateZ(28px)}
+.orbit-map--3d .orbit-node__name{max-width:100%;color:#f1f7ff;font-family:'DM Sans','Hind Siliguri',sans-serif;font-size:clamp(10px,.86vw,12px);font-weight:700;line-height:1.45;letter-spacing:.005em;word-spacing:.1em;text-wrap:balance;transform:translateZ(24px)}
+.orbit-map--3d .orbit-node__hint{color:#6fe3ff;font-size:9px;line-height:1.3;letter-spacing:.05em;transform:translateZ(25px)}
+.orbit-map--3d .orbit-node:hover,.orbit-map--3d .orbit-node:focus-visible,.orbit-map--3d .orbit-node.is-selected{
+  z-index:100!important;filter:brightness(1.16) saturate(1.16);
+  border-color:rgba(126,239,255,.94)!important;
+  box-shadow:inset 0 2px 10px rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.4),0 0 0 7px rgba(0,207,255,.07),0 0 44px rgba(0,202,255,.42)!important;
+  animation:orbit-sphere-dance .72s ease-in-out infinite alternate;
+}
+@keyframes orbit-sphere-breathe{0%,100%{filter:brightness(.98)}50%{filter:brightness(1.08)}}
+@keyframes orbit-sphere-dance{from{margin-top:0;filter:brightness(1.1)}to{margin-top:-7px;filter:brightness(1.28)}}
+.orbit-3d-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px auto 0;color:#83a9c8;font:800 8px/1.4 'DM Sans',sans-serif;letter-spacing:.16em}
+.orbit-3d-controls button{border:1px solid rgba(107,210,255,.28);border-radius:999px;padding:8px 13px;background:rgba(8,31,55,.75);color:#9cecff;font:700 10px/1 'DM Sans',sans-serif;cursor:pointer}
+.orbit-3d-controls button:hover{background:rgba(0,174,255,.16);box-shadow:0 0 18px rgba(0,207,255,.16)}
+.orbit-detail-stage{position:relative;z-index:2}
+.orbit-detail-card__copy h3{word-spacing:.08em;line-height:1.28;letter-spacing:-.015em}
+.orbit-detail-card__description,.orbit-detail-card__includes li,.orbit-detail-card__value p{word-spacing:.09em;line-height:1.85}
+.orbit-detail-card__includes li{overflow-wrap:anywhere}
+.hero-typewriter{word-spacing:.22em;letter-spacing:.035em;padding-inline-end:.08em}
+.hero-typewriter.is-long{word-spacing:.14em;letter-spacing:.012em}
+.hero-lead,.section-heading>p,.manifesto-copy p,.service-card__desc,.orbit-footnote{word-spacing:.09em;line-height:1.85}
+html[lang^="bn"] body{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;word-spacing:.055em}
+html[lang^="bn"] .hero-typewriter{font-family:'Hind Siliguri','Manrope',sans-serif;letter-spacing:0;word-spacing:.12em}
+html[lang^="bn"] .orbit-map--3d .orbit-node__name{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;word-spacing:.08em;font-size:12px;line-height:1.55}
+html[lang^="bn"] .orbit-detail-card__copy h3{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;letter-spacing:0;word-spacing:.07em}
+html[lang^="bn"] .orbit-detail-card__description,html[lang^="bn"] .orbit-detail-card__includes li,html[lang^="bn"] .orbit-detail-card__value p{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:12px;line-height:1.9;word-spacing:.07em}
+body :is(p,li,label,summary,dd,dt){overflow-wrap:break-word;word-spacing:.055em;line-height:1.75}
+body :is(h1,h2,h3,h4){word-spacing:.045em;line-height:1.2}
+body :is(a,button){line-height:1.45}
+.hero-actions{gap:12px}
+@media(max-width:760px){
+ .orbit-map--3d{height:430px;width:100%;margin-top:12px!important}
+ .orbit-map--3d .orbit-node{width:clamp(116px,32vw,145px)!important;min-height:clamp(116px,32vw,145px)!important;padding:11px!important;gap:5px}
+ .orbit-map--3d .orbit-node__num{top:13px;font-size:8px}
+ .orbit-map--3d .orbit-node__icon{width:34px;height:34px;font-size:20px}
+ .orbit-map--3d .orbit-node__name{font-size:9px;line-height:1.4}
+ .orbit-map--3d .orbit-node__hint{font-size:8px}
+ .orbit-3d-controls{gap:8px;font-size:7px;letter-spacing:.1em}
+ .orbit-3d-controls button{padding:7px 10px}
+}
+@media(max-width:420px){
+ .orbit-map--3d{height:390px}
+ .orbit-map--3d .orbit-node{width:112px!important;min-height:112px!important;padding:9px!important}
+ .orbit-map--3d .orbit-node__name{font-size:8px}
+ .orbit-3d-controls>span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .orbit-map--3d .orbit-node,.orbit-map--3d .orbit-node:hover,.orbit-map--3d .orbit-node:focus-visible{animation:none!important}
+ .orbit-3d-controls button{transition:none}
+}
