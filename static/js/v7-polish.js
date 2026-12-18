@@ -49,6 +49,7 @@
         if (charIndex === 0) {
           erasing = false;
           phraseIndex = (phraseIndex + 1) % phrases.length;
+          typewriter.classList.toggle('is-long', phraseIndex === 2);
           window.setTimeout(tick, 320);
           return;
         }
