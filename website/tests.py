@@ -19,10 +19,19 @@ class PublicPageTests(TestCase):
         response=self.client.get('/')
         self.assertContains(response,'class="nav-pill-group"')
         self.assertContains(response,'href="/mission-vision"')
-        self.assertNotContains(response,'class="language-switch"')
+        self.assertContains(response,'class="language-switch"')
+        self.assertContains(response,'href="?lang=bn"')
+        self.assertContains(response,'href="?lang=en"')
+        self.assertContains(response,'class="nav-pill-group"')
         slugs=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
         for slug in slugs:
             with self.subTest(slug=slug): self.assertContains(response,f'href="/solutions/{slug}"')
+    def test_language_preference_persists_in_session(self):
+        response=self.client.get('/?lang=bn')
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(self.client.session.get('site_lang'),'bn')
+        response=self.client.get('/about')
+        self.assertContains(response,'lang="bn-BD"')
     def test_all_eleven_service_pages_render(self):
         slugs=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
         for slug in slugs:
