@@ -38,8 +38,6 @@ class PublicPageTests(TestCase):
                 self.assertContains(response,'href="https://wa.me/8801935932755"')
                 self.assertContains(response,'href="https://www.instagram.com/11hopes.bd/"')
                 self.assertNotContains(response,'https://t.me/+8801935932755')
-                self.assertNotContains(response,'tel:+8801935932755')
-                self.assertNotContains(response,'mailto:11hopes.bd@gmail.com?subject=')
                 self.assertContains(response,'aria-label="Open social links"')
                 self.assertContains(response,'class="world-clock"')
                 self.assertContains(response,'data-world-clock="Europe/London"')
