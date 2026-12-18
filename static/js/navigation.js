@@ -28,7 +28,7 @@
       closeTimer = window.setTimeout(() => {
         group.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
-      }, 360);
+      }, 180);
     });
     panel.addEventListener('pointerenter', () => {
       if (closeTimer) window.clearTimeout(closeTimer);
