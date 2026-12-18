@@ -63,3 +63,14 @@ body :is(button:not(.mobile-menu-toggle):not(#skip-intro),input[type="submit"]):
 @media(prefers-reduced-motion:reduce){
   body :is(.header-cta,.button,.lusion-button,.closing-cta a,.inquiry-form button,.auth-btn,.google-btn,.contact-hub-toggle,.contact-hub-link,button[type="submit"],input[type="submit"],.language-switch a,.nav-language-switch button){transition:none}
 }
+
+
+/* Contact hub: keep the launcher interactive; opened destination tiles stay visually calm on hover. */
+.contact-hub.is-open .contact-hub-panel .contact-hub-link:hover{
+  color:#f4f8ff!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+  border-color:rgba(255,255,255,.11)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08)!important;
+  transform:none!important;
+  filter:none!important;
+}
