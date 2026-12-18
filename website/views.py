@@ -130,7 +130,7 @@ def account(request):
 
 def logout_view(request):
     if request.method=='POST': logout(request)
-    return redirect('home')
+    return redirect('/')
 
 
 def robots_txt(request):
