@@ -3,7 +3,7 @@
   'use strict';
   const isBangla = document.documentElement.lang.toLowerCase().startsWith('bn');
   if (!isBangla) return;
-  const normalize = value => String(value || '').replace(/\\s+/g, ' ').trim();
+  const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
   const excluded = 'script,style,noscript,svg,code,pre,textarea,input,select,option,.brand,.footer-brand img,.intro-logo';
   const translate = (root, dictionary) => {
     const blockSelector = 'h1,h2,h3,h4,p,li,summary,label';
@@ -29,8 +29,8 @@
       const original = normalize(node.nodeValue);
       const translated = dictionary[original];
       if (!translated) return;
-      const leading = (node.nodeValue.match(/^\\s*/) || [''])[0];
-      const trailing = (node.nodeValue.match(/\\s*$/) || [''])[0];
+      const leading = (node.nodeValue.match(/^\s*/) || [''])[0];
+      const trailing = (node.nodeValue.match(/\s*$/) || [''])[0];
       node.nodeValue = leading + translated + trailing;
     });
     root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el => {
