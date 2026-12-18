@@ -202,8 +202,8 @@
   map.style.touchAction = 'none';
   const render = () => {
     const rect = map.getBoundingClientRect();
-    const radiusX = Math.max(110, Math.min(rect.width * (rect.width < 620 ? .36 : .405), 520));
-    const radiusY = Math.max(100, Math.min(rect.height * .34, 190));
+    const radiusX = Math.max(110, Math.min(rect.width * (rect.width < 760 ? .42 : .405), 520));
+    const radiusY = Math.max(100, Math.min(rect.height * (rect.width < 760 ? .40 : .34), 190));
     const depth = Math.min(radiusX * .42, 175);
     nodes.forEach((node, index) => {
       const angle = (index / nodes.length) * Math.PI * 2 + yaw * Math.PI / 180;
