@@ -206,7 +206,7 @@
   border-color:rgba(200,244,126,.48);
   background:radial-gradient(ellipse at 100% 0%,rgba(200,244,126,.13),transparent 46%),linear-gradient(145deg,#17364d,#081a2d);
   box-shadow:0 32px 76px rgba(0,0,0,.38),0 0 34px rgba(94,174,199,.13),inset 0 1px rgba(255,255,255,.1);
-  transform:perspective(1100px) translate3d(0,-9px,0) rotateX(0);
+  transform:perspective(1100px) translate3d(0,-9px,0) rotateX(var(--card-pointer-y,0deg)) rotateY(var(--card-pointer-x,0deg));
 }
 .service-card:hover::before{transform:translateX(105%)}
 .service-card:hover::after{transform:translate(-10px,8px) scale(1.08);border-color:rgba(200,244,126,.24)}
