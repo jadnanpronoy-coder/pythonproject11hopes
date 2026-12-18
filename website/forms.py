@@ -5,11 +5,13 @@ from django.core.exceptions import ValidationError
 from .models import Inquiry, SERVICE_CHOICES
 User=get_user_model()
 class InquiryForm(forms.ModelForm):
+    email=forms.EmailField(required=False, widget=forms.EmailInput(attrs={'autocomplete':'email'}))
+    phone=forms.CharField(required=True, widget=forms.TextInput(attrs={'autocomplete':'tel','inputmode':'tel','maxlength':'40'}))
     website=forms.CharField(required=False,widget=forms.TextInput(attrs={'tabindex':'-1','autocomplete':'off','aria-hidden':'true'}))
     consent=forms.BooleanField(required=True,label='I agree that 11HOPES may use these details to respond to my request.')
     class Meta:
         model=Inquiry
-        fields=['name','email','phone','company','service','budget','contact_method','preferred_time','message']
+        fields=['name','email','phone','company','service','budget']
         widgets={'name':forms.TextInput(attrs={'autocomplete':'name','maxlength':'120'}),'email':forms.EmailInput(attrs={'autocomplete':'email'}),'phone':forms.TextInput(attrs={'autocomplete':'tel'}),'company':forms.TextInput(attrs={'autocomplete':'organization','placeholder':'Company or organisation (optional)'}),'service':forms.Select(attrs={'data-service-select':True,'required':True}),'contact_method':forms.Select(attrs={'class':'inquiry-select'}),'preferred_time':forms.TextInput(attrs={'placeholder':'e.g. Weekday afternoon','autocomplete':'off'}),'message':forms.Textarea(attrs={'rows':5,'minlength':15,'maxlength':6000,'placeholder':'Tell us about your goals, current challenges, expected outcome and any important timeline…','data-project-message':True})}
     def clean_website(self):
         value=self.cleaned_data.get('website','')
