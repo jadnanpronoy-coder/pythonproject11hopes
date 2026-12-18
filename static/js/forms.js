@@ -28,7 +28,9 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const messageUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(buildMessage());
+    const enquiryMessage = buildMessage();
+    if (form.elements.message) form.elements.message.value = enquiryMessage;
+    const messageUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(enquiryMessage);
     const popup = window.open('about:blank', '_blank');
     if (fallback) {
       fallback.href = messageUrl;
