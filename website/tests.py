@@ -62,6 +62,34 @@ class PublicPageTests(TestCase):
         self.assertContains(response,'data-service-select')
         self.assertContains(response,'data-inquiry-form')
         self.assertContains(response,'Continue with WhatsApp')
+        self.assertContains(response,'name="contact_method"')
+        self.assertContains(response,'name="preferred_time"')
+        self.assertContains(response,'name="message"')
+        self.assertContains(response,'data-form-progress')
+        self.assertContains(response,'data-service-guidance')
+    def test_contact_query_prefills_selected_service(self):
+        response=self.client.get('/contact?service=web-app-development')
+        self.assertEqual(response.status_code,200)
+        self.assertContains(response,'value="web-app-development" selected')
+    def test_legacy_page_paths_redirect_to_canonical_django_routes(self):
+        for old,new in [('/portfolio','/ventures'),('/privacy-policy','/privacy'),('/terms-conditions','/terms')]:
+            with self.subTest(path=old):
+                response=self.client.get(old)
+                self.assertEqual(response.status_code,301)
+                self.assertEqual(response['Location'],new)
+    def test_about_and_brand_pages_use_cached_static_assets(self):
+        about=self.client.get('/about')
+        self.assertContains(about,'/static/assets/images/founder/founder-adnan.webp')
+        self.assertNotContains(about,'data:image/')
+        brand=self.client.get('/brand')
+        self.assertContains(brand,'/static/assets/images/brand/11hopes-logo-vector.svg')
+        self.assertContains(brand,'/static/assets/images/brand/11HOPES-3D-chrome-on-black-4K.jpg')
+        self.assertNotContains(brand,'data:image/')
+    def test_privacy_page_describes_the_live_enquiry_flow(self):
+        response=self.client.get('/privacy')
+        self.assertContains(response,'phone number')
+        self.assertContains(response,'preferred contact method')
+        self.assertContains(response,'WhatsApp/Meta')
     def test_unknown_page_is_404(self):
         self.assertEqual(self.client.get('/not-a-real-page').status_code,404)
 
@@ -70,17 +98,21 @@ class InquiryTests(TestCase):
         response=self.client.post('/consultation/',{
             'name':'Test User','email':'','phone':'+8801000000000','company':'Test Co',
             'service':'web-app-development','budget':'BDT 50,000 – 100,000',
+            'contact_method':'WhatsApp','preferred_time':'Weekday afternoon',
             'message':'We need a new corporate website.','consent':'on','website':''})
         self.assertRedirects(response,'/consultation/success/')
         self.assertEqual(Inquiry.objects.count(),1)
         self.assertTrue(Inquiry.objects.first().privacy_consent)
         self.assertEqual(Inquiry.objects.first().message,'We need a new corporate website.')
-    def test_quick_enquiry_without_message_gets_a_safe_summary(self):
-        self.client.post('/consultation/',{'name':'Test User','email':'','phone':'+8801000000000','service':'web-app-development','consent':'on','website':''})
-        self.assertEqual(Inquiry.objects.count(),1)
-        self.assertIn('11HOPES quick contact form',Inquiry.objects.first().message)
+        self.assertEqual(Inquiry.objects.first().contact_method,'WhatsApp')
+        self.assertEqual(Inquiry.objects.first().preferred_time,'Weekday afternoon')
+    def test_project_brief_is_required(self):
+        response=self.client.post('/consultation/',{'name':'Test User','email':'','phone':'+8801000000000','service':'web-app-development','contact_method':'WhatsApp','consent':'on','website':''})
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(Inquiry.objects.count(),0)
+        self.assertIn('message',response.context['form'].errors)
     def test_inquiry_requires_phone_but_not_email(self):
-        response=self.client.post('/consultation/',{'name':'Test User','email':'','service':'web-app-development','consent':'on','website':''})
+        response=self.client.post('/consultation/',{'name':'Test User','email':'','service':'web-app-development','contact_method':'WhatsApp','message':'Please call me about a new website project.','consent':'on','website':''})
         self.assertEqual(response.status_code,200)
         self.assertEqual(Inquiry.objects.count(),0)
 
