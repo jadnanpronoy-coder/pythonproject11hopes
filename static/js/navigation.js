@@ -1,24 +1,48 @@
-/* 11HOPES primary navigation: hover, keyboard focus, click/touch and Escape support. */
+/* 11HOPES primary navigation + mobile-first content safety. */
 (() => {
   'use strict';
+  const header = document.querySelector('.global-header');
   const nav = document.querySelector('#primary-navigation');
-  const menuToggle = document.querySelector('.mobile-menu-toggle');
-  const groups = [...document.querySelectorAll('.nav-mega-wrap')];
+  const toggle = document.querySelector('.mobile-menu-toggle');
+  if (!header || !nav || !toggle) return;
   const mobile = () => window.matchMedia('(max-width: 820px)').matches;
+  const groups = [...nav.querySelectorAll('.nav-mega-wrap')];
   const closeGroups = (except = null) => groups.forEach(group => {
     if (group === except) return;
     group.classList.remove('is-open');
     group.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
   });
+  const setMenu = (open, returnFocus = false) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    nav.classList.toggle('is-open', open && mobile());
+    nav.setAttribute('aria-hidden', String(!open && mobile()));
+    document.body.classList.toggle('mobile-navigation-open', open && mobile());
+    if (!open) closeGroups();
+    if (returnFocus) toggle.focus({preventScroll: true});
+  };
+  if (!nav.querySelector('.mobile-nav-cta')) {
+    const source = header.querySelector('.header-cta');
+    if (source) {
+      const cta = source.cloneNode(true);
+      cta.className = 'mobile-nav-cta';
+      cta.innerHTML = 'Start a conversation <span aria-hidden="true">↗</span>';
+      cta.removeAttribute('aria-label');
+      nav.appendChild(cta);
+    }
+  }
+  toggle.addEventListener('click', event => {
+    event.preventDefault();
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
   groups.forEach(group => {
-    let closeTimer = null;
     const trigger = group.querySelector('.nav-dropdown-trigger');
     const panel = group.querySelector('.nav-mega');
     if (!trigger || !panel) return;
-    // Keep the panel open while the pointer travels from the pill into the floating panel.
+    let closeTimer;
     group.addEventListener('pointerenter', () => {
       if (mobile()) return;
-      if (closeTimer) window.clearTimeout(closeTimer);
+      clearTimeout(closeTimer);
       closeGroups(group);
       group.classList.add('is-open');
       trigger.setAttribute('aria-expanded', 'true');
@@ -28,11 +52,9 @@
       closeTimer = window.setTimeout(() => {
         group.classList.remove('is-open');
         trigger.setAttribute('aria-expanded', 'false');
-      }, 180);
+      }, 160);
     });
-    panel.addEventListener('pointerenter', () => {
-      if (closeTimer) window.clearTimeout(closeTimer);
-    });
+    panel.addEventListener('pointerenter', () => clearTimeout(closeTimer));
     trigger.addEventListener('click', event => {
       if (!mobile()) return;
       event.preventDefault();
@@ -41,33 +63,37 @@
       group.classList.toggle('is-open', open);
       trigger.setAttribute('aria-expanded', String(open));
     });
-    group.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        group.classList.remove('is-open');
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus();
-      }
-    });
   });
-  menuToggle?.addEventListener('click', () => {
-    const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-    menuToggle.setAttribute('aria-expanded', String(open));
-    nav?.classList.toggle('is-open', open);
-    menuToggle.querySelector('.sr-only')?.replaceChildren(document.createTextNode(open ? 'Close menu' : 'Open menu'));
-    if (!open) closeGroups();
-  });
-  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    if (!mobile()) return;
-    nav.classList.remove('is-open');
-    menuToggle?.setAttribute('aria-expanded', 'false');
-    closeGroups();
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    if (mobile() && !link.classList.contains('nav-dropdown-trigger')) setMenu(false);
   }));
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.nav-mega-wrap')) closeGroups();
-    if (mobile() && nav && !nav.contains(event.target) && !menuToggle?.contains(event.target)) {
-      nav.classList.remove('is-open');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-    }
+  document.addEventListener('pointerdown', event => {
+    if (mobile() && nav.classList.contains('is-open') && !header.contains(event.target)) setMenu(false);
   });
-  window.addEventListener('resize', () => { if (!mobile()) { nav?.classList.remove('is-open'); menuToggle?.setAttribute('aria-expanded', 'false'); closeGroups(); } });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const openGroup = nav.querySelector('.nav-mega-wrap.is-open');
+    if (openGroup) {
+      closeGroups();
+      openGroup.querySelector('.nav-dropdown-trigger')?.focus({preventScroll: true});
+    } else if (nav.classList.contains('is-open')) setMenu(false, true);
+  });
+  window.addEventListener('resize', () => {
+    if (!mobile()) {
+      nav.classList.remove('is-open');
+      nav.removeAttribute('aria-hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+      document.body.classList.remove('mobile-navigation-open');
+      closeGroups();
+    } else {
+      nav.setAttribute('aria-hidden', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    }
+  }, {passive: true});
+  const makeContentSafe = () => {
+    document.querySelectorAll('.service-card').forEach(card => card.classList.add('is-card-visible', 'is-in-view', 'is-visible'));
+    if (mobile()) document.querySelectorAll('.page-shell [data-reveal], .page-shell .reveal').forEach(node => node.classList.add('is-visible', 'is-in-view'));
+  };
+  makeContentSafe();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', makeContentSafe, {once: true});
 })();
