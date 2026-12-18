@@ -20,8 +20,8 @@ class PublicPageTests(TestCase):
         self.assertContains(response,'class="nav-pill-group"')
         self.assertContains(response,'href="/mission-vision"')
         self.assertContains(response,'class="language-switch"')
-        self.assertContains(response,'href="?lang=bn"')
-        self.assertContains(response,'href="?lang=en"')
+        self.assertContains(response,'href="/?lang=bn"')
+        self.assertContains(response,'href="/?lang=en"')
         self.assertContains(response,'class="nav-pill-group"')
         slugs=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
         for slug in slugs:
