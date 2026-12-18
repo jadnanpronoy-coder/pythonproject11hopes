@@ -68,9 +68,8 @@ class PublicPageTests(TestCase):
 class InquiryTests(TestCase):
     def test_valid_consultation_creates_inquiry(self):
         response=self.client.post('/consultation/',{
-            'name':'Test User','email':'test@example.com','phone':'+8801000000000','company':'Test Co',
-            'service':'web-app-development','budget':'Other / To discuss','contact_method':'Email',
-            'preferred_time':'Weekday afternoon','message':'We need a new corporate website.',
+            'name':'Test User','email':'','phone':'+8801000000000','company':'Test Co',
+            'service':'web-app-development','budget':'BDT 50,000 – 100,000',
             'consent':'on','website':''})
         self.assertRedirects(response,'/consultation/success/')
         self.assertEqual(Inquiry.objects.count(),1)
