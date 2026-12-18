@@ -608,3 +608,10 @@ body :is(a,button){line-height:1.45}
 .orbit-map--3d{touch-action:none}
 .orbit-map--3d .orbit-node:hover,.orbit-map--3d .orbit-node:focus-visible,.orbit-map--3d .orbit-node.is-selected{scale:1.07}
 @media(max-width:760px){.orbit-map--3d{touch-action:none}}
+
+/* Site-wide bilingual text rhythm and inline action separation. */
+body :is(p,li,label,summary,dd,dt,blockquote){word-spacing:.075em;line-height:1.82}
+body :is(h1,h2,h3,h4){word-spacing:.06em;line-height:1.24}
+html[lang^="bn"] body :is(p,li,label,summary,dd,dt){font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;word-spacing:.075em;line-height:1.9}
+html[lang^="bn"] body :is(h1,h2,h3,h4){font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;word-spacing:.06em;line-height:1.35;letter-spacing:0}
+.closing-cta a+a,.hero-actions a+a{margin-inline-start:12px}
