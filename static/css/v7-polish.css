@@ -316,3 +316,16 @@ html[lang^="bn"] .mega-showcase>strong{font-family:'Hind Siliguri','Noto Sans Be
 @media(prefers-reduced-motion:reduce){
  .quick-field input,.quick-field select,.inquiry-form--quick .quick-submit{transition:none!important}
 }
+
+
+/* Service research panel: useful context without distracting from the enquiry path. */
+.service-reference{position:relative;overflow:hidden;background:radial-gradient(ellipse at 95% 0,rgba(0,207,255,.075),transparent 35%),linear-gradient(145deg,rgba(8,25,46,.7),rgba(4,13,26,.72));border-top:1px solid rgba(124,181,226,.1);border-bottom:1px solid rgba(124,181,226,.1)}
+.service-reference .container{max-width:900px}
+.service-reference h2{max-width:24ch;margin:8px 0 14px;color:#f0f6ff}
+.service-reference .lead{max-width:78ch;font-size:14px;line-height:1.85}
+.service-reference__links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 12px;padding:0;list-style:none}
+.service-reference__links a{display:inline-flex;align-items:center;min-height:38px;padding:8px 12px;border:1px solid rgba(0,207,255,.22);border-radius:10px;background:rgba(0,207,255,.055);color:#8ce7ff;font-size:11px;font-weight:700;transition:transform .25s cubic-bezier(.16,1.4,.3,1),background .2s,border-color .2s}
+.service-reference__links a:hover{transform:translateY(-3px);background:rgba(0,207,255,.11);border-color:rgba(0,207,255,.42)}
+.service-reference__note{margin:14px 0 0;color:#8197b0;font-size:10px;line-height:1.6}
+@media(max-width:600px){.service-reference__links{display:grid;grid-template-columns:1fr}.service-reference__links a{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.service-reference__links a{transition:none!important}}
