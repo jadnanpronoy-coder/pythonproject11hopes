@@ -1,3 +1,4 @@
+{% load static %}
 <section class="contact-inquiry-wrap" id="start">
   <div class="inquiry-intro">
     <p class="eyebrow">START A CONVERSATION · 11HOPES</p>
@@ -15,7 +16,7 @@
     </div>
   </div>
 
-  <form class="inquiry-form inquiry-form--quick" data-inquiry-form data-whatsapp-number="{{ whatsapp_number }}" method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}">
+  <form class="inquiry-form inquiry-form--quick" data-inquiry-form data-whatsapp-number="{{ whatsapp_number }}" data-service-guidance-url="{% static 'js/v4-services.json' %}" method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}">
     {% csrf_token %}
     <div class="form-honey" aria-hidden="true"><label>Leave this field empty{{ form.website }}</label></div>
     <div class="inquiry-form-head">
