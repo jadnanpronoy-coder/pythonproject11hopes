@@ -18,6 +18,7 @@ from core.models import DeveloperApplication
 CONTENT_MAP={
  '/':'home','/about':'about','/leadership':'leadership','/mission-vision':'mission-vision','/solutions':'solutions','/products':'products',
  '/ventures':'ventures','/brand':'brand','/contact':'contact','/privacy':'privacy','/terms':'terms',
+ '/cookie-policy':'cookie-policy','/disclaimer':'disclaimer','/accessibility':'accessibility','/acceptable-use':'acceptable-use','/refund-policy':'refund-policy','/intellectual-property':'intellectual-property','/security':'security','/data-request':'data-request',
 }
 SERVICE_ORDER=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
 
@@ -135,7 +136,7 @@ def robots_txt(request):
 
 def sitemap_xml(request):
     from xml.sax.saxutils import escape
-    paths=['/','/about','/leadership','/mission-vision','/solutions','/products','/ventures','/brand','/contact','/consultation','/privacy','/terms']
+    paths=['/','/about','/leadership','/mission-vision','/solutions','/products','/ventures','/brand','/contact','/consultation','/privacy','/terms','/cookie-policy','/disclaimer','/accessibility','/acceptable-use','/refund-policy','/intellectual-property','/security','/data-request']
     service_data=json.loads((Path(settings.BASE_DIR)/'website'/'services.json').read_text())
     paths += [f'/solutions/{slug}' for slug in service_data]
     body='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
