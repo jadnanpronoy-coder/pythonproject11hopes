@@ -603,3 +603,8 @@ body :is(a,button){line-height:1.45}
  .orbit-map--3d .orbit-node,.orbit-map--3d .orbit-node:hover,.orbit-map--3d .orbit-node:focus-visible{animation:none!important}
  .orbit-3d-controls button{transition:none}
 }
+
+/* Interaction refinements for the service planet. */
+.orbit-map--3d{touch-action:none}
+.orbit-map--3d .orbit-node:hover,.orbit-map--3d .orbit-node:focus-visible,.orbit-map--3d .orbit-node.is-selected{scale:1.07}
+@media(max-width:760px){.orbit-map--3d{touch-action:none}}
