@@ -57,11 +57,13 @@
     panel.addEventListener('pointerenter', () => clearTimeout(closeTimer));
     trigger.addEventListener('click', event => {
       if (!mobile()) return;
+      // First tap opens the submenu; a second tap on the expanded trigger
+      // follows its real href, so the parent page is never unreachable.
+      if (group.classList.contains('is-open')) return;
       event.preventDefault();
-      const open = !group.classList.contains('is-open');
       closeGroups(group);
-      group.classList.toggle('is-open', open);
-      trigger.setAttribute('aria-expanded', String(open));
+      group.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
     });
   });
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
