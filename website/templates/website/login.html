@@ -1,5 +1,1 @@
-{% extends 'website/form_page.html' %}
-{% block content %}
-{% with heading='Welcome back' submit_label='Sign in securely' %}{{ block.super }}{% endwith %}
-<div class="auth-aux auth-aux--login"><a href="{% url 'password_reset' %}">Forgot your password?</a><span>New to 11HOPES? <a href="{% url 'register' %}">Create an account</a></span></div>
-{% endblock %}
+{% extends 'website/form_page.html' %}{% block content %}{% with heading='Welcome back' submit_label='Sign in securely' %}{{ block.super }}{% endwith %}{% endblock %}
