@@ -1,0 +1,613 @@
+{
+  "title": "11HOPES Django Rebuild — Design and Interaction Preservation Inventory",
+  "source_archive": "11HOPES-PHP-CUSTOM-BUILD.zip",
+  "source_archive_size_bytes": 49717422,
+  "runtime_asset_count": 66,
+  "runtime_assets_byte_for_byte_match_count": 66,
+  "runtime_assets": [
+    {
+      "source": "public/js/v5-interactive-experience.js",
+      "destination": "static/js/v5-interactive-experience.js",
+      "size_bytes": 4051,
+      "sha256": "ab281325df97201908fefc3affcecdbfa9638d94f41073a46a79e01f44914400",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/navigation.js",
+      "destination": "static/js/navigation.js",
+      "size_bytes": 93,
+      "sha256": "01059452dcb056075c9b674f6a6191f94cbacf3f8ff09737d98d3183efcb315e",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/v4-services.json",
+      "destination": "static/js/v4-services.json",
+      "size_bytes": 9078,
+      "sha256": "5c5e4834d0895a30f143f03ef4277de9531ce57a8d42d36023d341e558cc9512",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/v3-interactions.js",
+      "destination": "static/js/v3-interactions.js",
+      "size_bytes": 3366,
+      "sha256": "758c203cf2952aea8ef56da2a2ffc9eea31c65341c1c62a136b38a3bf625935f",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/11hopes-custom.js",
+      "destination": "static/js/11hopes-custom.js",
+      "size_bytes": 1522,
+      "sha256": "3bd01dc304edb435b448dc41d719d13e7455b534088d5aafd80c60113eed1b79",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/11hops-platform.js",
+      "destination": "static/js/11hops-platform.js",
+      "size_bytes": 17275,
+      "sha256": "0d182d71ab54ad73527e69d9fd5abd40efe7b20b65d444ac086924fdada92724",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/i18n.js",
+      "destination": "static/js/i18n.js",
+      "size_bytes": 948,
+      "sha256": "cd701b40ceafc788fa1fc4180cdef33d6af3883da8d2d00f7d7ee3e544d1a8cc",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/supabase-config.php",
+      "destination": "static/js/supabase-config.php",
+      "size_bytes": 688,
+      "sha256": "8b8badae82eb92acfcd17dbdffd155f4de9b5edbb6d6d2d252f90a92a299860b",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/supabase-config.js",
+      "destination": "static/js/supabase-config.js",
+      "size_bytes": 462,
+      "sha256": "17ea8fdb32e561d80b49be9fca5ea29e5da67f3651f643eb3948b7f9fa1e8229",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/v6-upgrades.js",
+      "destination": "static/js/v6-upgrades.js",
+      "size_bytes": 2795,
+      "sha256": "83393c11db098118a873193a1e4fcf61f34c1aa3193f9a0e733ee760943b6aef",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/interactions.js",
+      "destination": "static/js/interactions.js",
+      "size_bytes": 89,
+      "sha256": "51205ba61273891eb164675a7e97e0cb9f071b780d988a6faf2b3cd1b10c54d5",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/.env.example",
+      "destination": "static/js/.env.example",
+      "size_bytes": 106,
+      "sha256": "15f73a5d09f857a9551f7a849823c5e5c2ed0ec9be9ce8d15496a80d8af72bbf",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/v4-home-experience.js",
+      "destination": "static/js/v4-home-experience.js",
+      "size_bytes": 11642,
+      "sha256": "56c456b329ab46d3667345b2a5a2a97425f0583f2c9e55174b1b17569042a8b7",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/main.js",
+      "destination": "static/js/main.js",
+      "size_bytes": 145,
+      "sha256": "66a2ee37c8140dd1b76263801406be853162e28132356e8767410b06cd5958ae",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/js/forms.js",
+      "destination": "static/js/forms.js",
+      "size_bytes": 93,
+      "sha256": "d2d2cdf6cd25910ceb516b558f40ef4fc4b84ae78c367e747ec6e2dd07f6921d",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/v4-home-experience.css",
+      "destination": "static/css/v4-home-experience.css",
+      "size_bytes": 35779,
+      "sha256": "ca276082e1bdc391860ce73a4bfc177521624f2651972331f68178e1c5a9da88",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/v5-interactive-experience.css",
+      "destination": "static/css/v5-interactive-experience.css",
+      "size_bytes": 10458,
+      "sha256": "862e6b9cae909b26a994dc2b2cb60f1c07d9f29758f66bdd1cc7e8153519289a",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/software-product-development.css",
+      "destination": "static/css/pages/software-product-development.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/web-app-development.css",
+      "destination": "static/css/pages/web-app-development.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/terms.css",
+      "destination": "static/css/pages/terms.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/ecommerce-logistics.css",
+      "destination": "static/css/pages/ecommerce-logistics.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/business-management-erp.css",
+      "destination": "static/css/pages/business-management-erp.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/fintech-payment-solutions.css",
+      "destination": "static/css/pages/fintech-payment-solutions.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/ventures.css",
+      "destination": "static/css/pages/ventures.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/digital-marketing-growth.css",
+      "destination": "static/css/pages/digital-marketing-growth.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/ai-data-business-intelligence.css",
+      "destination": "static/css/pages/ai-data-business-intelligence.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/customer-experience-crm.css",
+      "destination": "static/css/pages/customer-experience-crm.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/privacy.css",
+      "destination": "static/css/pages/privacy.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/solutions.css",
+      "destination": "static/css/pages/solutions.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/creative-media-production.css",
+      "destination": "static/css/pages/creative-media-production.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/products.css",
+      "destination": "static/css/pages/products.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/marketing-automation-communication.css",
+      "destination": "static/css/pages/marketing-automation-communication.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/about.css",
+      "destination": "static/css/pages/about.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/it-consulting-digital-transformation.css",
+      "destination": "static/css/pages/it-consulting-digital-transformation.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/contact.css",
+      "destination": "static/css/pages/contact.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/pages/brand.css",
+      "destination": "static/css/pages/brand.css",
+      "size_bytes": 34039,
+      "sha256": "c9ad69528a26430caa3e698e4e37604997d257f1e79e5c523e4190f55c418549",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/components.css",
+      "destination": "static/css/components.css",
+      "size_bytes": 540,
+      "sha256": "54d479f707c1f148855f6ec9500478f6546d39b1cba5849e85308b2c510ff6d1",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/v3-design-system.css",
+      "destination": "static/css/v3-design-system.css",
+      "size_bytes": 7494,
+      "sha256": "853a83695df77f4e6aabd7b7a9cfe9e9fb96bb56139920d115aedff5a0af069d",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/v6-upgrades.css",
+      "destination": "static/css/v6-upgrades.css",
+      "size_bytes": 1628,
+      "sha256": "bbc426d9bd3107edb10ff760246bb0167d5b4aef310e5df1622f9650bf24326e",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/platform.css",
+      "destination": "static/css/platform.css",
+      "size_bytes": 7246,
+      "sha256": "1a0188a445344bb1061026a5988e7806efcd78cff69718fe94879d999c2df954",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/main.css",
+      "destination": "static/css/main.css",
+      "size_bytes": 162,
+      "sha256": "e0958acd6f4f82510b8904ed69949bb4156936957df7bfd638df3a6c744b593c",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/animations.css",
+      "destination": "static/css/animations.css",
+      "size_bytes": 237,
+      "sha256": "d35f76180fbc5f34cda34baae9c201ab0a5959c264879ec4d6686968e43dedc9",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/11hopes-custom.css",
+      "destination": "static/css/11hopes-custom.css",
+      "size_bytes": 17398,
+      "sha256": "52e3a78f7318c0819dcb7ad0ad19e86eaaaac67db385e02749a5b309016e7a86",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/css/responsive.css",
+      "destination": "static/css/responsive.css",
+      "size_bytes": 1729,
+      "sha256": "7e7763e9a9a9f8357d9091d50a8f14363709af445cf7385f3edfddb52393e4ca",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11HOPES-3D-black-on-white-4K.webp",
+      "destination": "static/assets/images/brand/11HOPES-3D-black-on-white-4K.webp",
+      "size_bytes": 27732,
+      "sha256": "329b936240de4ebecca31015d5d4dc2a934e8e51f8a85b84a1bce253cbb319b3",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11HOPES-3D-black-on-white-4K.png",
+      "destination": "static/assets/images/brand/11HOPES-3D-black-on-white-4K.png",
+      "size_bytes": 519135,
+      "sha256": "e2d0262666642183e033451d2bf33849ad83020bb09e99b200b0b8915072101c",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11HOPES-3D-chrome-on-black-4K.png",
+      "destination": "static/assets/images/brand/11HOPES-3D-chrome-on-black-4K.png",
+      "size_bytes": 587209,
+      "sha256": "95d05440e427079f6541bdfa940f98fa222a089dfe00d1116d85797309372719",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11hopes-logo-chrome-transparent.webp",
+      "destination": "static/assets/images/brand/11hopes-logo-chrome-transparent.webp",
+      "size_bytes": 48528,
+      "sha256": "3aa111dc994015a5a8531404320f6673901ef605faa592413e29043aa02bed17",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/favicon.svg",
+      "destination": "static/assets/images/brand/favicon.svg",
+      "size_bytes": 326,
+      "sha256": "07160094dd76917f51133a024221a5cee252c8657defb74b1f603024bf81ef60",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11hopes-logo-chrome-on-black.png",
+      "destination": "static/assets/images/brand/11hopes-logo-chrome-on-black.png",
+      "size_bytes": 184908,
+      "sha256": "11d0b3a31ceeaec6112ce1b568603c517cf50cf5260e4a4ef2f39cac820d0375",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11hopes-logo-black-transparent.png",
+      "destination": "static/assets/images/brand/11hopes-logo-black-transparent.png",
+      "size_bytes": 166906,
+      "sha256": "73d09b03f7ad52ccdb5746c57be640d54320a75e5f7c7fd607ecf06b3ca29e81",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11hopes-logo-chrome-transparent.png",
+      "destination": "static/assets/images/brand/11hopes-logo-chrome-transparent.png",
+      "size_bytes": 131168,
+      "sha256": "7bc6f08a3526dde3ba0a01b312a551d30c486f851412a0090b6b7418091fbb44",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11HOPES-3D-black-on-white-4K.jpg",
+      "destination": "static/assets/images/brand/11HOPES-3D-black-on-white-4K.jpg",
+      "size_bytes": 87329,
+      "sha256": "76595cfb88543fdd21b3fc73891e7be7474cb5947e4ebdcdd422e9c84db84ecf",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11HOPES-3D-chrome-on-black-4K.webp",
+      "destination": "static/assets/images/brand/11HOPES-3D-chrome-on-black-4K.webp",
+      "size_bytes": 33758,
+      "sha256": "a9b1bc4f4c5ac62bf45b5ecc6dd975561edd237e0334523b0074306f11c989f9",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11HOPES-3D-chrome-on-black-4K.jpg",
+      "destination": "static/assets/images/brand/11HOPES-3D-chrome-on-black-4K.jpg",
+      "size_bytes": 94578,
+      "sha256": "9e777b84807afd9dd3eeaf5ba4efae78b11c4c683a639fe6cd183286983ea1a1",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/brand/11hopes-logo-vector.svg",
+      "destination": "static/assets/images/brand/11hopes-logo-vector.svg",
+      "size_bytes": 32508,
+      "sha256": "c45e3acdd6b5fb44ec5058d8a79c3bd4ca485e101746c13ae529d622bb0cc683",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/founder/jannatul-adnan-pronoy-founder-portrait-v5.webp",
+      "destination": "static/assets/images/founder/jannatul-adnan-pronoy-founder-portrait-v5.webp",
+      "size_bytes": 113994,
+      "sha256": "d67c6b12889e5909bbe42737376a4ea511a2b5f107c13b1c30d801575fc4e9e7",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/founder/732769732_122136570183132937_5174129356747701800_n.webp",
+      "destination": "static/assets/images/founder/732769732_122136570183132937_5174129356747701800_n.webp",
+      "size_bytes": 96278,
+      "sha256": "d1cbf7d10b98c0ae32c50a0f94d1f5a2b496cca84cb99fc219cba9aca4357eb1",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/founder/631036270_122119126341132937_7853251933949441858_n.webp",
+      "destination": "static/assets/images/founder/631036270_122119126341132937_7853251933949441858_n.webp",
+      "size_bytes": 13842,
+      "sha256": "ce814e2d9f17834335d94e7642821dc9ad6443573c4cca26071c64b9f1228a71",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/founder/my_picture_Jannatul_adnan_1_optimized_500_1_optimized.webp",
+      "destination": "static/assets/images/founder/my_picture_Jannatul_adnan_1_optimized_500_1_optimized.webp",
+      "size_bytes": 18634,
+      "sha256": "7ba8528286984562987957cf00de20f27c6d5310f75b583d8948f235d0211c33",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/founder/founder-adnan.webp",
+      "destination": "static/assets/images/founder/founder-adnan.webp",
+      "size_bytes": 122746,
+      "sha256": "09f4580f18a2be959d951244d69b3c5e966c497063ea796aba95cd7b2f01e763",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/backgrounds/11HOPES_ Ideas Into Impact.webp",
+      "destination": "static/assets/images/backgrounds/11HOPES_ Ideas Into Impact.webp",
+      "size_bytes": 83804,
+      "sha256": "2a9269439bd463e2529cb066b90360311bb45aa1362bd6c69f868193b7e91b5f",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/backgrounds/Create, Capture, Inspire.webp",
+      "destination": "static/assets/images/backgrounds/Create, Capture, Inspire.webp",
+      "size_bytes": 112826,
+      "sha256": "119f51833be78f391d02bb0053de590b0b874bd5f2f67e71166e9b55001458fe",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/backgrounds/og-card.jpg",
+      "destination": "static/assets/images/backgrounds/og-card.jpg",
+      "size_bytes": 38995,
+      "sha256": "b41ff2cfea57d7daf8fa7b2ada9c6a360cd913ba4321722085dd7b842c298391",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/assets/images/backgrounds/hero-poster.webp",
+      "destination": "static/assets/images/backgrounds/hero-poster.webp",
+      "size_bytes": 159142,
+      "sha256": "543bee0ca6dffd2bda190bd54c2bba5b1f0b697ee75edc86543d666f8f308231",
+      "byte_for_byte_match": true
+    },
+    {
+      "source": "public/i18n/bn.json",
+      "destination": "static/i18n/bn.json",
+      "size_bytes": 44191,
+      "sha256": "f9a9d4acf5754409e9b9f90e362fda2147ef7a1efb7b94c33f85d1b415d4a273",
+      "byte_for_byte_match": true
+    }
+  ],
+  "legacy_content_files_preserved": 22,
+  "legacy_content": [
+    {
+      "source": "app/content/marketing-automation-communication.html",
+      "destination": "legacy_source/app/content/marketing-automation-communication.html",
+      "size_bytes": 10577,
+      "sha256": "c6e489f404d59aa15f34deafffad482ca527413690b2adfdc36053d67ff88235"
+    },
+    {
+      "source": "app/content/about.html",
+      "destination": "legacy_source/app/content/about.html",
+      "size_bytes": 168664,
+      "sha256": "1066111a065590eb97d5b64de1b5e35d21e828f1457a7c453e0e8d33c1712320"
+    },
+    {
+      "source": "app/content/digital-marketing-growth.html",
+      "destination": "legacy_source/app/content/digital-marketing-growth.html",
+      "size_bytes": 10353,
+      "sha256": "ec3eebe52711f0c06fde2e5faa3c80eb34b3805ab4ea5b6cc6dad1ed6a84c903"
+    },
+    {
+      "source": "app/content/login.html",
+      "destination": "legacy_source/app/content/login.html",
+      "size_bytes": 3377,
+      "sha256": "0c1c0e1401264e783df9eea84754f3b753fc279fad83443c3069496f072e54da"
+    },
+    {
+      "source": "app/content/ai-data-business-intelligence.html",
+      "destination": "legacy_source/app/content/ai-data-business-intelligence.html",
+      "size_bytes": 10816,
+      "sha256": "62004cd282147223772273d2381dcd314ba1efc0ceba473fcda07059c81dcb66"
+    },
+    {
+      "source": "app/content/web-app-development.html",
+      "destination": "legacy_source/app/content/web-app-development.html",
+      "size_bytes": 10275,
+      "sha256": "ed4eaecc1ea1fbc55b3dab5feb8b6340b0054b3dbb25ddc5c4578410862fbfdd"
+    },
+    {
+      "source": "app/content/brand.html",
+      "destination": "legacy_source/app/content/brand.html",
+      "size_bytes": 837260,
+      "sha256": "f3d0816dfb4ba0f0ce11efd8a4306faae077b8e427ad7994853187f42e1a8366"
+    },
+    {
+      "source": "app/content/software-product-development.html",
+      "destination": "legacy_source/app/content/software-product-development.html",
+      "size_bytes": 10364,
+      "sha256": "d76049e225898469848a6a15040f0372ef36095553f89ce2d9c03fa43749b714"
+    },
+    {
+      "source": "app/content/creative-media-production.html",
+      "destination": "legacy_source/app/content/creative-media-production.html",
+      "size_bytes": 10220,
+      "sha256": "ac7501fa444aede00967059111da8e94304c7db13c6b7d4eb7c8cb90caf3a231"
+    },
+    {
+      "source": "app/content/ventures.html",
+      "destination": "legacy_source/app/content/ventures.html",
+      "size_bytes": 1658,
+      "sha256": "0dd19fb07ed7f84e3d86ed8cc0d2ca1568df04551acab4422fdcdad6a25c5916"
+    },
+    {
+      "source": "app/content/business-management-erp.html",
+      "destination": "legacy_source/app/content/business-management-erp.html",
+      "size_bytes": 10867,
+      "sha256": "7730ed78e341cae7532e73b710622ccc62dfb217caa92fba90c5e0da031b1f44"
+    },
+    {
+      "source": "app/content/solutions.html",
+      "destination": "legacy_source/app/content/solutions.html",
+      "size_bytes": 16661,
+      "sha256": "1628571282af6194f53a7ad5b8de5b4361f8d5f6219e61837411c4f0f250f836"
+    },
+    {
+      "source": "app/content/products.html",
+      "destination": "legacy_source/app/content/products.html",
+      "size_bytes": 3455,
+      "sha256": "5ea28e74c73dcafff4de650c7bf3cbc3ce1716565c93afc219a57905f48ddf6f"
+    },
+    {
+      "source": "app/content/terms.html",
+      "destination": "legacy_source/app/content/terms.html",
+      "size_bytes": 1661,
+      "sha256": "ca0f167ae564c5864b25f4d857accb277fc3716470fb6d5695996eec523ebdf3"
+    },
+    {
+      "source": "app/content/ecommerce-logistics.html",
+      "destination": "legacy_source/app/content/ecommerce-logistics.html",
+      "size_bytes": 10495,
+      "sha256": "495fc012bf85917e606c0b3550a2279c912311206f7152962e77eb13c3c20878"
+    },
+    {
+      "source": "app/content/contact.html",
+      "destination": "legacy_source/app/content/contact.html",
+      "size_bytes": 4555,
+      "sha256": "05009a76d93f134ad043a0fcf43d4f0d9daf00a76291ad73dda6aa8ba05fdaed"
+    },
+    {
+      "source": "app/content/home.html",
+      "destination": "legacy_source/app/content/home.html",
+      "size_bytes": 33093,
+      "sha256": "6baef6e1543275d57374d8cc45ef3d3bfdecc50c68dac738d4fdd3ecf49017db"
+    },
+    {
+      "source": "app/content/customer-experience-crm.html",
+      "destination": "legacy_source/app/content/customer-experience-crm.html",
+      "size_bytes": 10531,
+      "sha256": "1b55a66ac172346851e2e6791883d488a21505f10fc7633b7adcca386685e023"
+    },
+    {
+      "source": "app/content/it-consulting-digital-transformation.html",
+      "destination": "legacy_source/app/content/it-consulting-digital-transformation.html",
+      "size_bytes": 10297,
+      "sha256": "a0f0409219927f48ef73d39193af16c0494ac7edcefa4f2eebf8c302fe9d72c4"
+    },
+    {
+      "source": "app/content/privacy.html",
+      "destination": "legacy_source/app/content/privacy.html",
+      "size_bytes": 1555,
+      "sha256": "13225454de8e0d37e2600290526dabdbe80812569f936474b3f1b4c6ab4e3ee7"
+    },
+    {
+      "source": "app/content/leadership.html",
+      "destination": "legacy_source/app/content/leadership.html",
+      "size_bytes": 3284,
+      "sha256": "67881679ab69dff73e437563260180d51486db72ad1a3f76016e05c94c70374f"
+    },
+    {
+      "source": "app/content/fintech-payment-solutions.html",
+      "destination": "legacy_source/app/content/fintech-payment-solutions.html",
+      "size_bytes": 10862,
+      "sha256": "069a6b9a86b49b5ff39cff1de9ae42af75dfb0c91bd8d2707f174829283c36c1"
+    }
+  ],
+  "notes": [
+    "Original public CSS, JS, image assets, and Bengali i18n JSON are copied byte-for-byte into Django static directories.",
+    "Original app/content HTML files are retained in legacy_source/app/content as read-only migration references; Django-served template copies remain in website/templates/website/content.",
+    "The uploaded source archive contains CSS/JavaScript-driven motion and interaction assets but no standalone MP4, WebM, GIF, GLB, or GLTF files. Do not claim absent media files were migrated.",
+    "The supplied 48 MiB ZIP includes multiple nested REV4/reference ZIP archives (including duplicate source packages). These nested archives are not required as runtime assets and are intentionally not bundled inside the runnable Django ZIP; their required runtime assets are extracted into static/.",
+    "Asset preservation does not by itself prove pixel-perfect visual parity or that every interaction works in the browser. Browser QA remains required."
+  ]
+}

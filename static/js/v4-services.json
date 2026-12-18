@@ -1,0 +1,178 @@
+[
+  {
+    "n": "01",
+    "title": "Business Management & ERP",
+    "slug": "business-management-erp",
+    "tag": "Run the business from one connected view",
+    "desc": "Connect the operational backbone of your business: finance, people, inventory, purchasing and sales. Replace disconnected spreadsheets and repeated data entry with workflows and reporting shaped around the way your team actually works.",
+    "items": [
+      "ERP discovery, process mapping & implementation planning",
+      "Finance, accounting and sales workflow integration",
+      "Inventory, purchasing and supplier records",
+      "HR, attendance, leave and approval workflows",
+      "Business dashboards, roles, permissions and training"
+    ],
+    "outcome": "A clearer operating picture, more consistent records and fewer manual hand-offs.",
+    "icon": "◫"
+  },
+  {
+    "n": "02",
+    "title": "Customer Experience & CRM",
+    "slug": "customer-experience-crm",
+    "tag": "Make every customer interaction count",
+    "desc": "Build a dependable view of every lead, customer conversation and support request. CRM workflows can connect acquisition, sales follow-up and after-sales service so teams know what happened and what needs attention next.",
+    "items": [
+      "CRM setup and customer database design",
+      "Lead capture, assignment and sales pipeline",
+      "Contact history, segmentation and follow-up tasks",
+      "Support inbox, ticketing and service workflows",
+      "Customer journey and team performance reporting"
+    ],
+    "outcome": "More organised follow-up, clearer ownership and a consistent customer history.",
+    "icon": "◎"
+  },
+  {
+    "n": "03",
+    "title": "E-commerce & Logistics Solutions",
+    "slug": "ecommerce-logistics",
+    "tag": "Connect the order to the doorstep",
+    "desc": "Bring storefronts, orders, stock, fulfilment, delivery and returns into a more coherent workflow. The right integration reduces the gap between what customers order online and what operations can actually fulfil.",
+    "items": [
+      "E-commerce storefront and catalogue workflows",
+      "Order capture, status and inventory synchronisation",
+      "Courier, shipping and fulfilment integrations",
+      "Shipment tracking and customer notifications",
+      "Returns, exchanges and post-purchase workflows"
+    ],
+    "outcome": "Better order visibility across the customer and operations journey.",
+    "icon": "⬡"
+  },
+  {
+    "n": "04",
+    "title": "Fintech & Payment Solutions",
+    "slug": "fintech-payment-solutions",
+    "tag": "Make payment journeys fit your business",
+    "desc": "Connect checkout and payment collection to the systems that manage orders and accounts. Integrations are scoped around the provider, country, settlement process and compliance requirements; 11HOPES is not a bank or licensed payment processor.",
+    "items": [
+      "Payment gateway discovery and integration",
+      "Website and app checkout flows",
+      "Payment status, refunds and transaction references",
+      "Order, invoice and accounting reconciliation",
+      "Provider webhooks, API integration and error handling"
+    ],
+    "outcome": "A more traceable payment journey from checkout to reconciliation.",
+    "icon": "◈"
+  },
+  {
+    "n": "05",
+    "title": "Web & App Development",
+    "slug": "web-app-development",
+    "tag": "Digital experiences built to work beautifully",
+    "desc": "Create fast, accessible and responsive websites, portals and applications around real user needs. From information architecture and UI/UX to development, testing and handover, the focus stays on usability and maintainability.",
+    "items": [
+      "Corporate websites, landing pages and CMS builds",
+      "E-commerce websites and customer portals",
+      "Custom web applications and dashboards",
+      "Mobile app development where appropriate",
+      "UI/UX design, accessibility, SEO and maintenance"
+    ],
+    "outcome": "A reliable digital product that works across phones, tablets and desktops.",
+    "icon": "▣"
+  },
+  {
+    "n": "06",
+    "title": "Software & Product Development",
+    "slug": "software-product-development",
+    "tag": "Turn complex workflows into useful software",
+    "desc": "Build custom business tools, SaaS platforms and integrations when off-the-shelf products do not fit. Work moves from discovery and prioritisation through prototyping, iterative development, testing and release planning.",
+    "items": [
+      "Custom business software and internal tools",
+      "SaaS platforms and multi-user applications",
+      "API design and third-party integrations",
+      "Admin panels, workflow tools and automation helpers",
+      "Product discovery, prototyping, QA and deployment guidance"
+    ],
+    "outcome": "Purpose-built software with a clear scope, documented decisions and a path to evolve.",
+    "icon": "⌘"
+  },
+  {
+    "n": "07",
+    "title": "Digital Marketing & Growth",
+    "slug": "digital-marketing-growth",
+    "tag": "Turn attention into measurable action",
+    "desc": "Plan connected marketing activity around the audience, offer and business objective. Campaigns can combine organic discovery, paid media, useful content, landing-page improvements and measurement rather than chasing vanity metrics.",
+    "items": [
+      "Digital strategy, audience and competitor research",
+      "Search engine optimisation and local search foundations",
+      "Google and Meta paid campaign management",
+      "Social media content planning and publishing",
+      "Landing pages, lead generation and campaign reporting"
+    ],
+    "outcome": "Clearer campaign priorities and measurement tied to enquiries and business goals.",
+    "icon": "↗"
+  },
+  {
+    "n": "08",
+    "title": "Marketing Automation & Communication",
+    "slug": "marketing-automation-communication",
+    "tag": "Follow up consistently, with permission",
+    "desc": "Connect customer communication to useful business events: enquiries, orders, appointments and support updates. Messaging flows must respect customer preferences, platform policies, approved templates and applicable consent requirements.",
+    "items": [
+      "WhatsApp Business Platform integration planning",
+      "Email and SMS notification workflows",
+      "Lead routing, reminders and follow-up sequences",
+      "Customer segmentation and lifecycle messaging",
+      "Template approval, opt-in records and delivery reporting"
+    ],
+    "outcome": "Timely, relevant communication without losing control of consent and preferences.",
+    "icon": "⌁"
+  },
+  {
+    "n": "09",
+    "title": "Creative & Media Production",
+    "slug": "creative-media-production",
+    "tag": "Give your brand a clear visual voice",
+    "desc": "Create consistent visual assets and video content for websites, products and campaigns. Work can span the brief, creative direction, design, production, editing and delivery in formats your team can use.",
+    "items": [
+      "Brand identity, visual systems and design guidelines",
+      "Social media posts, stories and ad creatives",
+      "Product photography direction and product visuals",
+      "Promotional, explainer and short-form video production",
+      "Motion graphics, editing and campaign content"
+    ],
+    "outcome": "A coherent library of creative assets aligned to your brand and channels.",
+    "icon": "◉"
+  },
+  {
+    "n": "10",
+    "title": "AI, Data & Business Intelligence",
+    "slug": "ai-data-business-intelligence",
+    "tag": "Turn business data into decisions",
+    "desc": "Bring scattered information into useful reports, dashboards and carefully scoped AI-assisted workflows. Start with the decision or repetitive task to improve, define trusted data sources and keep human review where it matters.",
+    "items": [
+      "Data audits, source mapping and KPI definitions",
+      "Automated business reports and interactive dashboards",
+      "Sales, stock, finance and operations analysis",
+      "AI-assisted drafting, classification and summarisation",
+      "Chatbots, workflow prototypes and forecasting support"
+    ],
+    "outcome": "More timely insight, transparent data definitions and practical automation.",
+    "icon": "✳"
+  },
+  {
+    "n": "11",
+    "title": "IT Consulting & Digital Transformation",
+    "slug": "it-consulting-digital-transformation",
+    "tag": "Make technology decisions with a clear roadmap",
+    "desc": "Assess the systems, risks and processes behind your technology stack, then prioritise improvements that can be delivered in manageable stages. Transformation includes people, process, integration and adoption—not just installing new tools.",
+    "items": [
+      "Technology and process audits",
+      "Digital transformation roadmap and prioritisation",
+      "System architecture, integration and cloud planning",
+      "Security, access and operational risk reviews",
+      "Vendor evaluation, rollout planning and team enablement"
+    ],
+    "outcome": "A practical roadmap that connects technology investment to business priorities.",
+    "icon": "⌬"
+  }
+]

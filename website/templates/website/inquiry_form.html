@@ -1,0 +1,14 @@
+<section class="contact-inquiry-wrap" id="start"><div><p class="eyebrow">START A PROJECT</p><h2>Tell us what you have in mind.</h2><p>Share the essentials. We will respond using your preferred contact method.</p></div>
+<form class="inquiry-form" method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}">{% csrf_token %}
+<div class="form-honey" aria-hidden="true"><label>Leave this field empty{{ form.website }}</label></div>
+<div class="form-grid">
+<label>Your name * {{ form.name }}{% for e in form.name.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+<label>Email * {{ form.email }}{% for e in form.email.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+<label>Phone {{ form.phone }}</label><label>Company {{ form.company }}</label>
+<label>Required service {{ form.service }}{% for e in form.service.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+<label>Indicative budget <select name="budget" id="id_budget"><option value="">Select a budget</option><option>Under ৳10,000</option><option>Around ৳25,000</option><option>Around ৳120,000</option><option>Other / To discuss</option></select></label>
+<label>Preferred communication {{ form.contact_method }}</label><label>Preferred consultation time {{ form.preferred_time }}</label>
+<label class="form-wide">Project description * {{ form.message }}{% for e in form.message.errors %}<small class="err">{{ e }}</small>{% endfor %}</label></div>
+<label class="consent">{{ form.consent }}<span>I agree that 11HOPES may use these details to respond to my request. <a href="/privacy">Privacy notice</a>.</span></label>{% for e in form.consent.errors %}<small class="err">{{ e }}</small>{% endfor %}
+{% if form.non_field_errors %}<p class="err">{{ form.non_field_errors }}</p>{% endif %}
+<button class="button button-primary" type="submit">Send enquiry <span aria-hidden="true">↗</span></button><p class="form-note">Budget levels are indicative only, not fixed quotations. Final pricing depends on project scope.</p></form></section>

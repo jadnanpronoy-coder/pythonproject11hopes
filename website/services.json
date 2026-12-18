@@ -1,0 +1,134 @@
+{
+  "ai-data-business-intelligence": {
+    "title": "AI, Data & Business Intelligence",
+    "intro": "Understand the numbers. Automate what is repetitive. Turn business data into dashboards, forecasts and smarter workflows.",
+    "scope": [
+      "Business reporting Automated, trustworthy reports for sales, stock, finance and operations.",
+      "Dashboards & data analysis Interactive views and analysis tied to your questions.",
+      "Process intelligence Find delays and bottlenecks in how work flows.",
+      "AI-assisted workflows Assistants that draft, classify or summarise inside your process, with human review.",
+      "Chatbots & assistants Scoped assistants for common customer or staff questions.",
+      "Forecasting & automation Practical forecasts and rule-based automation."
+    ]
+  },
+  "business-management-erp": {
+    "title": "Business Management & ERP",
+    "intro": "One connected system for how your business actually runs. Bring sales, stock, people and accounts into one connected system.",
+    "scope": [
+      "ERP planning & implementation Map your processes, then configure or build the modules you actually need.",
+      "Employee & HR workflows Employee records, attendance, leave and approval flows, with payroll integrations where required.",
+      "Inventory & purchasing Item masters, stock movement, purchasing and supplier records.",
+      "Sales & accounting integration Connect sales and order data to your accounting tools.",
+      "Workflow automation Replace repetitive manual steps with rule-based flows and notifications.",
+      "Business dashboards Live views of the numbers management reviews every day."
+    ]
+  },
+  "creative-media-production": {
+    "title": "Creative & Media Production",
+    "intro": "Creative work that makes the brand easier to trust. Brand identity, design, video and content for campaigns and products.",
+    "scope": [
+      "Graphic design & brand identity Logos, brand guidelines and design systems.",
+      "Social media creative Post, story and ad creatives in a consistent style.",
+      "Product visuals Product imagery prepared for stores and ads.",
+      "Video production & editing Promotional, explainer and social videos.",
+      "Motion graphics Animated logos, explainers and social motion.",
+      "Content production Copy and creative assets for campaigns."
+    ]
+  },
+  "customer-experience-crm": {
+    "title": "Customer Experience & CRM",
+    "intro": "Know your customers. Answer them faster. Know every customer, answer faster and never lose a lead.",
+    "scope": [
+      "CRM implementation Set up and customise a CRM around your sales and service process.",
+      "Customer database A clean, deduplicated customer record with full interaction history.",
+      "Lead management Capture, assign, score and follow up leads from every source.",
+      "Support & ticketing Tickets with owners, priorities, SLAs and status tracking.",
+      "Call-centre workflows Call logging, scripts, queues and supervisor reporting.",
+      "Customer lifecycle Onboarding, repeat purchase and re-engagement journeys."
+    ]
+  },
+  "digital-marketing-growth": {
+    "title": "Digital Marketing & Growth",
+    "intro": "Marketing that is planned, measured and improved. Campaigns, content and measurement that bring in real enquiries.",
+    "scope": [
+      "Facebook / Meta marketing Campaign setup, audiences, creatives and optimisation.",
+      "Social media management Content planning, publishing and community replies.",
+      "Google Ads Search and display campaign setup and management.",
+      "SEO Technical, on-page and content improvements for organic search.",
+      "Lead generation Landing pages and funnels designed to capture enquiries.",
+      "Reporting & optimisation Clear reports and iterative improvements."
+    ]
+  },
+  "ecommerce-logistics": {
+    "title": "E-commerce & Logistics Solutions",
+    "intro": "From order to doorstep, without the chaos. From order to doorstep: processing, couriers, tracking and returns.",
+    "scope": [
+      "Order management A single order pipeline from confirmation to delivery.",
+      "Courier management Courier assignment, booking and status updates, where the courier provides an integration.",
+      "Shipment tracking Delivery status visible to your team and, optionally, your customers.",
+      "Returns & exchanges Structured return flows with reasons, approvals and stock updates.",
+      "Stock synchronisation Keep stock levels aligned across sales channels.",
+      "Marketplace integrations Bring marketplace orders into one place, subject to platform APIs."
+    ]
+  },
+  "fintech-payment-solutions": {
+    "title": "Fintech & Payment Solutions",
+    "intro": "Payments that connect cleanly to your business. Connect checkout, payment collection and reconciliation to your systems.",
+    "scope": [
+      "Payment gateway integration Integrate your site or app with a third-party gateway you are approved to use.",
+      "Online checkout Clear, secure checkout flows connected to your order system.",
+      "Payment collection workflows Invoices, payment links and status tracking.",
+      "Transaction reconciliation Match gateway settlements to orders and ledgers.",
+      "Payment reporting Reports by method, period, status and settlement.",
+      "Recurring payments Subscription-style billing where the provider supports it."
+    ]
+  },
+  "it-consulting-digital-transformation": {
+    "title": "IT Consulting & Digital Transformation",
+    "intro": "Clear technology decisions, then a sensible plan. Clear technology advice, planning and support from audit to rollout.",
+    "scope": [
+      "Technology consulting Advice matched to your goals, size and budget.",
+      "Systems planning Target architecture and a phased roadmap.",
+      "Cloud & infrastructure guidance Hosting, backup and security recommendations.",
+      "Integrations Plans and implementation to connect your systems.",
+      "Process digitisation Move paper and manual processes into digital workflows.",
+      "Technical audits & support Review, improvement and ongoing maintenance."
+    ]
+  },
+  "marketing-automation-communication": {
+    "title": "Marketing Automation & Communication",
+    "intro": "Follow up on time, every time, with consent. Approved WhatsApp, email and SMS workflows that follow up automatically.",
+    "scope": [
+      "WhatsApp Business Platform / API Integration of approved messaging flows.",
+      "Email & SMS automation Triggered and scheduled messages by customer action.",
+      "Lead follow-up Automatic reminders and sequences for sales teams.",
+      "Customer notifications Order, delivery, payment and appointment updates.",
+      "Campaign automation Segmented campaigns with tracking.",
+      "CRM communication sync Conversation history stored against the customer record."
+    ]
+  },
+  "software-product-development": {
+    "title": "Software & Product Development",
+    "intro": "Custom software, engineered for your business. Custom software, SaaS platforms, APIs and internal tools.",
+    "scope": [
+      "Custom business software Tools built around your process, not the other way round.",
+      "SaaS platforms Multi-user, subscription-ready platforms.",
+      "Internal tools Admin panels, back-office apps and automation helpers.",
+      "APIs & integrations Connect your systems and third-party services.",
+      "Cloud applications Deployed, monitored and scalable cloud-hosted apps.",
+      "11HOPES-owned products Products 11HOPES builds itself will be listed separately, with honest status labels."
+    ]
+  },
+  "web-app-development": {
+    "title": "Web & App Development",
+    "intro": "Websites and apps built to be used, not just looked at. Websites, web apps, portals and mobile apps, designed and built properly.",
+    "scope": [
+      "Corporate websites Fast, accessible, search-friendly company sites.",
+      "E-commerce websites Online stores connected to your orders, stock and payments.",
+      "Web applications Custom browser-based tools for your operations.",
+      "Dashboards & portals Secure staff, partner or customer portals.",
+      "Mobile apps Mobile applications where an app is the right answer.",
+      "UI/UX & maintenance Interface design, content updates, monitoring and upkeep."
+    ]
+  }
+}

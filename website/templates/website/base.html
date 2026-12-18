@@ -1,0 +1,39 @@
+{% load static %}<!doctype html>
+<html lang="{% if site_lang == 'bn' %}bn-BD{% else %}en{% endif %}" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title|default:'11HOPES — Big ideas deserve better systems.' }}</title>
+<meta name="description" content="{{ description|default:'Big ideas deserve better systems. Connected business technology and digital solutions.' }}">
+<meta name="theme-color" content="#071426"><meta name="robots" content="index,follow">
+<link rel="canonical" href="{{ app_url }}{{ request.path }}">
+<meta property="og:type" content="website"><meta property="og:title" content="{{ title|default:'11HOPES' }}"><meta property="og:description" content="{{ description|default:'Big ideas deserve better systems.' }}"><meta property="og:image" content="{{ app_url }}{% static 'assets/images/backgrounds/og-card.jpg' %}">
+<link rel="icon" href="{% static 'assets/images/brand/favicon.svg' %}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/v3-design-system.css' %}"><link rel="stylesheet" href="{% static 'css/components.css' %}"><link rel="stylesheet" href="{% static 'css/platform.css' %}"><link rel="stylesheet" href="{% static 'css/v4-home-experience.css' %}"><link rel="stylesheet" href="{% static 'css/v5-interactive-experience.css' %}"><link rel="stylesheet" href="{% static 'css/v6-upgrades.css' %}"><link rel="stylesheet" href="{% static 'css/animations.css' %}"><link rel="stylesheet" href="{% static 'css/responsive.css' %}"><link rel="stylesheet" href="{% static 'css/11hopes-custom.css' %}">
+{% if service_slug %}<link rel="stylesheet" href="{% static 'css/pages/' %}{{ service_slug }}.css">{% elif slug %}<link rel="stylesheet" href="{% static 'css/pages/' %}{{ slug }}.css">{% endif %}
+</head>
+<body class="page-{{ slug|default:'site' }}">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="global-header" id="top"><div class="header-inner"><a class="brand" href="/" aria-label="11HOPES home"><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES"></a><button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span><span class="sr-only">Open menu</span></button><nav id="primary-navigation" class="global-nav" aria-label="Primary navigation">
+<a href="/" class="{% if request.path == '/' %}is-active{% endif %}">{% if site_lang == 'bn' %}হোম{% else %}Home{% endif %}</a>
+<div class="nav-dropdown-wrap"><a href="/about" class="{% if slug == 'about' or slug == 'leadership' or slug == 'brand' %}is-active{% endif %}">{% if site_lang == 'bn' %}পরিচিতি{% else %}About{% endif %}</a><div class="nav-dropdown"><a href="/leadership">Founder &amp; Leadership</a><a href="/brand">Brand information</a></div></div>
+<a href="/solutions" class="{% if slug == 'solutions' or service_slug %}is-active{% endif %}">{% if site_lang == 'bn' %}সেবাসমূহ{% else %}Solutions{% endif %}</a><a href="/products">Products</a><a href="/ventures">Ventures</a><a href="/contact">Contact</a></nav>
+<div class="header-actions"><div class="language-switch" aria-label="Language"><a href="?lang=en" lang="en" class="{% if site_lang != 'bn' %}active{% endif %}">EN</a><a href="?lang=bn" lang="bn" class="{% if site_lang == 'bn' %}active{% endif %}">বাং</a></div><a class="header-cta" href="/consultation">Start a conversation <span>↗</span></a></div></div></header>
+{% if slug == 'home' %}<div class="cinematic-intro" id="cinematic-intro" aria-label="11HOPES introduction"><div class="intro-grid"></div><div class="intro-orbit"></div><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES" class="intro-logo"><p>BIG IDEAS DESERVE BETTER SYSTEMS.</p><button type="button" id="skip-intro">Skip introduction <span>↗</span></button></div>{% endif %}
+<main id="main-content" class="page-shell">
+{% if service_slug %}<div class="service-topline"><a href="/solutions">← All solutions</a><span>11HOPES · {{ service_number|stringformat:'02d' }} / 11</span></div>{% endif %}
+{% block content %}{% endblock %}
+{% if slug == 'home' %}<section class="closing-cta"><p class="eyebrow">A BETTER SYSTEM STARTS WITH A BETTER QUESTION</p><h2>What would you like to make possible?</h2><p>Start with one business challenge. We’ll help shape a sensible next step.</p><a class="button button-primary" href="/consultation">Start a conversation ↗</a></section>{% endif %}
+</main>
+<footer class="global-footer"><div class="footer-top"><div class="footer-brand"><a href="/"><img src="{% static 'assets/images/brand/11hopes-logo-chrome-transparent.webp' %}" alt="11HOPES"></a><p>{{ site_settings.tagline }}</p><p class="footer-location">{{ site_settings.office_location }}</p></div><div class="footer-links"><div><h3>Explore</h3><a href="/about">About 11HOPES</a><a href="/leadership">Founder &amp; Leadership</a><a href="/solutions">All solutions</a><a href="/products">Products</a><a href="/ventures">Ventures</a></div><div><h3>Connect</h3><a href="/contact">Contact</a><a href="/consultation">Consultation</a><a href="/login">Account access</a><a href="mailto:{{ site_settings.contact_email }}">{{ site_settings.contact_email }}</a><a href="tel:+8801935932755">{{ site_settings.phone }}</a><a href="https://www.facebook.com/11hopes.bd" target="_blank" rel="noopener">Facebook ↗</a></div><div><h3>Information</h3><a href="/brand">Brand information</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms &amp; conditions</a></div></div></div><div class="footer-bottom"><span>© {% now 'Y' %} 11HOPES. All rights reserved.</span><span>Business · Technology · Growth</span><a href="#top">Back to top ↑</a></div></footer>
+{# Preserve the original REV4 interaction stack: navigation, shared platform behaviors, motion and home experience. #}
+<script src="{% static 'js/navigation.js' %}" defer></script>
+<script src="{% static 'js/interactions.js' %}" defer></script>
+<script src="{% static 'js/v3-interactions.js' %}" defer></script>
+<script src="{% static 'js/11hops-platform.js' %}" defer></script>
+<script src="{% static 'js/11hopes-custom.js' %}" defer></script>
+<script src="{% static 'js/forms.js' %}" defer></script>
+<script src="{% static 'js/i18n.js' %}" defer></script>
+<script src="{% static 'js/v6-upgrades.js' %}" defer></script>
+{% if slug == 'home' %}<script src="{% static 'js/v4-home-experience.js' %}" defer></script><script src="{% static 'js/v5-interactive-experience.js' %}" defer></script>{% endif %}
+</body></html>

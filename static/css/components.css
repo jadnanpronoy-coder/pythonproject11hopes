@@ -1,0 +1,4 @@
+/* Shared component extension point for future modularization. */
+
+/* Responsive service-fit card layout */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:28px}.plan-card{padding:22px;border:1px solid rgba(140,170,255,.18);border-radius:18px;background:linear-gradient(145deg,rgba(22,43,77,.72),rgba(10,19,38,.78))}.plan-index{color:#79cfff;font:700 .75rem monospace}.plan-card h3{font-size:1.08rem;margin:16px 0 8px}.plan-card p,.plan-footnote{color:#b8c5db;font-size:.9rem}

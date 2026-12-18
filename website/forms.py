@@ -1,0 +1,46 @@
+from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.core.exceptions import ValidationError
+from .models import Inquiry, SERVICE_CHOICES
+User=get_user_model()
+class InquiryForm(forms.ModelForm):
+    website=forms.CharField(required=False,widget=forms.TextInput(attrs={'tabindex':'-1','autocomplete':'off','aria-hidden':'true'}))
+    consent=forms.BooleanField(required=True,label='I agree that 11HOPES may use these details to respond to my request.')
+    class Meta:
+        model=Inquiry
+        fields=['name','email','phone','company','service','budget','contact_method','preferred_time','message']
+        widgets={'name':forms.TextInput(attrs={'autocomplete':'name','maxlength':'120'}),'email':forms.EmailInput(attrs={'autocomplete':'email'}),'phone':forms.TextInput(attrs={'autocomplete':'tel'}),'company':forms.TextInput(attrs={'autocomplete':'organization'}),'message':forms.Textarea(attrs={'rows':5,'minlength':15,'maxlength':6000})}
+    def clean_website(self):
+        value=self.cleaned_data.get('website','')
+        if value: raise forms.ValidationError('Invalid form submission.')
+        return value
+    def clean_message(self):
+        v=self.cleaned_data['message'].strip()
+        if len(v)<15: raise forms.ValidationError('Please describe your project in at least 15 characters.')
+        return v
+    def clean(self):
+        data=super().clean()
+        if data.get('consent'): data['privacy_consent']=True
+        return data
+    def save(self,commit=True):
+        obj=super().save(commit=False); obj.privacy_consent=bool(self.cleaned_data.get('consent'))
+        if commit: obj.save()
+        return obj
+class RegisterForm(UserCreationForm):
+    email=forms.EmailField(required=True)
+    first_name=forms.CharField(max_length=150,required=True,label='Full name')
+    class Meta:
+        model=User
+        fields=('first_name','username','email','password1','password2')
+    def clean_email(self):
+        email=self.cleaned_data['email'].lower()
+        if User.objects.filter(email__iexact=email).exists(): raise forms.ValidationError('An account with this email already exists.')
+        return email
+class LoginForm(AuthenticationForm):
+    username=forms.EmailField(label='Email address',widget=forms.EmailInput(attrs={'autocomplete':'email'}))
+    password=forms.CharField(widget=forms.PasswordInput(attrs={'autocomplete':'current-password'}))
+    def confirm_login_allowed(self,user):
+        super().confirm_login_allowed(user)
+        if not user.email_verified:
+            raise ValidationError('Please verify your email address before signing in.',code='email_not_verified')

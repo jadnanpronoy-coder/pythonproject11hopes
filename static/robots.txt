@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /inquiry
+Sitemap: https://11hopes.com/sitemap.xml

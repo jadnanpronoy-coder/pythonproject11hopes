@@ -1,0 +1,86 @@
+{
+  "home": {
+    "title": "11HOPES \u2014 Ideas Into Impact | Business Technology & Digital Solutions",
+    "description": "11HOPES connects business technology, ERP, CRM, payments, e-commerce, software, marketing, creative production and AI into practical digital solutions."
+  },
+  "about": {
+    "title": "About 11HOPES | Founder, Mission & Vision",
+    "description": "About 11HOPES, a business technology and digital solutions company in Dhaka, Bangladesh, and its founder Jannatul Adnan Pronoy."
+  },
+  "solutions": {
+    "title": "Solutions | 11 Business & Technology Services | 11HOPES",
+    "description": "Explore all eleven 11HOPES solutions: ERP, CRM, e-commerce & logistics, payments integration, web & apps, software, marketing, automation, creative, AI & data, and IT consulting."
+  },
+  "products": {
+    "title": "Products | 11HOPES Software",
+    "description": "11HOPES software products and platforms will be listed here with honest status labels as they become available."
+  },
+  "ventures": {
+    "title": "Portfolio | 11HOPES",
+    "description": "11HOPES case studies will be published here with client approval."
+  },
+  "brand": {
+    "title": "Brand & 3D Logo | 11HOPES",
+    "description": "The official 11HOPES logo on black and white, with an interactive 3D version and 4K downloads."
+  },
+  "contact": {
+    "title": "Contact 11HOPES | Start a Project",
+    "description": "Contact 11HOPES in Dhaka, Bangladesh, or send a project enquiry about ERP, CRM, payments integration, web & apps, marketing, automation and AI."
+  },
+  "privacy": {
+    "title": "Privacy Policy | 11HOPES",
+    "description": "How 11HOPES handles personal information submitted through this website."
+  },
+  "terms": {
+    "title": "Terms & Disclaimers | 11HOPES",
+    "description": "Website terms of use and service disclaimers for 11HOPES."
+  },
+  "login": {
+    "title": "Account Access | 11HOPES",
+    "description": "Securely access your 11HOPES account."
+  },
+  "solution:ai-data-business-intelligence": {
+    "title": "AI, Data & Business Intelligence | 11HOPES",
+    "description": "Reporting, dashboards, analysis, AI-assisted workflows and assistants. Turn business data into dashboards, forecasts and smarter workflows. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:business-management-erp": {
+    "title": "Business Management & ERP | 11HOPES",
+    "description": "ERP, HR workflows, inventory and dashboards shaped around your operation. Bring sales, stock, people and accounts into one connected system. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:creative-media-production": {
+    "title": "Creative & Media Production | 11HOPES",
+    "description": "Graphic design, brand identity, video, motion graphics and content. Brand identity, design, video and content for campaigns and products. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:customer-experience-crm": {
+    "title": "Customer Experience & CRM | 11HOPES",
+    "description": "CRM, lead management, ticketing and call-centre workflows. Know every customer, answer faster and never lose a lead. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:digital-marketing-growth": {
+    "title": "Digital Marketing & Growth | 11HOPES",
+    "description": "Meta and Google Ads, social media, SEO and lead generation. Campaigns, content and measurement that bring in real enquiries. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:ecommerce-logistics": {
+    "title": "E-commerce & Logistics Solutions | 11HOPES",
+    "description": "Order management, courier integration, tracking and returns. From order to doorstep: processing, couriers, tracking and returns. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:fintech-payment-solutions": {
+    "title": "Fintech & Payment Solutions | 11HOPES",
+    "description": "Payment gateway integration, checkout and reconciliation. Connect checkout, payment collection and reconciliation to your systems. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:it-consulting-digital-transformation": {
+    "title": "IT Consulting & Digital Transformation | 11HOPES",
+    "description": "Consulting, systems planning, audits, integration and ongoing support. Clear technology advice, planning and support from audit to rollout. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:marketing-automation-communication": {
+    "title": "Marketing Automation & Communication | 11HOPES",
+    "description": "WhatsApp Business API, email and SMS workflows and notifications. Approved WhatsApp, email and SMS workflows that follow up automatically. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:software-product-development": {
+    "title": "Software & Product Development | 11HOPES",
+    "description": "Custom software, SaaS, APIs, integrations and internal tools. Custom software, SaaS platforms, APIs and internal tools. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "solution:web-app-development": {
+    "title": "Web & App Development | 11HOPES",
+    "description": "Corporate sites, web apps, portals, dashboards and mobile apps. Websites, web apps, portals and mobile apps, designed and built properly. A solution from 11HOPES, Dhaka, Bangladesh."
+  }
+}

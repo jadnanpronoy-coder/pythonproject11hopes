@@ -1,0 +1,5 @@
+{% extends 'website/base.html' %}
+{% block content %}
+{% include content_template %}
+{% if slug == 'contact' %}{% include 'website/inquiry_form.html' %}{% endif %}
+{% endblock %}
