@@ -268,6 +268,27 @@ class AccountTests(TestCase):
         self.assertRedirects(response, '/')
         self.assertNotIn('_auth_user_id', self.client.session)
 
+    def test_invalid_email_verification_token_does_not_verify_account(self):
+        user = get_user_model().objects.create_user(
+            username='badtoken', email='badtoken@example.com',
+            password='A-Strong-Test-Password-123!',
+        )
+        response = self.client.get('/verify-email/not-a-valid-token/')
+        self.assertRedirects(response, '/register/')
+        user.refresh_from_db()
+        self.assertFalse(user.email_verified)
+
+    def test_password_reset_request_sends_reset_email(self):
+        from django.core import mail
+        user = get_user_model().objects.create_user(
+            username='resetuser', email='reset@example.com',
+            password='A-Strong-Test-Password-123!', email_verified=True,
+        )
+        response = self.client.post('/password-reset/', {'email': user.email})
+        self.assertRedirects(response, '/password-reset/done/')
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('/reset/', mail.outbox[0].body)
+
     def test_admin_approval_is_the_only_path_that_grants_developer_role(self):
         from django.contrib import admin
         from django.test import RequestFactory
