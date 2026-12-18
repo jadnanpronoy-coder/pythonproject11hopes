@@ -226,3 +226,81 @@ a,button{touch-action:manipulation}
   html{scroll-behavior:auto}
   .mobile-menu-toggle>span,.service-card,.lusion-button{transition:none!important}
 }
+
+
+/* Final interaction layer — contact hub + dependable mobile navigation. */
+.contact-hub{z-index:2200!important;isolation:isolate}
+.contact-hub-panel{position:relative;z-index:1;pointer-events:none}
+.contact-hub.is-open .contact-hub-panel{pointer-events:auto}
+.contact-hub-link{
+  position:relative;z-index:2;cursor:pointer;text-decoration:none!important;
+  color:#f7fbff!important;min-width:0;outline-offset:3px;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease!important
+}
+.contact-hub-link .contact-hub-label{color:#f7fbff!important;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.contact-hub-link:hover,.contact-hub-link:focus-visible,.contact-hub-link:active{
+  color:#071426!important;background:linear-gradient(115deg,#d9f99d,#a9e66a)!important;
+  border-color:rgba(217,249,157,.95)!important;box-shadow:0 9px 24px rgba(169,230,106,.2),inset 0 1px rgba(255,255,255,.7)!important;
+  transform:translateY(-2px) scale(1.015)!important;outline:none
+}
+.contact-hub-link:hover .contact-hub-label,.contact-hub-link:focus-visible .contact-hub-label,.contact-hub-link:active .contact-hub-label{color:#102018!important;text-shadow:none}
+.contact-hub-link:hover svg,.contact-hub-link:focus-visible svg,.contact-hub-link:active svg{color:#102018!important}
+.contact-hub-toggle{z-index:2;cursor:pointer;touch-action:manipulation}
+.contact-hub-toggle:focus-visible{outline:3px solid #d9f99d!important;outline-offset:4px}
+@media(min-width:821px){
+  .global-nav .nav-mega-wrap{position:relative!important}
+  .global-nav .nav-mega{top:calc(100% + 1px)!important;pointer-events:none}
+  .global-nav .nav-mega-wrap:hover>.nav-mega,
+  .global-nav .nav-mega-wrap:focus-within>.nav-mega,
+  .global-nav .nav-mega-wrap.is-open>.nav-mega{pointer-events:auto!important}
+  .global-nav .nav-mega .mega-links>a:hover,
+  .global-nav .nav-mega .mega-solution-grid>a:hover,
+  .global-nav .nav-mega .mega-links>a:focus-visible,
+  .global-nav .nav-mega .mega-solution-grid>a:focus-visible{
+    color:#102018!important;background:linear-gradient(110deg,#d9f99d,#b8ed79)!important;
+    border-color:rgba(217,249,157,.9)!important;box-shadow:0 8px 22px rgba(169,230,106,.13)!important;
+    transform:translateY(-2px)!important;outline:none
+  }
+  .global-nav .nav-mega .mega-links>a:hover strong,
+  .global-nav .nav-mega .mega-solution-grid>a:hover strong,
+  .global-nav .nav-mega .mega-links>a:focus-visible strong,
+  .global-nav .nav-mega .mega-solution-grid>a:focus-visible strong{color:#102018!important}
+  .global-nav .nav-mega .mega-links>a:hover .mega-index,
+  .global-nav .nav-mega .mega-solution-grid>a:hover .mega-index,
+  .global-nav .nav-mega .mega-links>a:hover .mega-arrow,
+  .global-nav .nav-mega .mega-solution-grid>a:hover .mega-arrow{color:#27452a!important}
+}
+@media(max-width:820px){
+  .global-header{z-index:3000!important}
+  .global-header .header-inner{position:relative}
+  .global-nav{
+    z-index:3001!important;max-height:calc(100dvh - 88px)!important;
+    overscroll-behavior:contain!important;scrollbar-width:thin;
+  }
+  .global-nav.is-open{display:flex!important}
+  .global-nav[aria-hidden="true"]{visibility:hidden!important;pointer-events:none!important}
+  .global-nav .nav-mega-wrap{position:relative!important;width:100%!important}
+  .global-nav .nav-mega-wrap.is-open{z-index:2}
+  .global-nav .nav-mega{
+    position:static!important;max-height:none!important;overflow:visible!important;
+    pointer-events:auto!important;visibility:visible!important
+  }
+  .global-nav .nav-mega-wrap.is-open>.nav-mega{display:grid!important}
+  .global-nav .nav-mega .mega-links>a,.global-nav .nav-mega .mega-solution-grid>a{
+    min-height:52px!important;padding:11px!important;cursor:pointer;
+    background:rgba(255,255,255,.055)!important;color:#f7fbff!important
+  }
+  .global-nav .nav-mega .mega-links>a:active,
+  .global-nav .nav-mega .mega-solution-grid>a:active,
+  .global-nav .nav-mega .mega-links>a:focus-visible,
+  .global-nav .nav-mega .mega-solution-grid>a:focus-visible{
+    background:linear-gradient(110deg,rgba(217,249,157,.2),rgba(184,237,121,.1))!important;
+    border-color:rgba(217,249,157,.65)!important;outline:2px solid rgba(217,249,157,.45);outline-offset:1px
+  }
+  .contact-hub{z-index:2200!important}
+  .contact-hub-panel{max-height:min(60dvh,430px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+  .contact-hub-link{min-height:48px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-hub-link,.contact-hub-toggle,.global-nav .nav-mega .mega-links>a,.global-nav .nav-mega .mega-solution-grid>a{transition:none!important}
+}
