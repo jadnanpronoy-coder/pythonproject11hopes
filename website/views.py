@@ -38,7 +38,7 @@ def _page(request,slug,service_slug=None,form=None):
     description=meta.get('description','Big ideas deserve better systems. Connected business technology and digital solutions.')
     return render(request,'website/page.html',{'content_template':f'website/content/{slug if not service_slug else service_slug}.html','slug':page_key,'service_slug':service_slug,'service':service,'title':title,'description':description,'form':form,'service_number':SERVICE_ORDER.index(service_slug)+1 if service_slug in SERVICE_ORDER else None})
 
-def page_router(request):
+def page_router(request, unused_path=None):
     path=request.path.rstrip('/') or '/'
     request._page_meta=json.loads((Path(settings.BASE_DIR)/'website'/'page-meta.json').read_text())
     request._services=json.loads((Path(settings.BASE_DIR)/'website'/'services.json').read_text())
