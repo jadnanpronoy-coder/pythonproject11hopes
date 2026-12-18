@@ -1,4 +1,4 @@
-/* 11HOPES service-card motion: scroll reveal + subtle pointer depth. */
+/* 11HOPES service-card motion: progressive scroll reveal + subtle pointer depth. */
 (() => {
   'use strict';
   const cards = [...document.querySelectorAll('.service-card')];
@@ -8,14 +8,16 @@
     cards.forEach(card => card.classList.add('is-card-visible'));
     return;
   }
+
+  // Cards remain visible by default in CSS. The observer adds motion only;
+  // it must never be responsible for making essential content appear.
   const observer = new IntersectionObserver((entries, io) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const card = entry.target;
-      card.classList.add('is-card-visible');
-      io.unobserve(card);
+      entry.target.classList.add('is-card-visible');
+      io.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.01, rootMargin: '180px 0px 180px 0px' });
   cards.forEach(card => observer.observe(card));
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -23,6 +25,7 @@
       let frame = 0;
       card.addEventListener('pointermove', event => {
         const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         const x = (event.clientX - rect.left) / rect.width - .5;
         const y = (event.clientY - rect.top) / rect.height - .5;
         cancelAnimationFrame(frame);
