@@ -4,16 +4,35 @@
   const nav = document.querySelector('#primary-navigation');
   const menuToggle = document.querySelector('.mobile-menu-toggle');
   const groups = [...document.querySelectorAll('.nav-mega-wrap')];
-  const mobile = () => window.matchMedia('(max-width: 760px)').matches;
+  const mobile = () => window.matchMedia('(max-width: 820px)').matches;
   const closeGroups = (except = null) => groups.forEach(group => {
     if (group === except) return;
     group.classList.remove('is-open');
     group.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
   });
   groups.forEach(group => {
+    let closeTimer = null;
     const trigger = group.querySelector('.nav-dropdown-trigger');
     const panel = group.querySelector('.nav-mega');
     if (!trigger || !panel) return;
+    // Keep the panel open while the pointer travels from the pill into the floating panel.
+    group.addEventListener('pointerenter', () => {
+      if (mobile()) return;
+      if (closeTimer) window.clearTimeout(closeTimer);
+      closeGroups(group);
+      group.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    });
+    group.addEventListener('pointerleave', () => {
+      if (mobile()) return;
+      closeTimer = window.setTimeout(() => {
+        group.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }, 360);
+    });
+    panel.addEventListener('pointerenter', () => {
+      if (closeTimer) window.clearTimeout(closeTimer);
+    });
     trigger.addEventListener('click', event => {
       if (!mobile()) return;
       event.preventDefault();
