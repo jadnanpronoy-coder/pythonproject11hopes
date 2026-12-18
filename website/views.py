@@ -12,7 +12,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import InquiryForm, RegisterForm, LoginForm
-from .models import Inquiry, DeveloperApplication
+from .models import Inquiry
+from core.models import DeveloperApplication
 
 CONTENT_MAP={
  '/':'home','/about':'about','/leadership':'leadership','/solutions':'solutions','/products':'products',
