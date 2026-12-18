@@ -55,3 +55,17 @@ The About founder portrait and Brand page artwork now reference the existing sta
 ## Deployment boundary
 
 All work is isolated to `audit/navigation-and-bugfixes`. This audit does not authorize merging to `main` or deploying Production. Preview verification may be used for owner review; Production remains pending explicit owner approval.
+
+
+## Django-native conversion recheck (2026-12-18)
+
+The uploaded page package is not served as a separate static website. Its 20 pages are integrated into the existing Django application:
+
+- 19 public content pages are rendered through `website/views.py` → `page_router` → `website/page.html` → `website/base.html`.
+- The uploaded Login page is represented by the real Django authentication view at `/login`; it is not a mock static login page.
+- The Portfolio page is served by the canonical Django route `/ventures`, with the legacy `/portfolio` URL permanently redirected.
+- The 11 solution pages are Django template fragments under `website/templates/website/content/`, selected from the service registry.
+- Shared site styling is served from Django static assets. The common design system and responsive layers are loaded by `website/base.html`; page-specific CSS is loaded only when a matching file exists.
+- The original uploaded HTML is retained under `legacy_source/` strictly as a source/reference archive. It is not a runtime route and is not served to visitors.
+
+A regression test now checks all 20 uploaded page routes use the Django template/layout chain and shared site styling. This avoids a future change accidentally reintroducing standalone static pages.
