@@ -95,6 +95,39 @@ class PublicPageTests(TestCase):
     def test_unknown_page_is_404(self):
         self.assertEqual(self.client.get('/not-a-real-page').status_code,404)
 
+    def test_all_twenty_uploaded_pages_are_native_django_routes(self):
+        # The supplied HTML is rendered as Django template fragments through
+        # page_router -> page.html -> base.html; the login design uses Django auth.
+        content_pages = [
+            '/about', '/privacy', '/contact', '/products', '/terms',
+            '/brand', '/solutions', '/ventures',
+            '/solutions/business-management-erp',
+            '/solutions/customer-experience-crm',
+            '/solutions/ecommerce-logistics',
+            '/solutions/fintech-payment-solutions',
+            '/solutions/web-app-development',
+            '/solutions/software-product-development',
+            '/solutions/digital-marketing-growth',
+            '/solutions/marketing-automation-communication',
+            '/solutions/creative-media-production',
+            '/solutions/ai-data-business-intelligence',
+            '/solutions/it-consulting-digital-transformation',
+        ]
+        self.assertEqual(len(content_pages) + 1, 20)
+        for path in content_pages:
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertTemplateUsed(response, 'website/page.html')
+                self.assertTemplateUsed(response, 'website/base.html')
+                self.assertContains(response, 'v3-design-system.css')
+                self.assertContains(response, 'site-wide-responsive-polish.css')
+                self.assertContains(response, 'name="theme-color" content="#071426"')
+        login_response = self.client.get('/login')
+        self.assertEqual(login_response.status_code, 200)
+        self.assertTemplateUsed(login_response, 'website/login.html')
+        self.assertTemplateUsed(login_response, 'website/base.html')
+
 class InquiryTests(TestCase):
     def test_valid_consultation_creates_inquiry(self):
         response=self.client.post('/consultation/',{
