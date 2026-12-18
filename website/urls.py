@@ -1,8 +1,12 @@
 from django.urls import path
+from django.views.generic import RedirectView
 from django.contrib.auth import views as auth_views
 from . import views
 urlpatterns=[
  path('robots.txt',views.robots_txt,name='robots-txt'),path('sitemap.xml',views.sitemap_xml,name='sitemap-xml'),
+ path('portfolio',RedirectView.as_view(url='/ventures',permanent=True),name='portfolio-legacy'),path('portfolio/',RedirectView.as_view(url='/ventures',permanent=True)),
+ path('privacy-policy',RedirectView.as_view(url='/privacy',permanent=True),name='privacy-policy-legacy'),path('privacy-policy/',RedirectView.as_view(url='/privacy',permanent=True)),
+ path('terms-conditions',RedirectView.as_view(url='/terms',permanent=True),name='terms-legacy'),path('terms-conditions/',RedirectView.as_view(url='/terms',permanent=True)),
  path('inquiry',views.consultation,name='legacy-inquiry'),
  path('consultation/',views.consultation,name='consultation'),path('consultation',views.consultation,name='consultation-no-slash'),
  path('consultation/success/',views.success,name='consultation-success'),path('consultation/success',views.success,name='consultation-success-no-slash'),
