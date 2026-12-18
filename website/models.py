@@ -7,7 +7,7 @@ SERVICE_CHOICES=[
  ('web-app-development','Web & App Development'),('software-product-development','Software & Product Development'),
  ('digital-marketing-growth','Digital Marketing & Growth'),('marketing-automation-communication','Marketing Automation & Communication'),
  ('creative-media-production','Creative & Media Production'),('ai-data-business-intelligence','AI, Data & Business Intelligence'),
- ('it-consulting-digital-transformation','IT Consulting & Digital Transformation'),('not-sure','Not sure yet')]
+ ('it-consulting-digital-transformation','IT Consulting & Digital Transformation')]
 class Inquiry(models.Model):
     class Status(models.TextChoices):
         NEW='new','New'
@@ -24,8 +24,8 @@ class Inquiry(models.Model):
         PHONE='Phone','Phone'
         WHATSAPP='WhatsApp','WhatsApp'
     name=models.CharField(max_length=120)
-    email=models.EmailField(max_length=180)
-    phone=models.CharField(max_length=40,blank=True)
+    email=models.EmailField(max_length=180,blank=True)
+    phone=models.CharField(max_length=40)
     company=models.CharField(max_length=160,blank=True)
     service=models.CharField(max_length=80,choices=SERVICE_CHOICES)
     budget=models.CharField(max_length=80,blank=True)
