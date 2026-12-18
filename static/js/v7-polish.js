@@ -179,3 +179,129 @@
   if (nodes.length) show(nodes[0]);
   if (section) section.classList.add('has-service-explorer');
 })();
+
+
+/* V13 — touch-first 3D service planet: drag X/Y, wheel/pinch Z, select to explore. */
+(() => {
+  'use strict';
+  const map = document.querySelector('.orbit-map--six-five');
+  if (!map || map.dataset.orbit3dReady === 'true') return;
+  map.dataset.orbit3dReady = 'true';
+  const nodes = Array.from(map.querySelectorAll('.orbit-node'));
+  if (!nodes.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer:fine)').matches;
+  let yaw = -90, pitch = -7, zoom = 1, dragging = false, moved = false;
+  let startX = 0, startY = 0, lastX = 0, lastY = 0, lastTap = '', lastTapAt = 0;
+  let autoFrame = 0, lastFrame = 0, suppressClickUntil = 0;
+  map.classList.add('orbit-map--3d');
+  map.setAttribute('role', 'group');
+  map.setAttribute('aria-roledescription', 'interactive three-dimensional service orbit');
+  map.setAttribute('aria-label', 'Drag to rotate the eleven service spheres. Use arrow keys to rotate and the mouse wheel to zoom.');
+  map.setAttribute('tabindex', '0');
+  map.style.touchAction = 'pan-y';
+  const render = () => {
+    const rect = map.getBoundingClientRect();
+    const radiusX = Math.max(110, Math.min(rect.width * (rect.width < 620 ? .36 : .405), 520));
+    const radiusY = Math.max(100, Math.min(rect.height * .34, 190));
+    const depth = Math.min(radiusX * .42, 175);
+    nodes.forEach((node, index) => {
+      const angle = (index / nodes.length) * Math.PI * 2 + yaw * Math.PI / 180;
+      const x = Math.cos(angle) * radiusX;
+      const y = Math.sin(angle) * radiusY;
+      const z = Math.sin(angle) * depth;
+      const scale = .84 + ((z + depth) / (2 * depth)) * .2;
+      const tilt = Math.cos(angle) * 7;
+      node.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,${z}px) rotateY(${tilt}deg) scale(${scale})`;
+      node.style.zIndex = String(Math.round(20 + z));
+      node.style.setProperty('--sphere-depth', String(scale));
+      node.setAttribute('aria-label', `Service ${String(index+1).padStart(2,'0')}: ${node.querySelector('.orbit-node__name')?.textContent || '11HOPES service'}. Select to open details.`);
+    });
+    map.style.setProperty('--orbit-pitch', pitch + 'deg');
+    map.style.setProperty('--orbit-zoom', zoom);
+  };
+  const rotate = (dx, dy) => {
+    yaw += dx * .42;
+    pitch = Math.max(-32, Math.min(32, pitch + dy * .34));
+    render();
+  };
+  const stopAuto = () => { if (autoFrame) cancelAnimationFrame(autoFrame); autoFrame = 0; };
+  const auto = timestamp => {
+    if (!lastFrame) lastFrame = timestamp;
+    const delta = Math.min(40, timestamp - lastFrame);
+    lastFrame = timestamp;
+    if (!dragging && !document.hidden && !map.matches(':hover') && !map.contains(document.activeElement)) {
+      yaw += delta * .0028;
+      render();
+    }
+    autoFrame = requestAnimationFrame(auto);
+  };
+  const begin = event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragging = true; moved = false; startX = lastX = event.clientX; startY = lastY = event.clientY;
+    map.classList.add('is-dragging');
+    stopAuto();
+    try { map.setPointerCapture(event.pointerId); } catch (_) {}
+  };
+  const move = event => {
+    if (!dragging) return;
+    const dx = event.clientX - lastX, dy = event.clientY - lastY;
+    if (Math.abs(event.clientX-startX) + Math.abs(event.clientY-startY) > 7) moved = true;
+    if (moved) {
+      if (event.pointerType === 'touch') event.preventDefault();
+      rotate(dx, dy);
+    }
+    lastX = event.clientX; lastY = event.clientY;
+  };
+  const end = event => {
+    if (!dragging) return;
+    dragging = false;
+    map.classList.remove('is-dragging');
+    if (moved) suppressClickUntil = Date.now() + 420;
+    try { if (map.hasPointerCapture(event.pointerId)) map.releasePointerCapture(event.pointerId); } catch (_) {}
+    if (!reduce) { lastFrame = 0; autoFrame = requestAnimationFrame(auto); }
+  };
+  map.addEventListener('pointerdown', begin);
+  map.addEventListener('pointermove', move, {passive:false});
+  map.addEventListener('pointerup', end);
+  map.addEventListener('pointercancel', end);
+  map.addEventListener('lostpointercapture', () => { dragging = false; map.classList.remove('is-dragging'); });
+  map.addEventListener('wheel', event => {
+    event.preventDefault();
+    zoom = Math.max(.78, Math.min(1.24, zoom + (event.deltaY < 0 ? .045 : -.045)));
+    render();
+  }, {passive:false});
+  map.addEventListener('keydown', event => {
+    const amount = event.shiftKey ? 18 : 9;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); rotate(amount,0); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); rotate(-amount,0); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); rotate(0,-amount); }
+    else if (event.key === 'ArrowDown') { event.preventDefault(); rotate(0,amount); }
+    else if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom=Math.min(1.24,zoom+.05);render(); }
+    else if (event.key === '-') { event.preventDefault(); zoom=Math.max(.78,zoom-.05);render(); }
+  });
+  nodes.forEach(node => {
+    node.addEventListener('click', event => {
+      if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+      if (event.pointerType === 'touch' || !finePointer) {
+        const key = node.dataset.service, now = Date.now();
+        if (lastTap === key && now - lastTapAt < 1800) { lastTap=''; return; }
+        event.preventDefault();
+        lastTap = key; lastTapAt = now;
+        node.dispatchEvent(new CustomEvent('service:reveal', {bubbles:true}));
+      }
+    }, true);
+    node.addEventListener('service:reveal', () => {
+      const stage = map.nextElementSibling;
+      stage?.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+    });
+  });
+  const reset = document.createElement('div');
+  reset.className = 'orbit-3d-controls';
+  reset.innerHTML = '<span>DRAG TO ROTATE</span><button type="button" data-orbit-reset aria-label="Reset service orbit">Reset view ↺</button><span>SCROLL TO ZOOM</span>';
+  map.insertAdjacentElement('afterend', reset);
+  reset.querySelector('[data-orbit-reset]').addEventListener('click', () => {yaw=-90;pitch=-7;zoom=1;render();});
+  render();
+  window.addEventListener('resize', render, {passive:true});
+  if (!reduce) autoFrame = requestAnimationFrame(auto);
+})();
