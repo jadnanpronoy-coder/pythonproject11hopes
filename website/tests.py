@@ -85,6 +85,7 @@ class PublicPageTests(TestCase):
         brand=self.client.get('/brand')
         self.assertContains(brand,'/static/assets/images/brand/11hopes-logo-vector.svg')
         self.assertContains(brand,'/static/assets/images/brand/11HOPES-3D-chrome-on-black-4K.jpg')
+        self.assertContains(brand,"data-svg=\"/static/assets/images/brand/11hopes-logo-vector.svg\"")
         self.assertNotContains(brand,'data:image/')
     def test_privacy_page_describes_the_live_enquiry_flow(self):
         response=self.client.get('/privacy')
