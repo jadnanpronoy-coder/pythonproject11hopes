@@ -235,6 +235,8 @@ html[lang^="bn"] .service-card>.text-link{font-size:12px}
   .service-card:nth-child(odd){transform:translate3d(-64px,24px,0) rotate(-1.2deg);transition-delay:.04s}
   .service-card:nth-child(even){transform:translate3d(64px,24px,0) rotate(1.2deg);transition-delay:.08s}
   .service-card.is-card-visible{transform:translate3d(0,0,0) rotate(0)}
+  .service-card:nth-child(odd).is-card-visible{transform:translate3d(0,0,0) rotate(0)}
+  .service-card:nth-child(even).is-card-visible{transform:translate3d(0,0,0) rotate(0)}
   .service-card:hover{transform:translate3d(0,-3px,0)}
   html[lang^="bn"] .service-card h3{font-size:clamp(26px,7.4vw,34px)}
 }
