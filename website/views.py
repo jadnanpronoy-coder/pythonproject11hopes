@@ -37,7 +37,9 @@ def _page(request,slug,service_slug=None,form=None):
     if service_slug: meta={'title':f"{service.get('title',service_slug) if service else service_slug} | 11HOPES",'description':service.get('intro','') if service else '11HOPES business technology services.'}
     title=meta.get('title','11HOPES — Big ideas deserve better systems.')
     description=meta.get('description','Big ideas deserve better systems. Connected business technology and digital solutions.')
-    return render(request,'website/page.html',{'content_template':f'website/content/{slug if not service_slug else service_slug}.html','slug':page_key,'service_slug':service_slug,'service':service,'title':title,'description':description,'form':form,'service_number':SERVICE_ORDER.index(service_slug)+1 if service_slug in SERVICE_ORDER else None})
+    page_css_name = service_slug or slug
+    page_css_exists = (Path(settings.BASE_DIR) / 'static' / 'css' / 'pages' / f'{page_css_name}.css').is_file()
+    return render(request,'website/page.html',{'content_template':f'website/content/{slug if not service_slug else service_slug}.html','slug':page_key,'service_slug':service_slug,'service':service,'title':title,'description':description,'form':form,'page_css_exists':page_css_exists,'service_number':SERVICE_ORDER.index(service_slug)+1 if service_slug in SERVICE_ORDER else None})
 
 def page_router(request, unused_path=None):
     path=request.path.rstrip('/') or '/'
