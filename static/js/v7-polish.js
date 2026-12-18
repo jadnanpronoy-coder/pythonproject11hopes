@@ -199,7 +199,7 @@
   map.setAttribute('aria-roledescription', 'interactive three-dimensional service orbit');
   map.setAttribute('aria-label', 'Drag to rotate the eleven service spheres. Use arrow keys to rotate and the mouse wheel to zoom.');
   map.setAttribute('tabindex', '0');
-  map.style.touchAction = 'pan-y';
+  map.style.touchAction = 'none';
   const render = () => {
     const rect = map.getBoundingClientRect();
     const radiusX = Math.max(110, Math.min(rect.width * (rect.width < 620 ? .36 : .405), 520));
