@@ -37,6 +37,7 @@ class PublicPageTests(TestCase):
                 self.assertContains(response,'https://m.me/11hopes.bd?ref=website_contact_hub')
                 self.assertContains(response,'wa.me/8801935932755?text=')
                 self.assertContains(response,'https://t.me/+8801935932755')
+                self.assertContains(response,'tel:+8801935932755')
                 self.assertContains(response,'mailto:11hopes.bd@gmail.com?subject=')
                 self.assertContains(response,'data-world-clock="Europe/London"')
                 self.assertContains(response,'data-world-clock="Asia/Dhaka"')
