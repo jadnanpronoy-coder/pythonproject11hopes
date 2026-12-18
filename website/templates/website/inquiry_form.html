@@ -42,7 +42,7 @@
     <label class="consent quick-consent">{{ form.consent }}<span>I agree that 11HOPES may use these details to respond to my request. <a href="/privacy">Privacy policy</a>.</span></label>
     {% for e in form.consent.errors %}<small class="err">{{ e }}</small>{% endfor %}
     {% if form.non_field_errors %}<p class="form-error-summary">{{ form.non_field_errors }}</p>{% endif %}
-    <button class="button button-primary quick-submit" type="submit">Save enquiry &amp; continue with WhatsApp <span aria-hidden="true">↗</span></button>
+    <button class="button button-primary quick-submit" type="submit">Save enquiry &amp; Continue with WhatsApp <span aria-hidden="true">↗</span></button>
     <p class="form-note" data-form-status>Your enquiry is saved to 11HOPES first. WhatsApp then opens with a prepared English message for you to review and send.</p>
     <a class="whatsapp-fallback" data-whatsapp-fallback hidden target="_blank" rel="noopener">Open WhatsApp message ↗</a>
   </form>
