@@ -75,7 +75,7 @@ def _notify_inquiry(inquiry):
     try:
         send_mail(f'New 11HOPES website inquiry — {inquiry.get_service_display()}',
           f'Name: {inquiry.name}\nEmail: {inquiry.email}\nPhone: {inquiry.phone}\nCompany: {inquiry.company}\nService: {inquiry.get_service_display()}\nBudget: {inquiry.budget}\nContact: {inquiry.contact_method}\nPreferred time: {inquiry.preferred_time}\n\n{inquiry.message}',
-          settings.DEFAULT_FROM_EMAIL,[settings.INQUIRY_TO],fail_silently=True,reply_to=[inquiry.email])
+          settings.DEFAULT_FROM_EMAIL,[settings.INQUIRY_TO],fail_silently=True,reply_to=([inquiry.email] if inquiry.email else []))
     except Exception: pass
 
 def success(request):
