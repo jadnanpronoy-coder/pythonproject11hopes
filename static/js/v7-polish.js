@@ -111,7 +111,7 @@
   map.dataset.orbitV14Ready = 'true';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let yaw = -18, pitch = 8, zoom = 1, dragging = false, moved = false;
+  let yaw = -34, pitch = 8, zoom = 1, dragging = false, moved = false;
   let startX = 0, startY = 0, lastX = 0, lastY = 0, lastTap = '', lastTapAt = 0;
   let suppressClickUntil = 0;
   map.classList.add('orbit-map--twin-axis');
@@ -310,7 +310,7 @@
   controls.className = 'orbit-3d-controls orbit-3d-controls--compact';
   controls.innerHTML = '<span>DRAG · ROTATE</span><button type="button" data-zoom-out aria-label="Zoom out">−</button><button type="button" data-orbit-reset aria-label="Reset orbit view">RESET</button><button type="button" data-zoom-in aria-label="Zoom in">+</button>';
   map.insertAdjacentElement('afterend', controls);
-  controls.querySelector('[data-orbit-reset]').addEventListener('click', () => { yaw = -18; pitch = 8; zoom = 1; render(); });
+  controls.querySelector('[data-orbit-reset]').addEventListener('click', () => { yaw = -34; pitch = 8; zoom = 1; render(); });
   controls.querySelector('[data-zoom-in]').addEventListener('click', () => { zoom = Math.min(1.2, zoom + .08); render(); });
   controls.querySelector('[data-zoom-out]').addEventListener('click', () => { zoom = Math.max(.72, zoom - .08); render(); });
 
