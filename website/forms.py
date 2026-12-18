@@ -10,19 +10,19 @@ class InquiryForm(forms.ModelForm):
     phone=forms.CharField(required=True, widget=forms.TextInput(attrs={'autocomplete':'tel','inputmode':'tel','maxlength':'40','placeholder':'+880 1XXXXXXXXX'}))
     budget=forms.ChoiceField(required=False,choices=BUDGET_CHOICES)
     website=forms.CharField(required=False,widget=forms.TextInput(attrs={'tabindex':'-1','autocomplete':'off','aria-hidden':'true'}))
+    message=forms.CharField(required=False,widget=forms.HiddenInput())
     consent=forms.BooleanField(required=True,label='I agree that 11HOPES may use these details to respond to my request.')
     class Meta:
         model=Inquiry
-        fields=['name','email','phone','company','service','budget']
+        fields=['name','email','phone','company','service','budget','message']
         widgets={'name':forms.TextInput(attrs={'autocomplete':'name','maxlength':'120'}),'email':forms.EmailInput(attrs={'autocomplete':'email'}),'phone':forms.TextInput(attrs={'autocomplete':'tel'}),'company':forms.TextInput(attrs={'autocomplete':'organization','placeholder':'Company or organisation (optional)'}),'service':forms.Select(attrs={'data-service-select':True,'required':True}),'contact_method':forms.Select(attrs={'class':'inquiry-select'}),'preferred_time':forms.TextInput(attrs={'placeholder':'e.g. Weekday afternoon','autocomplete':'off'}),'message':forms.Textarea(attrs={'rows':5,'minlength':15,'maxlength':6000,'placeholder':'Tell us about your goals, current challenges, expected outcome and any important timeline…','data-project-message':True})}
     def clean_website(self):
         value=self.cleaned_data.get('website','')
         if value: raise forms.ValidationError('Invalid form submission.')
         return value
     def clean_message(self):
-        v=self.cleaned_data['message'].strip()
-        if len(v)<15: raise forms.ValidationError('Please describe your project in at least 15 characters.')
-        return v
+        value=(self.cleaned_data.get('message') or '').strip()
+        return value or 'Website enquiry submitted through the 11HOPES quick contact form.'
     def clean(self):
         data=super().clean()
         if data.get('consent'): data['privacy_consent']=True
