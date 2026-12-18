@@ -101,207 +101,220 @@
 })();
 
 
-/* V12 — responsive service-universe motion and accessible detail explorer. */
+/* V14 — user-controlled twin-axis 3D service orbits with compact hover cards. */
 (() => {
   'use strict';
   const map = document.querySelector('.orbit-map--six-five');
-  if (!map || map.dataset.explorerReady === 'true') return;
-  map.dataset.explorerReady = 'true';
-  const section = map.closest('.hero-v4') || map.parentElement;
-  const cards = new Map(Array.from(document.querySelectorAll('[data-service-card]')).map(card => [card.dataset.serviceCard, card]));
-  const stage = document.createElement('section');
-  stage.className = 'orbit-detail-stage';
-  stage.setAttribute('aria-live', 'polite');
-  stage.setAttribute('aria-label', 'Selected service details');
-  stage.innerHTML = '<div class="orbit-detail-card"><div class="orbit-detail-card__empty"><span class="orbit-detail-kicker">11HOPES · SERVICE EXPLORER</span><strong>Move across a service circle to explore.</strong><p>Discover what each capability includes, the value it can bring and where to go next.</p></div></div><nav class="orbit-detail-nav" aria-label="Explore all eleven services"></nav>';
-  map.insertAdjacentElement('afterend', stage);
-  const cardHost = stage.querySelector('.orbit-detail-card');
-  const nav = stage.querySelector('.orbit-detail-nav');
-  let active = null;
+  if (!map || map.dataset.orbitV14Ready === 'true') return;
   const nodes = Array.from(map.querySelectorAll('.orbit-node'));
-  const make = (tag, cls, value) => { const el = document.createElement(tag); if (cls) el.className = cls; if (value !== undefined) el.textContent = value; return el; };
-  const show = (node, focusNav = false) => {
-    const key = node.dataset.service, source = cards.get(key);
-    if (!source) return;
-    active = key;
-    nodes.forEach(item => { const on = item === node; item.classList.toggle('is-selected', on); if (on) item.setAttribute('aria-current','true'); else item.removeAttribute('aria-current'); });
-    nav.querySelectorAll('a').forEach(link => link.classList.toggle('is-active', link.dataset.service === key));
-    const top = source.querySelector('.service-card__top');
-    const number = top?.querySelector('.service-card__number')?.textContent || '';
-    const icon = top?.querySelector('.service-card__icon')?.textContent || '✳';
-    const kicker = source.querySelector('.eyebrow')?.textContent || '11HOPES SOLUTION';
-    const title = source.querySelector('h3')?.textContent || node.querySelector('.orbit-node__name')?.textContent || '11HOPES service';
-    const desc = source.querySelector('.service-card__desc')?.textContent || '';
-    const includes = Array.from(source.querySelectorAll('.service-card__details li')).map(li => li.textContent);
-    const outcome = source.querySelector('.service-card__outcome p')?.textContent || '';
-    const href = source.querySelector('a.text-link')?.getAttribute('href') || node.getAttribute('href');
-    const fragment = document.createDocumentFragment();
-    const head = make('div','orbit-detail-card__head');
-    head.append(make('span','orbit-detail-kicker', '11HOPES · '+number));
-    head.append(make('span','orbit-detail-card__icon',icon));
-    const copy = make('div','orbit-detail-card__copy');
-    copy.append(make('p','orbit-detail-card__eyebrow',kicker),make('h3','',title),make('p','orbit-detail-card__description',desc));
-    const content = make('div','orbit-detail-card__content');
-    const listWrap = make('div','orbit-detail-card__includes');
-    listWrap.append(make('h4','','WHAT’S INCLUDED'));
-    const list = make('ul');
-    includes.forEach(item => list.append(make('li','',item)));
-    listWrap.append(list);
-    const value = make('aside','orbit-detail-card__value');
-    value.append(make('span','','THE BUSINESS VALUE'),make('p','',outcome));
-    content.append(listWrap,value);
-    const link = make('a','orbit-detail-card__cta','Explore full solution ↗');
-    link.href = href;
-    fragment.append(head,copy,content,link);
-    cardHost.replaceChildren(fragment);
-    cardHost.classList.remove('is-entering');
-    void cardHost.offsetWidth;
-    cardHost.classList.add('is-entering');
-    stage.classList.add('has-selection');
-    if (focusNav) link.focus({preventScroll:true});
-  };
-  nodes.forEach((node,index) => {
-    node.style.setProperty('--node-index',index);
-    node.removeAttribute('aria-pressed');
-    node.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') show(node); });
-    node.addEventListener('focus', () => show(node));
-    node.addEventListener('click', event => {
-      if (window.matchMedia('(hover: none)').matches) { event.preventDefault(); show(node); }
-    });
-    const item = make('a','orbit-detail-nav__item');
-    item.href = node.href;
-    item.dataset.service = node.dataset.service;
-    item.append(make('span','orbit-detail-nav__number',String(index+1).padStart(2,'0')),make('span','orbit-detail-nav__label',node.querySelector('.orbit-node__name')?.textContent || 'Service'));
-    item.addEventListener('pointerenter', () => show(node));
-    item.addEventListener('focus', () => show(node));
-    nav.append(item);
-  });
-  if (nodes.length) show(nodes[0]);
-  if (section) section.classList.add('has-service-explorer');
-})();
+  if (nodes.length !== 11) return;
+  map.dataset.orbitV14Ready = 'true';
 
-
-/* V13 — touch-first 3D service planet: drag X/Y, wheel/pinch Z, select to explore. */
-(() => {
-  'use strict';
-  const map = document.querySelector('.orbit-map--six-five');
-  if (!map || map.dataset.orbit3dReady === 'true') return;
-  map.dataset.orbit3dReady = 'true';
-  const nodes = Array.from(map.querySelectorAll('.orbit-node'));
-  if (!nodes.length) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer:fine)').matches;
-  let yaw = -90, pitch = -7, zoom = 1, dragging = false, moved = false;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let yaw = -18, pitch = 8, zoom = 1, dragging = false, moved = false;
   let startX = 0, startY = 0, lastX = 0, lastY = 0, lastTap = '', lastTapAt = 0;
-  let autoFrame = 0, lastFrame = 0, suppressClickUntil = 0;
-  map.classList.add('orbit-map--3d');
+  let suppressClickUntil = 0;
+  map.classList.add('orbit-map--twin-axis');
   map.setAttribute('role', 'group');
-  map.setAttribute('aria-roledescription', 'interactive three-dimensional service orbit');
-  map.setAttribute('aria-label', 'Drag to rotate the eleven service spheres. Use arrow keys to rotate and the mouse wheel to zoom.');
+  map.setAttribute('aria-roledescription', 'interactive three-dimensional service orbits');
+  map.setAttribute('aria-label', 'Eleven service spheres on two intersecting orbits. Drag to rotate. Scroll or use controls to zoom.');
   map.setAttribute('tabindex', '0');
-  map.style.touchAction = 'none';
+  map.innerHTML = '';
+
+  const universe = document.createElement('div');
+  universe.className = 'orbit-universe';
+  const orbitX = document.createElement('div');
+  orbitX.className = 'orbit-ring orbit-ring--x';
+  orbitX.setAttribute('aria-hidden', 'true');
+  const orbitY = document.createElement('div');
+  orbitY.className = 'orbit-ring orbit-ring--y';
+  orbitY.setAttribute('aria-hidden', 'true');
+  universe.append(orbitX, orbitY);
+
+  const tooltip = document.createElement('aside');
+  tooltip.className = 'orbit-hover-card';
+  tooltip.setAttribute('aria-live', 'polite');
+  tooltip.setAttribute('aria-hidden', 'true');
+  tooltip.innerHTML = '<span class="orbit-hover-card__eyebrow">11HOPES · SERVICE</span><strong class="orbit-hover-card__title"></strong><p class="orbit-hover-card__description"></p><a class="orbit-hover-card__link">Explore service ↗</a>';
+  let tooltipPinned = false;
+  let hideTimer = 0;
+
+  const sourceCards = new Map(Array.from(document.querySelectorAll('[data-service-card]')).map(card => [card.dataset.serviceCard, card]));
+  const makeSphere = (node, index) => {
+    node.classList.add('orbit-sphere');
+    node.style.setProperty('--sphere-index', String(index));
+    node.removeAttribute('aria-pressed');
+    universe.appendChild(node);
+  };
+  nodes.forEach(makeSphere);
+  map.append(universe, tooltip);
+
+  const showCard = node => {
+    const source = sourceCards.get(node.dataset.service);
+    if (!source) return;
+    const title = source.querySelector('h3')?.textContent?.trim() || node.querySelector('.orbit-node__name')?.textContent?.trim() || '11HOPES Service';
+    const desc = source.querySelector('.service-card__desc')?.textContent?.trim() || 'Explore this 11HOPES capability and discover how it can support your business.';
+    const link = tooltip.querySelector('.orbit-hover-card__link');
+    tooltip.querySelector('.orbit-hover-card__title').textContent = title;
+    tooltip.querySelector('.orbit-hover-card__description').textContent = desc.length > 118 ? desc.slice(0, 115).trimEnd() + '…' : desc;
+    link.href = node.href;
+    tooltip.classList.add('is-visible');
+    tooltip.setAttribute('aria-hidden', 'false');
+    nodes.forEach(item => item.classList.toggle('is-focused', item === node));
+  };
+  const hideCard = () => {
+    if (tooltipPinned) return;
+    tooltip.classList.remove('is-visible');
+    tooltip.setAttribute('aria-hidden', 'true');
+    nodes.forEach(item => item.classList.remove('is-focused'));
+  };
+  const scheduleHide = () => {
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hideCard, 160);
+  };
+
+  nodes.forEach(node => {
+    node.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') {
+        window.clearTimeout(hideTimer);
+        tooltipPinned = false;
+        showCard(node);
+      }
+    });
+    node.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') scheduleHide();
+    });
+    node.addEventListener('focus', () => { tooltipPinned = false; showCard(node); });
+    node.addEventListener('blur', scheduleHide);
+    node.addEventListener('click', event => {
+      if (Date.now() < suppressClickUntil) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (window.matchMedia('(hover: none)').matches) {
+        const key = node.dataset.service;
+        const now = Date.now();
+        if (lastTap === key && now - lastTapAt < 1700) {
+          tooltipPinned = false;
+          return;
+        }
+        event.preventDefault();
+        lastTap = key;
+        lastTapAt = now;
+        tooltipPinned = true;
+        showCard(node);
+      }
+    }, true);
+  });
+  tooltip.addEventListener('pointerenter', () => window.clearTimeout(hideTimer));
+  tooltip.addEventListener('pointerleave', scheduleHide);
+  tooltip.querySelector('.orbit-hover-card__link').addEventListener('click', () => { tooltipPinned = false; });
+
   const render = () => {
     const rect = map.getBoundingClientRect();
-    const radiusX = Math.max(110, Math.min(rect.width * (rect.width < 760 ? .42 : .405), 520));
-    const radiusY = Math.max(100, Math.min(rect.height * (rect.width < 760 ? .40 : .34), 190));
-    const depth = Math.min(radiusX * .42, 175);
+    const mobile = rect.width < 680;
+    const sphere = mobile ? (rect.width < 390 ? 66 : 72) : 112;
+    const rx = Math.max(104, Math.min(rect.width * (mobile ? .365 : .30), 340));
+    const ry = Math.max(130, Math.min(rect.height * (mobile ? .335 : .31), 190));
+    const depth = Math.max(64, Math.min(rect.width * (mobile ? .17 : .145), 164));
+    const centerOffset = mobile ? 16 : 22;
+
     nodes.forEach((node, index) => {
-      const angle = (index / nodes.length) * Math.PI * 2 + yaw * Math.PI / 180;
-      const x = Math.cos(angle) * radiusX;
-      const y = Math.sin(angle) * radiusY;
-      const z = Math.sin(angle) * depth;
-      const scale = .84 + ((z + depth) / (2 * depth)) * .2;
-      const tilt = Math.cos(angle) * 7;
-      node.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,${z}px) rotateY(${tilt}deg) scale(${scale})`;
-      node.style.zIndex = String(Math.round(20 + z));
-      node.style.setProperty('--sphere-depth', String(scale));
-      node.setAttribute('aria-label', `Service ${String(index+1).padStart(2,'0')}: ${node.querySelector('.orbit-node__name')?.textContent || '11HOPES service'}. Select to open details.`);
+      const isXOrbit = index >= 6;
+      const orbitIndex = isXOrbit ? index - 6 : index;
+      const count = isXOrbit ? 5 : 6;
+      const angle = (orbitIndex / count) * Math.PI * 2 + (isXOrbit ? .48 : -.12);
+      let x, y, z;
+      if (isXOrbit) {
+        // Five spheres orbit around the X axis (the Y-Z plane).
+        x = -centerOffset + Math.sin(angle) * depth * .22;
+        y = Math.cos(angle) * ry;
+        z = Math.sin(angle) * depth;
+      } else {
+        // Six spheres orbit around the Y axis (the X-Z plane).
+        x = Math.cos(angle) * rx;
+        y = centerOffset + Math.sin(angle) * depth * .16;
+        z = Math.sin(angle) * depth;
+      }
+      const depthScale = .88 + ((z + depth) / (2 * depth)) * .14;
+      node.style.width = sphere + 'px';
+      node.style.height = sphere + 'px';
+      node.style.zIndex = String(Math.round(30 + z));
+      node.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) scale(' + depthScale.toFixed(3) + ')';
+      node.setAttribute('aria-label', 'Service ' + String(index + 1).padStart(2, '0') + ': ' + (node.querySelector('.orbit-node__name')?.textContent || '11HOPES service') + '. Hover or focus for details; select to open.');
     });
-    map.style.setProperty('--orbit-pitch', pitch + 'deg');
-    map.style.setProperty('--orbit-zoom', zoom);
+
+    orbitX.style.width = (ry * 2 + 36) + 'px';
+    orbitX.style.height = (depth * 2 + 36) + 'px';
+    orbitY.style.width = (rx * 2 + 36) + 'px';
+    orbitY.style.height = (depth * 2 + 36) + 'px';
+    universe.style.transform = 'translate(-50%,-50%) rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg) scale(' + zoom + ')';
   };
+
   const rotate = (dx, dy) => {
     yaw += dx * .42;
-    pitch = Math.max(-32, Math.min(32, pitch + dy * .34));
+    pitch = Math.max(-48, Math.min(48, pitch - dy * .34));
     render();
-  };
-  const stopAuto = () => { if (autoFrame) cancelAnimationFrame(autoFrame); autoFrame = 0; };
-  const auto = timestamp => {
-    if (!lastFrame) lastFrame = timestamp;
-    const delta = Math.min(40, timestamp - lastFrame);
-    lastFrame = timestamp;
-    if (!dragging && !document.hidden && !map.matches(':hover') && !map.contains(document.activeElement)) {
-      yaw += delta * .0028;
-      render();
-    }
-    autoFrame = requestAnimationFrame(auto);
   };
   const begin = event => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
-    dragging = true; moved = false; startX = lastX = event.clientX; startY = lastY = event.clientY;
+    dragging = true;
+    moved = false;
+    startX = lastX = event.clientX;
+    startY = lastY = event.clientY;
     map.classList.add('is-dragging');
-    stopAuto();
     try { map.setPointerCapture(event.pointerId); } catch (_) {}
   };
   const move = event => {
     if (!dragging) return;
-    const dx = event.clientX - lastX, dy = event.clientY - lastY;
-    if (Math.abs(event.clientX-startX) + Math.abs(event.clientY-startY) > 7) moved = true;
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    if (Math.abs(event.clientX - startX) + Math.abs(event.clientY - startY) > 6) moved = true;
     if (moved) {
       if (event.pointerType === 'touch') event.preventDefault();
       rotate(dx, dy);
     }
-    lastX = event.clientX; lastY = event.clientY;
+    lastX = event.clientX;
+    lastY = event.clientY;
   };
   const end = event => {
     if (!dragging) return;
     dragging = false;
     map.classList.remove('is-dragging');
-    if (moved) suppressClickUntil = Date.now() + 420;
+    if (moved) suppressClickUntil = Date.now() + 380;
     try { if (map.hasPointerCapture(event.pointerId)) map.releasePointerCapture(event.pointerId); } catch (_) {}
-    if (!reduce) { lastFrame = 0; autoFrame = requestAnimationFrame(auto); }
   };
   map.addEventListener('pointerdown', begin);
-  map.addEventListener('pointermove', move, {passive:false});
+  map.addEventListener('pointermove', move, { passive: false });
   map.addEventListener('pointerup', end);
   map.addEventListener('pointercancel', end);
   map.addEventListener('lostpointercapture', () => { dragging = false; map.classList.remove('is-dragging'); });
   map.addEventListener('wheel', event => {
     event.preventDefault();
-    zoom = Math.max(.78, Math.min(1.24, zoom + (event.deltaY < 0 ? .045 : -.045)));
+    zoom = Math.max(.72, Math.min(1.2, zoom + (event.deltaY < 0 ? .045 : -.045)));
     render();
-  }, {passive:false});
+  }, { passive: false });
   map.addEventListener('keydown', event => {
-    const amount = event.shiftKey ? 18 : 9;
-    if (event.key === 'ArrowLeft') { event.preventDefault(); rotate(amount,0); }
-    else if (event.key === 'ArrowRight') { event.preventDefault(); rotate(-amount,0); }
-    else if (event.key === 'ArrowUp') { event.preventDefault(); rotate(0,-amount); }
-    else if (event.key === 'ArrowDown') { event.preventDefault(); rotate(0,amount); }
-    else if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom=Math.min(1.24,zoom+.05);render(); }
-    else if (event.key === '-') { event.preventDefault(); zoom=Math.max(.78,zoom-.05);render(); }
+    const step = event.shiftKey ? 18 : 10;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); rotate(step, 0); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); rotate(-step, 0); }
+    else if (event.key === 'ArrowUp') { event.preventDefault(); rotate(0, -step); }
+    else if (event.key === 'ArrowDown') { event.preventDefault(); rotate(0, step); }
+    else if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom = Math.min(1.2, zoom + .05); render(); }
+    else if (event.key === '-') { event.preventDefault(); zoom = Math.max(.72, zoom - .05); render(); }
+    else if (event.key === 'Escape') { tooltipPinned = false; hideCard(); }
   });
-  nodes.forEach(node => {
-    node.addEventListener('click', event => {
-      if (Date.now() < suppressClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); return; }
-      if (event.pointerType === 'touch' || !finePointer) {
-        const key = node.dataset.service, now = Date.now();
-        if (lastTap === key && now - lastTapAt < 1800) { lastTap=''; return; }
-        event.preventDefault();
-        lastTap = key; lastTapAt = now;
-        node.dispatchEvent(new CustomEvent('service:reveal', {bubbles:true}));
-      }
-    }, true);
-    node.addEventListener('service:reveal', () => {
-      const stage = map.parentElement?.querySelector('.orbit-detail-stage');
-      stage?.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
-    });
-  });
-  const reset = document.createElement('div');
-  reset.className = 'orbit-3d-controls';
-  reset.innerHTML = '<span>DRAG TO ROTATE</span><button type="button" data-orbit-reset aria-label="Reset service orbit">Reset view ↺</button><span>SCROLL TO ZOOM</span>';
-  map.insertAdjacentElement('afterend', reset);
-  reset.querySelector('[data-orbit-reset]').addEventListener('click', () => {yaw=-90;pitch=-7;zoom=1;render();});
+
+  const controls = document.createElement('div');
+  controls.className = 'orbit-3d-controls orbit-3d-controls--compact';
+  controls.innerHTML = '<span>DRAG · ROTATE</span><button type="button" data-zoom-out aria-label="Zoom out">−</button><button type="button" data-orbit-reset aria-label="Reset orbit view">RESET</button><button type="button" data-zoom-in aria-label="Zoom in">+</button>';
+  map.insertAdjacentElement('afterend', controls);
+  controls.querySelector('[data-orbit-reset]').addEventListener('click', () => { yaw = -18; pitch = 8; zoom = 1; render(); });
+  controls.querySelector('[data-zoom-in]').addEventListener('click', () => { zoom = Math.min(1.2, zoom + .08); render(); });
+  controls.querySelector('[data-zoom-out]').addEventListener('click', () => { zoom = Math.max(.72, zoom - .08); render(); });
+
   render();
-  window.addEventListener('resize', render, {passive:true});
-  if (!reduce) autoFrame = requestAnimationFrame(auto);
+  window.addEventListener('resize', render, { passive: true });
+  if (reduced) map.classList.add('motion-reduced');
 })();
