@@ -19,13 +19,11 @@ services:
         fromDatabase:
           name: 11hopes-preview-db
           property: connectionString
-      - key: APP_URL
-        value: "https://11hopes.com"
       - key: PYTHON_VERSION
         value: "3.12.8"
 
 databases:
   - name: 11hopes-preview-db
-    databaseName: 11hopes
-    user: 11hopes
+    databaseName: hopes11db
+    user: hopes11user
     plan: free
