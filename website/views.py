@@ -51,7 +51,7 @@ def page_router(request, unused_path=None):
     return _page(request,slug)
 
 def consultation(request):
-    form=InquiryForm(request.POST or None)
+    form=InquiryForm(request.POST or None, initial={'service':request.GET.get('service','')})
     if request.method=='POST':
         if form.is_valid():
             inquiry=form.save()
