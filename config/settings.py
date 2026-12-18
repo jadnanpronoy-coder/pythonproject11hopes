@@ -9,7 +9,7 @@ if _env_file.exists():
         _line = _line.strip()
         if _line and not _line.startswith('#') and '=' in _line:
             _key, _value = _line.split('=', 1)
-            os.environ.setdefault(_key.strip(), _value.strip().strip('\\"\\''))
+            os.environ.setdefault(_key.strip(), _value.strip().strip("\"'"))
 
 def env_bool(name, default=False):
     return os.getenv(name, str(default)).strip().lower() in {'1','true','yes','on'}
