@@ -4,9 +4,11 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.core.exceptions import ValidationError
 from .models import Inquiry, SERVICE_CHOICES
 User=get_user_model()
+BUDGET_CHOICES=[('', 'Choose a budget range'),('Under BDT 25,000','Under BDT 25,000'),('BDT 25,000 – 50,000','BDT 25,000 – 50,000'),('BDT 50,000 – 100,000','BDT 50,000 – 100,000'),('BDT 100,000 – 250,000','BDT 100,000 – 250,000'),('BDT 250,000+','BDT 250,000+'),('Not sure yet / Discuss','Not sure yet / Discuss')]
 class InquiryForm(forms.ModelForm):
     email=forms.EmailField(required=False, widget=forms.EmailInput(attrs={'autocomplete':'email'}))
-    phone=forms.CharField(required=True, widget=forms.TextInput(attrs={'autocomplete':'tel','inputmode':'tel','maxlength':'40'}))
+    phone=forms.CharField(required=True, widget=forms.TextInput(attrs={'autocomplete':'tel','inputmode':'tel','maxlength':'40','placeholder':'+880 1XXXXXXXXX'}))
+    budget=forms.ChoiceField(required=False,choices=BUDGET_CHOICES)
     website=forms.CharField(required=False,widget=forms.TextInput(attrs={'tabindex':'-1','autocomplete':'off','aria-hidden':'true'}))
     consent=forms.BooleanField(required=True,label='I agree that 11HOPES may use these details to respond to my request.')
     class Meta:
