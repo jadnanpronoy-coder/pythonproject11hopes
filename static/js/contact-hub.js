@@ -44,7 +44,7 @@
   const clocks = [...document.querySelectorAll('[data-world-clock]')];
   const formatters = clocks.map(el => new Intl.DateTimeFormat('en-GB', {
     timeZone: el.dataset.worldClock,
-    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour: '2-digit', minute: '2-digit',
     hourCycle: 'h23'
   }));
   const updateClocks = () => {
@@ -53,6 +53,6 @@
   };
   if (clocks.length) {
     updateClocks();
-    window.setInterval(updateClocks, 1000);
+    window.setInterval(updateClocks, 15000);
   }
 })();
