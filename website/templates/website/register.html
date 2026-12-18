@@ -1,5 +1,1 @@
-{% extends 'website/form_page.html' %}
-{% block content %}
-{% with heading='Create your account' submit_label='Create account' %}{{ block.super }}{% endwith %}
-<div class="auth-aux"><p class="auth-note">Your account starts with standard customer access. Developer access is reviewed separately by the 11HOPES team.</p><span>Already have an account? <a href="{% url 'login' %}">Sign in</a></span></div>
-{% endblock %}
+{% extends 'website/form_page.html' %}{% block content %}{% with heading='Create your account' submit_label='Create account' %}{{ block.super }}{% endwith %}{% endblock %}
