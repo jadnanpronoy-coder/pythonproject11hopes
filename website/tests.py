@@ -26,6 +26,20 @@ class PublicPageTests(TestCase):
         slugs=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
         for slug in slugs:
             with self.subTest(slug=slug): self.assertContains(response,f'href="/solutions/{slug}"')
+    def test_floating_contact_hub_and_world_clock_are_available_sitewide(self):
+        for path in ['/', '/about', '/contact']:
+            with self.subTest(path=path):
+                response=self.client.get(path)
+                self.assertEqual(response.status_code,200)
+                self.assertContains(response,'id="contact-hub"')
+                self.assertContains(response,'id="contact-hub-panel"')
+                self.assertContains(response,'https://www.facebook.com/11hopes.bd')
+                self.assertContains(response,'https://m.me/11hopes.bd?ref=website_contact_hub')
+                self.assertContains(response,'wa.me/8801935932755?text=')
+                self.assertContains(response,'https://t.me/+8801935932755')
+                self.assertContains(response,'mailto:11hopes.bd@gmail.com?subject=')
+                self.assertContains(response,'data-world-clock="Europe/London"')
+                self.assertContains(response,'data-world-clock="Asia/Dhaka"')
     def test_language_preference_persists_in_session(self):
         response=self.client.get('/?lang=bn')
         self.assertEqual(response.status_code,200)
