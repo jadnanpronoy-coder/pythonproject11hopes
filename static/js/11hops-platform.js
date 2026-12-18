@@ -42,8 +42,7 @@ function mountLanguageSwitch(){
  group.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(b)applyLanguage(b.dataset.lang)});
  host.appendChild(group);
 }
-mountLanguageSwitch();
-const initialLanguage=safeStoredLanguage();applyLanguage(initialLanguage);
+// Header language selector intentionally disabled for the current single-language website build.
 
 // All ordinary WhatsApp entry points use one concise general message. Inquiry forms have a separate payload below.
 $$('a[href*="wa.me/"]').forEach(a=>{a.href=wa();a.target='_blank';a.rel='noopener noreferrer';a.dataset.whatsappKind='general'});
