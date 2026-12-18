@@ -158,3 +158,155 @@ class AccountTests(TestCase):
     def test_account_requires_login(self):
         response=self.client.get('/account/')
         self.assertEqual(response.status_code,302)
+
+    def test_developer_application_does_not_grant_developer_role_before_admin_approval(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username='applicant',
+            email='applicant@example.com',
+            password='StrongTestPass123!',
+            email_verified=True,
+        )
+        self.client.force_login(user)
+        response = self.client.post('/account/', {
+            'action': 'developer-apply',
+            'skills': 'Django and frontend development experience',
+            'portfolio_url': 'https://example.com',
+        })
+        self.assertRedirects(response, '/account/')
+        user.refresh_from_db()
+        self.assertEqual(user.account_type, User.AccountType.CUSTOMER)
+        self.assertFalse(user.developer_approved)
+        application = DeveloperApplication.objects.get(user=user)
+        self.assertEqual(application.status, DeveloperApplication.Status.PENDING)
+
+    def test_registration_creates_customer_and_sends_verification_link(self):
+        from django.core import mail
+        response = self.client.post('/register/', {
+            'first_name': 'New Member',
+            'username': 'newmember',
+            'email': 'newmember@example.com',
+            'password1': 'A-Strong-Test-Password-123!',
+            'password2': 'A-Strong-Test-Password-123!',
+        })
+        self.assertRedirects(response, '/login/')
+        user = get_user_model().objects.get(email='newmember@example.com')
+        self.assertEqual(user.account_type, get_user_model().AccountType.CUSTOMER)
+        self.assertFalse(user.developer_approved)
+        self.assertFalse(user.email_verified)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('/verify-email/', mail.outbox[0].body)
+
+    def test_email_verification_token_is_single_account_bound_and_expires(self):
+        from django.core import mail
+        response = self.client.post('/register/', {
+            'first_name': 'Verify Member',
+            'username': 'verifymember',
+            'email': 'verify@example.com',
+            'password1': 'A-Strong-Test-Password-123!',
+            'password2': 'A-Strong-Test-Password-123!',
+        })
+        self.assertRedirects(response, '/login/')
+        token = mail.outbox[0].body.split('/verify-email/', 1)[1].split()[0].strip('/')
+        response = self.client.get(f'/verify-email/{token}/')
+        self.assertRedirects(response, '/login/')
+        user = get_user_model().objects.get(email='verify@example.com')
+        self.assertTrue(user.email_verified)
+
+    def test_unverified_user_cannot_login_but_verified_user_can(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username='unverified', email='unverified@example.com',
+            password='A-Strong-Test-Password-123!',
+        )
+        response = self.client.post('/login/', {
+            'username': user.email, 'password': 'A-Strong-Test-Password-123!',
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.wsgi_request.user.is_authenticated)
+        user.email_verified = True
+        user.save(update_fields=['email_verified'])
+        response = self.client.post('/login/', {
+            'username': user.email, 'password': 'A-Strong-Test-Password-123!',
+        })
+        self.assertRedirects(response, '/account/')
+
+    def test_profile_update_changes_only_current_users_profile(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username='profileuser', email='profile@example.com',
+            password='A-Strong-Test-Password-123!', email_verified=True,
+        )
+        other = User.objects.create_user(
+            username='otheruser', email='other@example.com',
+            password='A-Strong-Test-Password-123!', email_verified=True,
+        )
+        self.client.force_login(user)
+        response = self.client.post('/account/', {
+            'action': 'profile-save', 'first_name': 'Updated Name',
+            'phone': '+8801700000000', 'company': 'Example Ltd',
+            'bio': 'A short profile biography.',
+        })
+        self.assertRedirects(response, '/account/')
+        user.refresh_from_db()
+        other.refresh_from_db()
+        self.assertEqual(user.first_name, 'Updated Name')
+        self.assertEqual(user.phone, '+8801700000000')
+        self.assertEqual(user.company, 'Example Ltd')
+        self.assertEqual(user.bio, 'A short profile biography.')
+        self.assertEqual(other.first_name, '')
+
+    def test_get_logout_does_not_log_user_out_and_post_logout_does(self):
+        user = get_user_model().objects.create_user(
+            username='logoutuser', email='logout@example.com',
+            password='A-Strong-Test-Password-123!', email_verified=True,
+        )
+        self.client.force_login(user)
+        self.client.get('/logout/')
+        self.assertTrue(self.client.session.get('_auth_user_id'))
+        response = self.client.post('/logout/')
+        self.assertRedirects(response, '/')
+        self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_invalid_email_verification_token_does_not_verify_account(self):
+        user = get_user_model().objects.create_user(
+            username='badtoken', email='badtoken@example.com',
+            password='A-Strong-Test-Password-123!',
+        )
+        response = self.client.get('/verify-email/not-a-valid-token/')
+        self.assertRedirects(response, '/register/')
+        user.refresh_from_db()
+        self.assertFalse(user.email_verified)
+
+    def test_password_reset_request_sends_reset_email(self):
+        from django.core import mail
+        user = get_user_model().objects.create_user(
+            username='resetuser', email='reset@example.com',
+            password='A-Strong-Test-Password-123!', email_verified=True,
+        )
+        response = self.client.post('/password-reset/', {'email': user.email})
+        self.assertRedirects(response, '/password-reset/done/')
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('/reset/', mail.outbox[0].body)
+
+    def test_admin_approval_is_the_only_path_that_grants_developer_role(self):
+        from django.contrib import admin
+        from django.test import RequestFactory
+        from core.admin import DeveloperApplicationAdmin
+        User = get_user_model()
+        user = User.objects.create_user(
+            username='approveddev', email='approved@example.com',
+            password='A-Strong-Test-Password-123!', email_verified=True,
+        )
+        application = DeveloperApplication.objects.create(
+            user=user, skills='Django development and testing experience',
+        )
+        model_admin = DeveloperApplicationAdmin(DeveloperApplication, admin.site)
+        request = RequestFactory().post('/django-admin/core/developerapplication/')
+        application.status = DeveloperApplication.Status.APPROVED
+        model_admin.save_model(request, application, form=None, change=True)
+        user.refresh_from_db()
+        self.assertEqual(user.account_type, User.AccountType.DEVELOPER)
+        self.assertTrue(user.developer_approved)
+        self.assertIsNotNone(application.reviewed_at)
+

@@ -26,3 +26,28 @@
 .site-header__in .nav-language-switch{margin-left:auto;margin-right:10px;align-self:center}
 @media(max-width:820px){.site-header__in .nav-language-switch{margin-left:auto;margin-right:8px}.header-tools .nav-language-switch{margin-left:0}}
 @media(max-width:600px){.nav-language-switch{padding:3px;gap:2px}.nav-language-switch button{min-width:32px;height:27px;padding:0 7px;font-size:.6rem}.site-header__in .nav-language-switch{margin-right:5px}}
+
+
+/* 11HOPES account pages — restrained extension of the existing navy/cyan system. */
+.auth-shell{margin:clamp(28px,5vw,64px) auto;min-height:580px}
+.auth-aside{background:radial-gradient(ellipse at 8% 90%,rgba(103,232,249,.10),transparent 44%),linear-gradient(145deg,#10284b,#10142b 70%)}
+.auth-aside h1{color:#f4f8ff;line-height:1.08;letter-spacing:-.045em}
+.auth-aside .eyebrow,.auth-main .eyebrow{color:#79dfff;font-size:.72rem;font-weight:800;letter-spacing:.16em}
+.auth-main h2{margin:8px 0 20px;color:#f4f8ff;font:800 clamp(1.8rem,3vw,2.45rem)/1.12 Manrope,sans-serif;letter-spacing:-.045em}
+.auth-form p{display:grid;gap:7px;margin:0;color:#dce8ff;font-size:.9rem}
+.auth-form p label{font-weight:600}
+.auth-form p input,.auth-form p textarea,.auth-form p select{width:100%;min-height:47px;border:1px solid rgba(160,190,255,.2);border-radius:11px;background:#071329;color:#fff;padding:12px 14px;font:inherit}
+.auth-form .helptext{color:#92a8c6;font-size:.78rem;line-height:1.5}
+.auth-form ul.errorlist{margin:0;padding:9px 12px;list-style:none;border:1px solid rgba(255,130,130,.25);border-radius:9px;background:rgba(255,100,100,.07);color:#ffaaaa;font-size:.82rem}
+.auth-form .errorlist li{margin:0}
+.auth-form .auth-btn{width:100%;margin-top:7px}
+.auth-aux{margin:18px 0 0;color:#aebfd2;font-size:.88rem}
+
+.auth-aux a,.auth-main a:not(.auth-btn){color:#8edfff;text-decoration:none}
+.auth-aux a:hover,.auth-main a:not(.auth-btn):hover{color:#fff;text-decoration:underline}
+.auth-aux span{display:block;margin-top:12px}
+.auth-note{color:#9fb2ce;font-size:.84rem;line-height:1.65}
+.auth-status{padding:10px 12px;border:1px solid rgba(103,232,249,.18);border-radius:10px;background:rgba(103,232,249,.055)}
+.auth-btn--link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.auth-shell--message{min-height:0;max-width:650px;grid-template-columns:1fr}
+@media(max-width:820px){.header-actions .header-cta{display:inline-flex;padding:8px 10px;font-size:.72rem}.header-actions{gap:5px}.auth-shell{margin:22px auto}}\n@media(max-width:720px){.auth-main h2{font-size:1.85rem}}

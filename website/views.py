@@ -122,14 +122,15 @@ def account(request):
             messages.info(request,'You already have a developer application awaiting review.')
         else:
             DeveloperApplication.objects.create(user=request.user,skills=skills[:5000],portfolio_url=portfolio[:200])
-            request.user.account_type='developer'; request.user.save(update_fields=['account_type'])
-            messages.success(request,'Your developer access application has been submitted for admin review.')
+            # An application is only a request. Developer privileges are granted
+            # by the admin approval workflow in core.admin.DeveloperApplicationAdmin.
+            messages.success(request,'Your developer access application has been submitted for admin review. Developer tools remain locked until approval.')
         return redirect('account')
     return render(request,'website/account.html',{'title':'My account | 11HOPES','applications':request.user.developer_applications.all()})
 
 def logout_view(request):
     if request.method=='POST': logout(request)
-    return redirect('home')
+    return redirect('/')
 
 
 def robots_txt(request):
