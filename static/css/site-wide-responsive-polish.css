@@ -1,0 +1,26 @@
+/* 11HOPES shared alignment and responsive visual system */
+:root{--site-ink:#070b13;--site-panel:#0b1220;--site-panel-soft:#101a2b;--site-text:#f4f7fb;--site-muted:#aeb9c9;--site-line:rgba(210,224,244,.14);--site-accent:#d5f58d;--site-gutter:clamp(20px,5.6vw,88px)}
+html{scroll-padding-top:92px}
+body{min-width:320px;background:var(--site-ink);color:var(--site-text)}
+.page-shell{width:100%;max-width:none;min-width:0;margin-inline:auto;overflow-wrap:break-word}
+.page-shell>:where(.consultation-page,.contact-inquiry-wrap,.leadership-profile,.policy-page){width:min(1240px,calc(100% - var(--site-gutter)*2));margin-inline:auto}
+.page-shell>.service-topline{width:min(1240px,calc(100% - var(--site-gutter)*2));margin-inline:auto;padding-inline:0}
+.page-shell>.closing-cta{width:min(1240px,calc(100% - var(--site-gutter)*2));margin:clamp(56px,8vw,110px) auto}
+.page-shell .section-pad{padding-inline:var(--site-gutter)}
+.page-shell :where(.section-kicker,.section-heading,.manifesto-grid,.principle-row,.service-cards,.process-grid,.faq-grid){min-width:0}
+.page-shell :where(img,video,canvas,iframe){max-width:100%}
+.page-shell :where(p,li,a,h1,h2,h3,h4){overflow-wrap:anywhere}
+.global-header .header-inner{width:min(1440px,calc(100% - var(--site-gutter)*2));margin-inline:auto}
+.global-footer{padding-inline:var(--site-gutter);background:#050a12}
+.global-footer .footer-top,.global-footer .footer-mid,.global-footer .footer-bottom{width:min(1440px,100%);margin-inline:auto}
+.global-footer .footer-top,.global-footer .footer-links,.global-footer .footer-links>div{min-width:0}
+.global-footer .footer-bottom{flex-wrap:wrap}
+.consultation-page,.contact-inquiry-wrap,.leadership-profile{align-items:start;gap:clamp(28px,5vw,76px)}
+.policy-page,.policy-page__inner{min-width:0}
+.message-card{width:min(680px,calc(100% - 40px))}
+.not-found{padding-inline:var(--site-gutter)}
+.lusion-home-hero{width:100%}
+.lusion-home-hero .lusion-hero-content,.lusion-home-hero .lusion-hero-scene{min-width:0}
+@media(max-width:1100px){.global-header .header-inner{width:calc(100% - 36px)}.global-footer .footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){html{scroll-padding-top:76px}.page-shell>:where(.consultation-page,.contact-inquiry-wrap,.leadership-profile,.policy-page){width:calc(100% - 36px)}.page-shell>.service-topline,.page-shell>.closing-cta{width:calc(100% - 36px)}.page-shell .section-pad{padding-inline:22px}.global-footer{padding-inline:22px}.global-footer .footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.page-shell>:where(.consultation-page,.contact-inquiry-wrap,.leadership-profile,.policy-page){width:calc(100% - 28px)}.page-shell>.service-topline,.page-shell>.closing-cta{width:calc(100% - 28px)}.page-shell .section-pad{padding-inline:18px}.global-footer{padding-inline:18px}.global-footer .footer-links{gap:22px 14px}.global-footer .footer-mid{gap:9px;font-size:8px}.global-footer .footer-bottom{display:grid;gap:9px}}
