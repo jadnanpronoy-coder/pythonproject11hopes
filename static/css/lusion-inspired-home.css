@@ -11,3 +11,20 @@
 .service-card.is-in-view{border-color:rgba(213,245,141,.22)}
 @media(max-width:800px){.lusion-scene-controls{right:18px;bottom:22px;font-size:7px}.lusion-scene-mark{font-size:clamp(170px,42vw,300px)}}
 @media(max-width:480px){.lusion-scene-controls{right:12px;bottom:14px;gap:5px}.lusion-scene-controls button{padding:6px 8px}.lusion-scene-label{right:12%;bottom:27%}}
+
+/* Richer footer-toned hero backdrop with clearer depth and contrast */
+.lusion-home-hero{
+  background:
+    radial-gradient(ellipse at 78% 42%,rgba(37,72,98,.76) 0%,rgba(15,39,59,.62) 32%,transparent 66%),
+    radial-gradient(ellipse at 12% 88%,rgba(24,52,67,.48) 0%,transparent 48%),
+    linear-gradient(135deg,#071426 0%,#0a1b2c 54%,#040d19 100%);
+}
+.lusion-hero-grid{
+  opacity:.19;
+  background-image:linear-gradient(rgba(205,226,242,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(205,226,242,.085) 1px,transparent 1px);
+}
+.lusion-hero-content h1{ text-shadow:0 8px 38px rgba(0,0,0,.2); }
+.lusion-hero-lead{color:#c0cbd7}
+.services-section,.manifesto{background:#071426}
+.service-card{background:#0b1b2b}
+.service-card:hover{background:#11283a}
