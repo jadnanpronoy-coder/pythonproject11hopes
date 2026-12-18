@@ -12,11 +12,13 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import InquiryForm, RegisterForm, LoginForm
-from .models import Inquiry, DeveloperApplication
+from .models import Inquiry
+from core.models import DeveloperApplication
 
 CONTENT_MAP={
- '/':'home','/about':'about','/leadership':'leadership','/solutions':'solutions','/products':'products',
+ '/':'home','/about':'about','/leadership':'leadership','/mission-vision':'mission-vision','/solutions':'solutions','/products':'products',
  '/ventures':'ventures','/brand':'brand','/contact':'contact','/privacy':'privacy','/terms':'terms',
+ '/cookie-policy':'cookie-policy','/disclaimer':'disclaimer','/accessibility':'accessibility','/acceptable-use':'acceptable-use','/refund-policy':'refund-policy','/intellectual-property':'intellectual-property','/security':'security','/data-request':'data-request',
 }
 SERVICE_ORDER=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
 
@@ -35,9 +37,11 @@ def _page(request,slug,service_slug=None,form=None):
     if service_slug: meta={'title':f"{service.get('title',service_slug) if service else service_slug} | 11HOPES",'description':service.get('intro','') if service else '11HOPES business technology services.'}
     title=meta.get('title','11HOPES — Big ideas deserve better systems.')
     description=meta.get('description','Big ideas deserve better systems. Connected business technology and digital solutions.')
-    return render(request,'website/page.html',{'content_template':f'website/content/{slug if not service_slug else service_slug}.html','slug':page_key,'service_slug':service_slug,'service':service,'title':title,'description':description,'form':form,'service_number':SERVICE_ORDER.index(service_slug)+1 if service_slug in SERVICE_ORDER else None})
+    page_css_name = service_slug or slug
+    page_css_exists = (Path(settings.BASE_DIR) / 'static' / 'css' / 'pages' / f'{page_css_name}.css').is_file()
+    return render(request,'website/page.html',{'content_template':f'website/content/{slug if not service_slug else service_slug}.html','slug':page_key,'service_slug':service_slug,'service':service,'title':title,'description':description,'form':form,'page_css_exists':page_css_exists,'service_number':SERVICE_ORDER.index(service_slug)+1 if service_slug in SERVICE_ORDER else None})
 
-def page_router(request):
+def page_router(request, unused_path=None):
     path=request.path.rstrip('/') or '/'
     request._page_meta=json.loads((Path(settings.BASE_DIR)/'website'/'page-meta.json').read_text())
     request._services=json.loads((Path(settings.BASE_DIR)/'website'/'services.json').read_text())
@@ -50,7 +54,7 @@ def page_router(request):
     return _page(request,slug)
 
 def consultation(request):
-    form=InquiryForm(request.POST or None)
+    form=InquiryForm(request.POST or None, initial={'service':request.GET.get('service',''),'contact_method':'WhatsApp'})
     if request.method=='POST':
         if form.is_valid():
             inquiry=form.save()
@@ -61,7 +65,7 @@ def consultation(request):
     return render(request,'website/consultation.html',{'form':form,'title':'Start a Project | 11HOPES','description':'Tell 11HOPES what you want to solve, improve or build.'})
 
 def contact(request):
-    form=InquiryForm(request.POST or None)
+    form=InquiryForm(request.POST or None, initial={'service':request.GET.get('service',''),'contact_method':'WhatsApp'})
     if request.method=='POST':
         if form.is_valid():
             inquiry=form.save(); _notify_inquiry(inquiry)
@@ -74,7 +78,7 @@ def _notify_inquiry(inquiry):
     try:
         send_mail(f'New 11HOPES website inquiry — {inquiry.get_service_display()}',
           f'Name: {inquiry.name}\nEmail: {inquiry.email}\nPhone: {inquiry.phone}\nCompany: {inquiry.company}\nService: {inquiry.get_service_display()}\nBudget: {inquiry.budget}\nContact: {inquiry.contact_method}\nPreferred time: {inquiry.preferred_time}\n\n{inquiry.message}',
-          settings.DEFAULT_FROM_EMAIL,[settings.INQUIRY_TO],fail_silently=True,reply_to=[inquiry.email])
+          settings.DEFAULT_FROM_EMAIL,[settings.INQUIRY_TO],fail_silently=True,reply_to=([inquiry.email] if inquiry.email else []))
     except Exception: pass
 
 def success(request):
@@ -134,7 +138,7 @@ def robots_txt(request):
 
 def sitemap_xml(request):
     from xml.sax.saxutils import escape
-    paths=['/','/about','/leadership','/solutions','/products','/ventures','/brand','/contact','/consultation','/privacy','/terms']
+    paths=['/','/about','/leadership','/mission-vision','/solutions','/products','/ventures','/brand','/contact','/consultation','/privacy','/terms','/cookie-policy','/disclaimer','/accessibility','/acceptable-use','/refund-policy','/intellectual-property','/security','/data-request']
     service_data=json.loads((Path(settings.BASE_DIR)/'website'/'services.json').read_text())
     paths += [f'/solutions/{slug}' for slug in service_data]
     body='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

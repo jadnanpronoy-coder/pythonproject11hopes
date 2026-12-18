@@ -48,49 +48,7 @@
    }
  });
 
- // U-shaped service orbit: hover/focus previews, click navigates to full page.
- const nodes=$$(".orbit-node"), detail=$("#orbit-detail");
- const renderService=(s)=>{
-   if(!s||!detail)return;
-   $("#detail-number").textContent=`${s.n} / 11`;
-   $("#detail-tag").textContent=s.tag;
-   $("#detail-title").textContent=s.title;
-   $("#detail-desc").textContent=s.desc;
-   const list=$("#detail-items");list.replaceChildren();
-   s.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.appendChild(li);});
-   $("#detail-link").href=`solutions/${s.slug}.html`;
-   nodes.forEach(node=>{
-     const active=node.dataset.service===s.slug;
-     node.setAttribute("aria-pressed",String(active));
-   });
- };
- nodes.forEach(node=>{
-   const get=()=>services.find(s=>s.slug===node.dataset.service);
-   node.addEventListener("pointerenter",()=>renderService(get()));
-   node.addEventListener("focus",()=>renderService(get()));
-   node.addEventListener("click",()=>{
-     const s=get(); if(!s)return;
-     const card=document.getElementById(`service-${s.slug}`);
-     if(card){
-       card.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
-       card.setAttribute("tabindex","-1");
-       window.setTimeout(()=>card.focus({preventScroll:true}),reduced?0:450);
-     }
-   });
-   node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();const s=get();if(s)window.location.href=`solutions/${s.slug}.html`;}});
- });
- renderService(services[0]);
-
- // Interactive 3D official logo; motion is deliberately restrained.
- const stage=$("#logo-stage"), logo=$(".hero-logo-3d");
- if(stage&&logo&&!reduced){
-   stage.addEventListener("pointermove",e=>{
-     const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-     logo.style.transform=`rotateX(${7-y*13}deg) rotateY(${-7+x*18}deg) translateZ(34px)`;
-   });
-   stage.addEventListener("pointerleave",()=>logo.style.transform="rotateX(7deg) rotateY(-7deg) translateZ(28px)");
- }
-
+ // Service circles are direct links; focus/hover never changes page geometry.
  // Scroll reveal with alternate directions.
  const reveals=$$(".reveal");
  if("IntersectionObserver" in window && !reduced){

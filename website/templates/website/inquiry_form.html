@@ -1,14 +1,49 @@
-<section class="contact-inquiry-wrap" id="start"><div><p class="eyebrow">START A PROJECT</p><h2>Tell us what you have in mind.</h2><p>Share the essentials. We will respond using your preferred contact method.</p></div>
-<form class="inquiry-form" method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}">{% csrf_token %}
-<div class="form-honey" aria-hidden="true"><label>Leave this field empty{{ form.website }}</label></div>
-<div class="form-grid">
-<label>Your name * {{ form.name }}{% for e in form.name.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
-<label>Email * {{ form.email }}{% for e in form.email.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
-<label>Phone {{ form.phone }}</label><label>Company {{ form.company }}</label>
-<label>Required service {{ form.service }}{% for e in form.service.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
-<label>Indicative budget <select name="budget" id="id_budget"><option value="">Select a budget</option><option>Under ৳10,000</option><option>Around ৳25,000</option><option>Around ৳120,000</option><option>Other / To discuss</option></select></label>
-<label>Preferred communication {{ form.contact_method }}</label><label>Preferred consultation time {{ form.preferred_time }}</label>
-<label class="form-wide">Project description * {{ form.message }}{% for e in form.message.errors %}<small class="err">{{ e }}</small>{% endfor %}</label></div>
-<label class="consent">{{ form.consent }}<span>I agree that 11HOPES may use these details to respond to my request. <a href="/privacy">Privacy notice</a>.</span></label>{% for e in form.consent.errors %}<small class="err">{{ e }}</small>{% endfor %}
-{% if form.non_field_errors %}<p class="err">{{ form.non_field_errors }}</p>{% endif %}
-<button class="button button-primary" type="submit">Send enquiry <span aria-hidden="true">↗</span></button><p class="form-note">Budget levels are indicative only, not fixed quotations. Final pricing depends on project scope.</p></form></section>
+{% load static %}
+<section class="contact-inquiry-wrap" id="start">
+  <div class="inquiry-intro">
+    <p class="eyebrow">START A CONVERSATION · 11HOPES</p>
+    <h2>Let’s make your next move <em>clear.</em></h2>
+    <p>Tell us what you are trying to solve or build. A few useful details help us understand the right next step.</p>
+    <div class="inquiry-side-details">
+      <div><b>01</b><span><strong>Choose your service</strong><small>See relevant guidance for the area where you need support.</small></span></div>
+      <div><b>02</b><span><strong>Share a project brief</strong><small>Describe the challenge, desired outcome and timeline.</small></span></div>
+      <div><b>03</b><span><strong>Set your follow-up preference</strong><small>Tell us how and when you would prefer our team to reach you.</small></span></div>
+      <div><b>04</b><span><strong>Continue in WhatsApp</strong><small>Your enquiry is saved first. Review the prepared message and send it when ready.</small></span></div>
+    </div>
+    <div class="inquiry-side-contact">
+      <a href="mailto:{{ site_settings.contact_email }}">✉ {{ site_settings.contact_email }}</a>
+      <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div>
+  </div>
+
+  <form class="inquiry-form inquiry-form--quick" data-inquiry-form data-whatsapp-number="{{ whatsapp_number }}" data-service-guidance-url="{% static 'js/v4-services.json' %}" method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}">
+    {% csrf_token %}
+    <div class="form-honey" aria-hidden="true"><label>Leave this field empty{{ form.website }}</label></div>
+    <div class="inquiry-form-head">
+      <div><span class="form-kicker">YOUR PROJECT, IN A FEW DETAILS</span><h3>Start a conversation</h3><p>Fields marked * are required. Email, company, budget and preferred time are optional.</p></div>
+      <span class="inquiry-form-step">PROJECT ENQUIRY</span>
+    </div>
+    <div class="form-progress" role="progressbar" aria-label="Required form completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-form-progress><span data-form-progress-fill></span></div>
+    <p class="form-note form-progress-label" data-form-progress-label>Complete the required details to continue.</p>
+    {% if form.errors %}<div class="form-error-summary" role="alert">Please check the highlighted details and try again.</div>{% endif %}
+    <div class="quick-form-grid">
+      <label class="quick-field">Full name <span>*</span>{{ form.name }}{% for e in form.name.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <label class="quick-field">Phone / WhatsApp <span>*</span>{{ form.phone }}{% for e in form.phone.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <label class="quick-field">Email address <small>OPTIONAL</small>{{ form.email }}{% for e in form.email.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <label class="quick-field">Company / organisation <small>OPTIONAL</small>{{ form.company }}{% for e in form.company.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <label class="quick-field quick-field--wide">Service area <span>*</span>{{ form.service }}{% for e in form.service.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <div class="service-guidance quick-field--wide" data-service-guidance aria-live="polite">Choose a service to see relevant project guidance.</div>
+      <button class="suggested-brief quick-field--wide" type="button" data-use-suggested-brief hidden>Insert a suggested project brief ↗</button>
+      <label class="quick-field">Estimated budget <small>OPTIONAL</small>{{ form.budget }}{% for e in form.budget.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <label class="quick-field">Preferred contact method <span>*</span>{{ form.contact_method }}{% for e in form.contact_method.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <label class="quick-field quick-field--wide">Preferred time to reach you <small>OPTIONAL</small>{{ form.preferred_time }}{% for e in form.preferred_time.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+      <label class="quick-field quick-field--wide">Project brief <span>*</span>{{ form.message }}{% for e in form.message.errors %}<small class="err">{{ e }}</small>{% endfor %}</label>
+    </div>
+    <label class="consent quick-consent">{{ form.consent }}<span>I agree that 11HOPES may use these details to respond to my request. <a href="/privacy">Privacy policy</a>.</span></label>
+    {% for e in form.consent.errors %}<small class="err">{{ e }}</small>{% endfor %}
+    {% if form.non_field_errors %}<p class="form-error-summary">{{ form.non_field_errors }}</p>{% endif %}
+    <button class="button button-primary quick-submit" type="submit">Save enquiry &amp; Continue with WhatsApp <span aria-hidden="true">↗</span></button>
+    <p class="form-note" data-form-status>Your enquiry is saved to 11HOPES first. WhatsApp then opens with a prepared English message for you to review and send.</p>
+    <a class="whatsapp-fallback" data-whatsapp-fallback hidden target="_blank" rel="noopener">Open WhatsApp message ↗</a>
+  </form>
+</section>

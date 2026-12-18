@@ -9,7 +9,7 @@ if _env_file.exists():
         _line = _line.strip()
         if _line and not _line.startswith('#') and '=' in _line:
             _key, _value = _line.split('=', 1)
-            os.environ.setdefault(_key.strip(), _value.strip().strip('\"\''))
+            os.environ.setdefault(_key.strip(), _value.strip().strip("\"'"))
 
 def env_bool(name, default=False):
     return os.getenv(name, str(default)).strip().lower() in {'1','true','yes','on'}
@@ -90,7 +90,8 @@ DEFAULT_FROM_EMAIL=os.getenv('DEFAULT_FROM_EMAIL','no-reply@11hopes.com')
 SERVER_EMAIL=DEFAULT_FROM_EMAIL
 INQUIRY_TO=os.getenv('INQUIRY_TO','11hopes.bd@gmail.com')
 WHATSAPP_NUMBER=''.join(c for c in os.getenv('WHATSAPP_NUMBER','8801935932755') if c.isdigit())
-APP_URL=os.getenv('APP_URL','https://11hopes.com').rstrip('/')
+# Prefer Render's assigned URL on hosted preview instances; APP_URL can still override it.
+APP_URL=(os.getenv('APP_URL') or os.getenv('RENDER_EXTERNAL_URL') or 'https://11hopes.com').rstrip('/')
 GOOGLE_OAUTH_CLIENT_ID=os.getenv('GOOGLE_OAUTH_CLIENT_ID','')
 GOOGLE_OAUTH_CLIENT_SECRET=os.getenv('GOOGLE_OAUTH_CLIENT_SECRET','')
 DATA_UPLOAD_MAX_MEMORY_SIZE=5*1024*1024
