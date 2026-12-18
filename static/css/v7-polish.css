@@ -337,17 +337,13 @@ html[lang^="bn"] .mega-showcase>strong{font-family:'Hind Siliguri','Noto Sans Be
   .nav-mega-wrap:after{display:none!important;content:none!important}
   .nav-mega{
     position:absolute!important;
-    top:calc(100% + 9px)!important;
+    top:100%!important;
     left:50%!important;right:auto!important;
     margin:0!important;
     z-index:2100!important;
-    transform:translate(-50%,14px) scale(.97)!important;
+    transform:translate(-50%,0) scale(.97)!important;
     transform-origin:top center!important;
     pointer-events:none!important;
-  }
-  .nav-mega:before{
-    content:"";position:absolute;left:0;right:0;top:-12px;height:12px;
-    display:block;pointer-events:auto;
   }
   .nav-mega-wrap:hover>.nav-mega,
   .nav-mega-wrap:focus-within>.nav-mega,
