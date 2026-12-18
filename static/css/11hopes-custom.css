@@ -306,3 +306,15 @@ body.v4-home .orbit-detail:before{background:linear-gradient(#176bff,#00cfff);bo
 @media(prefers-reduced-motion:reduce){
  .contact-hub-panel,.contact-hub-toggle,.contact-hub-link,.contact-brand-icon,.contact-hub-arrow,.nav-chevron,.mega-arrow{transition:none!important}
 }
+
+@media(max-width:820px){
+ .header-actions .header-cta{display:none}
+ .header-actions{gap:5px}
+}
+@media(max-width:520px){
+ .world-clock{max-width:102px;min-width:0;padding:4px 5px}
+ .clock-city:last-child{gap:3px;font-size:6px;letter-spacing:0}
+ .clock-city strong{font-size:8px}
+ .language-switch{padding:2px;gap:1px}
+ .language-switch a{min-height:28px;padding:0 6px;font-size:9px}
+}
