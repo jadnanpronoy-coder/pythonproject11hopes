@@ -1,6 +1,6 @@
 {
   "home": {
-    "title": "11HOPES \u2014 Ideas Into Impact | Business Technology & Digital Solutions",
+    "title": "11HOPES — Ideas Into Impact | Business Technology & Digital Solutions",
     "description": "11HOPES connects business technology, ERP, CRM, payments, e-commerce, software, marketing, creative production and AI into practical digital solutions."
   },
   "about": {
@@ -82,5 +82,9 @@
   "solution:web-app-development": {
     "title": "Web & App Development | 11HOPES",
     "description": "Corporate sites, web apps, portals, dashboards and mobile apps. Websites, web apps, portals and mobile apps, designed and built properly. A solution from 11HOPES, Dhaka, Bangladesh."
+  },
+  "mission-vision": {
+    "title": "Mission & Vision | 11HOPES",
+    "description": "The mission, vision and working values that guide 11HOPES in business technology and digital solutions."
   }
 }
