@@ -77,7 +77,7 @@ def contact(request):
 def _notify_inquiry(inquiry):
     try:
         send_mail(f'New 11HOPES website inquiry — {inquiry.get_service_display()}',
-          f'Name: {inquiry.name}\nEmail: {inquiry.email}\nPhone: {inquiry.phone}\nCompany: {inquiry.company}\nService: {inquiry.get_service_display()}\nBudget: {inquiry.budget}\nContact: {inquiry.contact_method}\nPreferred time: {inquiry.preferred_time}\n\n{inquiry.message}',
+          f'Name: {inquiry.name}\\nEmail: {inquiry.email}\\nPhone: {inquiry.phone}\\nCompany: {inquiry.company}\\nService: {inquiry.get_service_display()}\\nBudget: {inquiry.budget}\\nContact: {inquiry.contact_method}\\nPreferred time: {inquiry.preferred_time}\\n\\n{inquiry.message}',
           settings.DEFAULT_FROM_EMAIL,[settings.INQUIRY_TO],fail_silently=True,reply_to=([inquiry.email] if inquiry.email else []))
     except Exception: pass
 
@@ -91,7 +91,7 @@ def register(request):
         user=form.save(commit=False); user.email=form.cleaned_data['email']; user.first_name=form.cleaned_data['first_name']; user.save()
         token=signing.dumps({'user_id':user.pk,'email':user.email},salt='11hopes.email-verification')
         verify_url=request.build_absolute_uri(reverse('verify-email',args=[token]))
-        send_mail('Verify your 11HOPES email address',f'Welcome to 11HOPES. Verify your email within 72 hours by opening this link:\n\n{verify_url}\n\nIf you did not create this account, you can ignore this email.',settings.DEFAULT_FROM_EMAIL,[user.email],fail_silently=True)
+        send_mail('Verify your 11HOPES email address',f'Welcome to 11HOPES. Verify your email within 72 hours by opening this link:\\n\\n{verify_url}\\n\\nIf you did not create this account, you can ignore this email.',settings.DEFAULT_FROM_EMAIL,[user.email],fail_silently=True)
         messages.success(request,'Your account was created. Check your email for a verification link before signing in. Email delivery requires SMTP configuration.')
         return redirect('login')
     return render(request,'website/register.html',{'form':form,'title':'Create account | 11HOPES'})
@@ -122,8 +122,9 @@ def account(request):
             messages.info(request,'You already have a developer application awaiting review.')
         else:
             DeveloperApplication.objects.create(user=request.user,skills=skills[:5000],portfolio_url=portfolio[:200])
-            request.user.account_type='developer'; request.user.save(update_fields=['account_type'])
-            messages.success(request,'Your developer access application has been submitted for admin review.')
+            # An application is only a request. Developer privileges are granted
+            # by the admin approval workflow in core.admin.DeveloperApplicationAdmin.
+            messages.success(request,'Your developer access application has been submitted for admin review. Developer tools remain locked until approval.')
         return redirect('account')
     return render(request,'website/account.html',{'title':'My account | 11HOPES','applications':request.user.developer_applications.all()})
 
@@ -133,7 +134,7 @@ def logout_view(request):
 
 
 def robots_txt(request):
-    body=f"User-agent: *\nAllow: /\nDisallow: /django-admin/\nDisallow: /account/\nDisallow: /login\nDisallow: /register\nDisallow: /password-reset/\nDisallow: /reset/\nSitemap: {settings.APP_URL}/sitemap.xml\n"
+    body=f"User-agent: *\\nAllow: /\\nDisallow: /django-admin/\\nDisallow: /account/\\nDisallow: /login\\nDisallow: /register\\nDisallow: /password-reset/\\nDisallow: /reset/\\nSitemap: {settings.APP_URL}/sitemap.xml\\n"
     return HttpResponse(body,content_type='text/plain; charset=utf-8')
 
 def sitemap_xml(request):
@@ -141,7 +142,7 @@ def sitemap_xml(request):
     paths=['/','/about','/leadership','/mission-vision','/solutions','/products','/ventures','/brand','/contact','/consultation','/privacy','/terms','/cookie-policy','/disclaimer','/accessibility','/acceptable-use','/refund-policy','/intellectual-property','/security','/data-request']
     service_data=json.loads((Path(settings.BASE_DIR)/'website'/'services.json').read_text())
     paths += [f'/solutions/{slug}' for slug in service_data]
-    body='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    body='<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     body+=''.join(f'<url><loc>{escape(settings.APP_URL+path)}</loc></url>' for path in paths)
     body+='</urlset>'
     return HttpResponse(body,content_type='application/xml; charset=utf-8')
