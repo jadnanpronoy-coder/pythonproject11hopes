@@ -26,7 +26,7 @@
     if (source) {
       const cta = source.cloneNode(true);
       cta.className = 'mobile-nav-cta';
-      cta.innerHTML = 'Start a conversation <span aria-hidden="true">↗</span>';
+      cta.innerHTML = document.documentElement.lang.toLowerCase().startsWith('bn') ? 'আলোচনা শুরু করুন <span aria-hidden="true">↗</span>' : 'Start a conversation <span aria-hidden="true">↗</span>';
       cta.removeAttribute('aria-label');
       nav.appendChild(cta);
     }
