@@ -54,7 +54,7 @@ def page_router(request, unused_path=None):
     return _page(request,slug)
 
 def consultation(request):
-    form=InquiryForm(request.POST or None, initial={'service':request.GET.get('service','')})
+    form=InquiryForm(request.POST or None, initial={'service':request.GET.get('service',''),'contact_method':'WhatsApp'})
     if request.method=='POST':
         if form.is_valid():
             inquiry=form.save()
@@ -65,7 +65,7 @@ def consultation(request):
     return render(request,'website/consultation.html',{'form':form,'title':'Start a Project | 11HOPES','description':'Tell 11HOPES what you want to solve, improve or build.'})
 
 def contact(request):
-    form=InquiryForm(request.POST or None)
+    form=InquiryForm(request.POST or None, initial={'service':request.GET.get('service',''),'contact_method':'WhatsApp'})
     if request.method=='POST':
         if form.is_valid():
             inquiry=form.save(); _notify_inquiry(inquiry)
