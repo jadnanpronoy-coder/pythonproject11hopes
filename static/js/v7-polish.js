@@ -99,3 +99,83 @@
     }, { passive: true });
   }
 })();
+
+
+/* V12 — responsive service-universe motion and accessible detail explorer. */
+(() => {
+  'use strict';
+  const map = document.querySelector('.orbit-map--six-five');
+  if (!map || map.dataset.explorerReady === 'true') return;
+  map.dataset.explorerReady = 'true';
+  const section = map.closest('.hero-v4') || map.parentElement;
+  const cards = new Map(Array.from(document.querySelectorAll('[data-service-card]')).map(card => [card.dataset.serviceCard, card]));
+  const stage = document.createElement('section');
+  stage.className = 'orbit-detail-stage';
+  stage.setAttribute('aria-live', 'polite');
+  stage.setAttribute('aria-label', 'Selected service details');
+  stage.innerHTML = '<div class="orbit-detail-card"><div class="orbit-detail-card__empty"><span class="orbit-detail-kicker">11HOPES · SERVICE EXPLORER</span><strong>Move across a service circle to explore.</strong><p>Discover what each capability includes, the value it can bring and where to go next.</p></div></div><nav class="orbit-detail-nav" aria-label="Explore all eleven services"></nav>';
+  map.insertAdjacentElement('afterend', stage);
+  const cardHost = stage.querySelector('.orbit-detail-card');
+  const nav = stage.querySelector('.orbit-detail-nav');
+  let active = null;
+  const nodes = Array.from(map.querySelectorAll('.orbit-node'));
+  const make = (tag, cls, value) => { const el = document.createElement(tag); if (cls) el.className = cls; if (value !== undefined) el.textContent = value; return el; };
+  const show = (node, focusNav = false) => {
+    const key = node.dataset.service, source = cards.get(key);
+    if (!source) return;
+    active = key;
+    nodes.forEach(item => { const on = item === node; item.classList.toggle('is-selected', on); item.setAttribute('aria-pressed', String(on)); });
+    nav.querySelectorAll('a').forEach(link => link.classList.toggle('is-active', link.dataset.service === key));
+    const top = source.querySelector('.service-card__top');
+    const number = top?.querySelector('.service-card__number')?.textContent || '';
+    const icon = top?.querySelector('.service-card__icon')?.textContent || '✳';
+    const kicker = source.querySelector('.eyebrow')?.textContent || '11HOPES SOLUTION';
+    const title = source.querySelector('h3')?.textContent || node.querySelector('.orbit-node__name')?.textContent || '11HOPES service';
+    const desc = source.querySelector('.service-card__desc')?.textContent || '';
+    const includes = Array.from(source.querySelectorAll('.service-card__details li')).map(li => li.textContent);
+    const outcome = source.querySelector('.service-card__outcome p')?.textContent || '';
+    const href = source.querySelector('a.text-link')?.getAttribute('href') || node.getAttribute('href');
+    const fragment = document.createDocumentFragment();
+    const head = make('div','orbit-detail-card__head');
+    head.append(make('span','orbit-detail-kicker', '11HOPES · '+number));
+    head.append(make('span','orbit-detail-card__icon',icon));
+    const copy = make('div','orbit-detail-card__copy');
+    copy.append(make('p','orbit-detail-card__eyebrow',kicker),make('h3','',title),make('p','orbit-detail-card__description',desc));
+    const content = make('div','orbit-detail-card__content');
+    const listWrap = make('div','orbit-detail-card__includes');
+    listWrap.append(make('h4','','WHAT’S INCLUDED'));
+    const list = make('ul');
+    includes.forEach(item => list.append(make('li','',item)));
+    listWrap.append(list);
+    const value = make('aside','orbit-detail-card__value');
+    value.append(make('span','','THE BUSINESS VALUE'),make('p','',outcome));
+    content.append(listWrap,value);
+    const link = make('a','orbit-detail-card__cta','Explore full solution ↗');
+    link.href = href;
+    fragment.append(head,copy,content,link);
+    cardHost.replaceChildren(fragment);
+    cardHost.classList.remove('is-entering');
+    void cardHost.offsetWidth;
+    cardHost.classList.add('is-entering');
+    stage.classList.add('has-selection');
+    if (focusNav) link.focus({preventScroll:true});
+  };
+  nodes.forEach((node,index) => {
+    node.style.setProperty('--node-index',index);
+    node.setAttribute('aria-pressed','false');
+    node.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') show(node); });
+    node.addEventListener('focus', () => show(node));
+    node.addEventListener('click', event => {
+      if (window.matchMedia('(hover: none)').matches) { event.preventDefault(); show(node); }
+    });
+    const item = make('a','orbit-detail-nav__item');
+    item.href = node.href;
+    item.dataset.service = node.dataset.service;
+    item.append(make('span','orbit-detail-nav__number',String(index+1).padStart(2,'0')),make('span','orbit-detail-nav__label',node.querySelector('.orbit-node__name')?.textContent || 'Service'));
+    item.addEventListener('pointerenter', () => show(node));
+    item.addEventListener('focus', () => show(node));
+    nav.append(item);
+  });
+  if (nodes.length) show(nodes[0]);
+  if (section) section.classList.add('has-service-explorer');
+})();
