@@ -146,3 +146,9 @@ html[lang^="bn"] .mega-showcase>strong{font-family:'Hind Siliguri','Noto Sans Be
 @media(prefers-reduced-motion:reduce){
   .nav-mega .mega-links>a,.nav-mega .mega-solution-grid>a{transition:none}
 }
+
+/* Keep the 11-item solutions menu editorial and short on laptop screens. */
+@media(min-width:821px){
+  .nav-mega--solutions .mega-solution-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .nav-mega--solutions .mega-solution-grid>a{min-height:60px}
+}
