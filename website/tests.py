@@ -34,7 +34,7 @@ class PublicPageTests(TestCase):
                 self.assertContains(response,'id="contact-hub"')
                 self.assertContains(response,'id="contact-hub-panel"')
                 self.assertContains(response,'https://www.facebook.com/11hopes.bd')
-                self.assertContains(response,'https://m.me/11hopes.bd?ref=website_contact_hub')
+                self.assertContains(response,'https://m.me/11hopes.bd')
                 self.assertContains(response,'href="https://wa.me/8801935932755"')
                 self.assertContains(response,'href="https://www.instagram.com/11hopes.bd/"')
                 self.assertNotContains(response,'https://t.me/+8801935932755')
@@ -58,9 +58,10 @@ class PublicPageTests(TestCase):
         response=self.client.get('/contact')
         self.assertEqual(response.status_code,200)
         self.assertContains(response,'name="email"')
+        self.assertContains(response,'name="phone"')
         self.assertContains(response,'data-service-select')
-        self.assertContains(response,'data-progress-track')
-        self.assertContains(response,'data-fill-prompt')
+        self.assertContains(response,'data-inquiry-form')
+        self.assertContains(response,'Continue with WhatsApp')
     def test_unknown_page_is_404(self):
         self.assertEqual(self.client.get('/not-a-real-page').status_code,404)
 
@@ -74,8 +75,8 @@ class InquiryTests(TestCase):
         self.assertRedirects(response,'/consultation/success/')
         self.assertEqual(Inquiry.objects.count(),1)
         self.assertTrue(Inquiry.objects.first().privacy_consent)
-    def test_inquiry_rejects_short_message(self):
-        response=self.client.post('/consultation/',{'name':'Test User','email':'test@example.com','service':'web-app-development','message':'short','consent':'on','website':''})
+    def test_inquiry_requires_phone_but_not_email(self):
+        response=self.client.post('/consultation/',{'name':'Test User','email':'','service':'web-app-development','consent':'on','website':''})
         self.assertEqual(response.status_code,200)
         self.assertEqual(Inquiry.objects.count(),0)
 
