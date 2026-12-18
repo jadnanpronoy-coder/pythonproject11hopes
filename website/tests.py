@@ -10,6 +10,19 @@ class PublicPageTests(TestCase):
         self.assertEqual(response.status_code,200)
         self.assertContains(response,'11HOPES')
         self.assertContains(response,'hero-title')
+    def test_mission_vision_has_a_dedicated_page(self):
+        response=self.client.get('/mission-vision')
+        self.assertEqual(response.status_code,200)
+        self.assertContains(response,'Our Mission')
+        self.assertContains(response,'Our Vision')
+    def test_navigation_exposes_all_solution_pages_and_about_pages(self):
+        response=self.client.get('/')
+        self.assertContains(response,'class="nav-pill-group"')
+        self.assertContains(response,'href="/mission-vision"')
+        self.assertNotContains(response,'class="language-switch"')
+        slugs=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
+        for slug in slugs:
+            with self.subTest(slug=slug): self.assertContains(response,f'href="/solutions/{slug}"')
     def test_all_eleven_service_pages_render(self):
         slugs=['business-management-erp','customer-experience-crm','ecommerce-logistics','fintech-payment-solutions','web-app-development','software-product-development','digital-marketing-growth','marketing-automation-communication','creative-media-production','ai-data-business-intelligence','it-consulting-digital-transformation']
         for slug in slugs:
@@ -20,6 +33,9 @@ class PublicPageTests(TestCase):
         response=self.client.get('/contact')
         self.assertEqual(response.status_code,200)
         self.assertContains(response,'name="email"')
+        self.assertContains(response,'data-service-select')
+        self.assertContains(response,'data-progress-track')
+        self.assertContains(response,'data-fill-prompt')
     def test_unknown_page_is_404(self):
         self.assertEqual(self.client.get('/not-a-real-page').status_code,404)
 
