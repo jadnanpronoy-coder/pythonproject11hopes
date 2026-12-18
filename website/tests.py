@@ -70,10 +70,15 @@ class InquiryTests(TestCase):
         response=self.client.post('/consultation/',{
             'name':'Test User','email':'','phone':'+8801000000000','company':'Test Co',
             'service':'web-app-development','budget':'BDT 50,000 – 100,000',
-            'consent':'on','website':''})
+            'message':'We need a new corporate website.','consent':'on','website':''})
         self.assertRedirects(response,'/consultation/success/')
         self.assertEqual(Inquiry.objects.count(),1)
         self.assertTrue(Inquiry.objects.first().privacy_consent)
+        self.assertEqual(Inquiry.objects.first().message,'We need a new corporate website.')
+    def test_quick_enquiry_without_message_gets_a_safe_summary(self):
+        self.client.post('/consultation/',{'name':'Test User','email':'','phone':'+8801000000000','service':'web-app-development','consent':'on','website':''})
+        self.assertEqual(Inquiry.objects.count(),1)
+        self.assertIn('11HOPES quick contact form',Inquiry.objects.first().message)
     def test_inquiry_requires_phone_but_not_email(self):
         response=self.client.post('/consultation/',{'name':'Test User','email':'','service':'web-app-development','consent':'on','website':''})
         self.assertEqual(response.status_code,200)
