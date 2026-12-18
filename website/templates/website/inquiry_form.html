@@ -14,7 +14,7 @@
     </div>
   </div>
 
-  <form class="inquiry-form" data-inquiry-form method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}" novalidate>
+  <form class="inquiry-form" data-inquiry-form method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}">
     {% csrf_token %}
     <div class="form-honey" aria-hidden="true"><label>Leave this field empty{{ form.website }}</label></div>
     <div class="inquiry-form-head"><div><h3>Project enquiry</h3><p>Fields marked * are required. Your details stay private.</p></div><span class="inquiry-form-step">11HOPES · BRIEF</span></div>
