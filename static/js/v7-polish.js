@@ -292,7 +292,7 @@
       }
     }, true);
     node.addEventListener('service:reveal', () => {
-      const stage = map.nextElementSibling;
+      const stage = map.parentElement?.querySelector('.orbit-detail-stage');
       stage?.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
     });
   });
