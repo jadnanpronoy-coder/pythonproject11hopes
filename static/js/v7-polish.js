@@ -37,7 +37,7 @@
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const typewriter = document.querySelector('[data-typewriter]');
-  const phrases = ['IDEAS INTO IMPACT', 'IDEAS INTO REALITY', 'WANTED TO GROW YOUR BUSINESS? JOIN US NOW'];
+  const phrases = ['IDEAS INTO IMPACT', 'IDEAS INTO REALITY', 'WANT TO GROW YOUR BUSINESS? JOIN US NOW'];
   if (typewriter && !reduced) {
     let phraseIndex = 0, charIndex = phrases[0].length, erasing = true;
     const tick = () => {
