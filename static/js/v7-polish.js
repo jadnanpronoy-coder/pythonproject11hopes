@@ -111,7 +111,7 @@
   map.dataset.orbitV14Ready = 'true';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let yaw = -34, pitch = 8, zoom = 1, dragging = false, moved = false;
+  let yaw = -34, pitch = 8, zoom = 1, dragging = false, moved = false, captureTarget = null;
   let startX = 0, startY = 0, lastX = 0, lastY = 0, lastTap = '', lastTapAt = 0;
   let suppressClickUntil = 0;
   map.classList.add('orbit-map--twin-axis');
@@ -258,13 +258,15 @@
     render();
   };
   const begin = event => {
+    if (event.target.closest('.orbit-hover-card')) return;
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     dragging = true;
     moved = false;
     startX = lastX = event.clientX;
     startY = lastY = event.clientY;
     map.classList.add('is-dragging');
-    try { map.setPointerCapture(event.pointerId); } catch (_) {}
+    captureTarget = event.target.closest('.orbit-node') || map;
+    try { captureTarget.setPointerCapture(event.pointerId); } catch (_) {}
   };
   const move = event => {
     if (!dragging) return;
@@ -283,7 +285,8 @@
     dragging = false;
     map.classList.remove('is-dragging');
     if (moved) suppressClickUntil = Date.now() + 380;
-    try { if (map.hasPointerCapture(event.pointerId)) map.releasePointerCapture(event.pointerId); } catch (_) {}
+    try { if (captureTarget?.hasPointerCapture(event.pointerId)) captureTarget.releasePointerCapture(event.pointerId); } catch (_) {}
+    captureTarget = null;
   };
   map.addEventListener('pointerdown', begin);
   map.addEventListener('pointermove', move, { passive: false });
