@@ -584,19 +584,22 @@ body :is(h1,h2,h3,h4){word-spacing:.045em;line-height:1.2}
 body :is(a,button){line-height:1.45}
 .hero-actions{gap:12px}
 @media(max-width:760px){
- .orbit-map--3d{height:430px;width:100%;margin-top:12px!important}
- .orbit-map--3d .orbit-node{width:clamp(116px,32vw,145px)!important;min-height:clamp(116px,32vw,145px)!important;padding:11px!important;gap:5px}
- .orbit-map--3d .orbit-node__num{top:13px;font-size:8px}
- .orbit-map--3d .orbit-node__icon{width:34px;height:34px;font-size:20px}
- .orbit-map--3d .orbit-node__name{font-size:9px;line-height:1.4}
- .orbit-map--3d .orbit-node__hint{font-size:8px}
+ .orbit-map--3d{height:460px;width:100%;margin-top:12px!important}
+ .orbit-map--3d .orbit-node{width:90px!important;min-height:90px!important;padding:8px!important;gap:3px}
+ .orbit-map--3d .orbit-node__num{top:9px;font-size:7px}
+ .orbit-map--3d .orbit-node__icon{width:25px;height:25px;margin-top:7px;border-radius:9px;font-size:16px}
+ .orbit-map--3d .orbit-node__name{font-size:7.5px;line-height:1.28;word-spacing:0}
+ .orbit-map--3d .orbit-node__hint{font-size:7px}
  .orbit-3d-controls{gap:8px;font-size:7px;letter-spacing:.1em}
  .orbit-3d-controls button{padding:7px 10px}
 }
 @media(max-width:420px){
- .orbit-map--3d{height:390px}
- .orbit-map--3d .orbit-node{width:112px!important;min-height:112px!important;padding:9px!important}
- .orbit-map--3d .orbit-node__name{font-size:8px}
+ .orbit-map--3d{height:430px}
+ .orbit-map--3d .orbit-node{width:76px!important;min-height:76px!important;padding:6px!important;gap:2px}
+ .orbit-map--3d .orbit-node__num{top:7px;font-size:6px}
+ .orbit-map--3d .orbit-node__icon{width:21px;height:21px;margin-top:5px;font-size:13px}
+ .orbit-map--3d .orbit-node__name{font-size:6.5px;line-height:1.2}
+ .orbit-map--3d .orbit-node__hint{font-size:6px}
  .orbit-3d-controls>span:last-child{display:none}
 }
 @media(prefers-reduced-motion:reduce){
