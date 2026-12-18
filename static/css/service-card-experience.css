@@ -248,3 +248,10 @@ html[lang^="bn"] .service-card>.text-link{font-size:12px}
   .service-card,.service-card:nth-child(odd),.service-card:nth-child(even){opacity:1;transform:none;transition:none;will-change:auto}
   .service-card::before,.service-card::after{animation:none;transition:none}
 }
+
+
+/* Keep the account entry visible in the compact mobile header. */
+@media(max-width:820px){
+  .header-actions .header-cta{display:inline-flex!important;align-items:center;gap:5px;padding:8px 10px;font-size:.7rem;white-space:nowrap}
+  .header-actions{gap:5px}
+}
