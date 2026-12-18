@@ -86,5 +86,37 @@
   "mission-vision": {
     "title": "Mission & Vision | 11HOPES",
     "description": "The mission, vision and working values that guide 11HOPES in business technology and digital solutions."
+  },
+  "cookie-policy": {
+    "title": "Cookie Policy | 11HOPES",
+    "description": "Information about cookies and similar technologies used on the 11HOPES website."
+  },
+  "disclaimer": {
+    "title": "Disclaimer | 11HOPES",
+    "description": "Important information about website content, third-party services and professional services."
+  },
+  "accessibility": {
+    "title": "Accessibility Statement | 11HOPES",
+    "description": "Our commitment to making the 11HOPES website accessible and usable."
+  },
+  "acceptable-use": {
+    "title": "Acceptable Use Policy | 11HOPES",
+    "description": "Rules for responsible use of the 11HOPES website and digital services."
+  },
+  "refund-policy": {
+    "title": "Refund & Cancellation Policy | 11HOPES",
+    "description": "Information about project cancellations, refunds and agreed service terms."
+  },
+  "intellectual-property": {
+    "title": "Intellectual Property Policy | 11HOPES",
+    "description": "Information about ownership and permitted use of 11HOPES website content and materials."
+  },
+  "security": {
+    "title": "Security Practices | 11HOPES",
+    "description": "An overview of security principles for information shared with 11HOPES."
+  },
+  "data-request": {
+    "title": "Data & Privacy Requests | 11HOPES",
+    "description": "How to contact 11HOPES with a request about personal information."
   }
 }
