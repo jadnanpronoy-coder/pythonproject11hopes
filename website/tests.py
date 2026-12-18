@@ -207,7 +207,7 @@ class AccountTests(TestCase):
             'password2': 'A-Strong-Test-Password-123!',
         })
         self.assertRedirects(response, '/login/')
-        token = mail.outbox[0].body.split('/verify-email/', 1)[1].split()[0]
+        token = mail.outbox[0].body.split('/verify-email/', 1)[1].split()[0].strip('/')
         response = self.client.get(f'/verify-email/{token}/')
         self.assertRedirects(response, '/login/')
         user = get_user_model().objects.get(email='verify@example.com')
