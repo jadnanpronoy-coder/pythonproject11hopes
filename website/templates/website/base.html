@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'css/v3-design-system.css' %}"><link rel="stylesheet" href="{% static 'css/components.css' %}"><link rel="stylesheet" href="{% static 'css/platform.css' %}"><link rel="stylesheet" href="{% static 'css/v4-home-experience.css' %}"><link rel="stylesheet" href="{% static 'css/v5-interactive-experience.css' %}"><link rel="stylesheet" href="{% static 'css/v6-upgrades.css' %}"><link rel="stylesheet" href="{% static 'css/animations.css' %}"><link rel="stylesheet" href="{% static 'css/responsive.css' %}"><link rel="stylesheet" href="{% static 'css/11hopes-custom.css' %}"><link rel="stylesheet" href="{% static 'css/v7-polish.css' %}">
 {% if page_css_exists %}<link rel="stylesheet" href="{% static 'css/pages/' %}{{ service_slug|default:slug }}.css">{% endif %}
-<link rel="stylesheet" href="{% static 'css/v8-home-footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/v8-home-footer.css' %}"><link rel="stylesheet" href="{% static 'css/lusion-inspired-home.css' %}">
 </head>
 <body class="page-{{ slug|default:'site' }}">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -88,6 +88,6 @@
 <script src="{% static 'js/contact-hub.js' %}" defer></script>
 <script src="{% static 'js/forms.js' %}" defer></script>
 <script src="{% static 'js/i18n.js' %}" defer></script>
-<script src="{% static 'js/v6-upgrades.js' %}" defer></script><script src="{% static 'js/v7-polish.js' %}" defer></script>
+<script src="{% static 'js/v6-upgrades.js' %}" defer></script><script src="{% static 'js/v7-polish.js' %}" defer></script>{% if slug == 'home' %}<script type="module" src="{% static 'js/lusion-inspired-home.js' %}"></script>{% endif %}
 {% if slug == 'home' %}<script src="{% static 'js/v4-home-experience.js' %}" defer></script><script src="{% static 'js/v5-interactive-experience.js' %}" defer></script>{% endif %}
 </body></html>
