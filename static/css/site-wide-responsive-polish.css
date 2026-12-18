@@ -74,3 +74,6 @@ body :is(button:not(.mobile-menu-toggle):not(#skip-intro),input[type="submit"]):
   transform:none!important;
   filter:none!important;
 }
+
+/* Legacy chat/contact navigation: preserve launcher hover, suppress hover on revealed choices. */
+.contact-options.open a:hover{background:transparent!important;transform:none!important;box-shadow:none!important;color:#eee!important}
