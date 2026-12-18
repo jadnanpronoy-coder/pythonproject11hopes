@@ -16,6 +16,7 @@
 
   <form class="inquiry-form inquiry-form--quick" data-inquiry-form method="post" action="{% if request.path|slice:':13' == '/consultation' %}{% url 'consultation' %}{% else %}{% url 'contact-submit' %}{% endif %}">
     {% csrf_token %}
+    <div hidden>{{ form.message }}</div>
     <div class="form-honey" aria-hidden="true"><label>Leave this field empty{{ form.website }}</label></div>
     <div class="inquiry-form-head">
       <div><span class="form-kicker">YOUR PROJECT, IN A FEW DETAILS</span><h3>Start a conversation</h3><p>Fields marked * are required. Email and company are optional.</p></div>
