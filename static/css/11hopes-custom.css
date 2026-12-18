@@ -213,3 +213,13 @@ body.v4-home .orbit-detail:before{background:linear-gradient(#176bff,#00cfff);bo
  .brand{width:112px;flex-basis:112px}
 }
 @media(prefers-reduced-motion:reduce){.language-switch a,.global-nav>.nav-pill-group>a{transition:none!important}}
+
+
+/* Keep both mega panels centered to the complete three-item navigation, not the individual trigger. */
+@media(min-width:821px){
+ .global-nav{position:relative}
+ .nav-dropdown-wrap{position:static}
+ .nav-mega-wrap:after{display:none}
+ .nav-mega,.nav-mega--solutions{left:50%;right:auto;top:calc(100% + 18px);transform:translate(-50%,12px) scale(.985);transform-origin:top center}
+ .nav-mega-wrap:hover>.nav-mega,.nav-mega-wrap:focus-within>.nav-mega,.nav-mega-wrap.is-open>.nav-mega{transform:translate(-50%,0) scale(1)}
+}
