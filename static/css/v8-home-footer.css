@@ -85,3 +85,10 @@
 @keyframes pointer-water-wave{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}12%{opacity:.55}82%{opacity:.12}100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}}
 @media(max-width:820px){.pointer-water:before,.pointer-water:after{display:none}}
 @media(prefers-reduced-motion:reduce){.pointer-water:before,.pointer-water:after{animation:none;display:none}}
+
+/* Restrained account access link; preserves the existing header rhythm. */
+.mobile-login-link{display:none}
+.auth-switch-note{margin:18px 0 0;color:#aebfd2;font-size:.88rem;line-height:1.6}
+.auth-switch-note a{color:#8bdcff;font-weight:700;text-decoration:none}
+.auth-switch-note a:hover{text-decoration:underline}
+@media(max-width:820px){.mobile-login-link{display:inline-flex;align-items:center;gap:7px;width:fit-content;margin:8px 0 12px;padding:10px 14px;border:1px solid rgba(103,232,249,.28);border-radius:999px;background:rgba(103,232,249,.07);color:#eaf7ff;font-size:12px;font-weight:700}.mobile-login-link span{color:#67e8f9}.global-nav{align-items:stretch}}
