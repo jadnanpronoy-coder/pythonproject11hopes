@@ -158,3 +158,24 @@ class AccountTests(TestCase):
     def test_account_requires_login(self):
         response=self.client.get('/account/')
         self.assertEqual(response.status_code,302)
+
+    def test_developer_application_does_not_grant_developer_role_before_admin_approval(self):
+        User = get_user_model()
+        user = User.objects.create_user(
+            username='applicant',
+            email='applicant@example.com',
+            password='StrongTestPass123!',
+            email_verified=True,
+        )
+        self.client.force_login(user)
+        response = self.client.post('/account/', {
+            'action': 'developer-apply',
+            'skills': 'Django and frontend development experience',
+            'portfolio_url': 'https://example.com',
+        })
+        self.assertRedirects(response, '/account/')
+        user.refresh_from_db()
+        self.assertEqual(user.account_type, User.AccountType.CUSTOMER)
+        self.assertFalse(user.developer_approved)
+        application = DeveloperApplication.objects.get(user=user)
+        self.assertEqual(application.status, DeveloperApplication.Status.PENDING)
