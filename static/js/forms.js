@@ -46,7 +46,7 @@
     const item = guidance[service?.value];
     if (!item || !message) return;
     if (!message.value.trim()) message.value = item[2];
-    else message.value = message.value.trim() + '\\n\\n' + item[2];
+    else message.value = message.value.trim() + '\n\n' + item[2];
     message.focus();
     updateProgress();
     message.dispatchEvent(new Event('input', { bubbles: true }));
