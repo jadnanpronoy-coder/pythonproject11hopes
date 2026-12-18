@@ -124,7 +124,7 @@
     const key = node.dataset.service, source = cards.get(key);
     if (!source) return;
     active = key;
-    nodes.forEach(item => { const on = item === node; item.classList.toggle('is-selected', on); item.setAttribute('aria-pressed', String(on)); });
+    nodes.forEach(item => { const on = item === node; item.classList.toggle('is-selected', on); if (on) item.setAttribute('aria-current','true'); else item.removeAttribute('aria-current'); });
     nav.querySelectorAll('a').forEach(link => link.classList.toggle('is-active', link.dataset.service === key));
     const top = source.querySelector('.service-card__top');
     const number = top?.querySelector('.service-card__number')?.textContent || '';
@@ -162,7 +162,7 @@
   };
   nodes.forEach((node,index) => {
     node.style.setProperty('--node-index',index);
-    node.setAttribute('aria-pressed','false');
+    node.removeAttribute('aria-pressed');
     node.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') show(node); });
     node.addEventListener('focus', () => show(node));
     node.addEventListener('click', event => {
