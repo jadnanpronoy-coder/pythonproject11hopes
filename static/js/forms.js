@@ -45,7 +45,7 @@
 
   let serviceMap = {};
   if (guidance || briefButton) {
-    fetch('/static/js/v4-services.json', {credentials: 'same-origin'})
+    fetch(form.dataset.serviceGuidanceUrl || '/static/js/v4-services.json', {credentials: 'same-origin'})
       .then(response => {
         if (!response.ok) throw new Error('Service guidance is unavailable.');
         return response.json();
